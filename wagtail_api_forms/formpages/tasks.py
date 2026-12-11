@@ -6,6 +6,10 @@ from django.utils import timezone
 
 logger = logging.getLogger(__name__)
 
+# Starts av_reason when the scan itself failed (and is retried), as opposed to
+# a virus being found; see AttachmentDownloadView.virus_check_message()
+SCAN_ERROR_PREFIX = "scan_error:"
+
 
 @db_task(retries=3, retry_delay=30)
 def schedule_virusscan(attachment_id):
@@ -43,7 +47,7 @@ def schedule_virusscan(attachment_id):
         attachment_qs.update(
             av_scanned_at=av_scanned_at,
             av_passed=False,
-            av_reason=f"scan_error: {exc}"[:255],
+            av_reason=f"{SCAN_ERROR_PREFIX} {exc}"[:255],
         )
         raise
 

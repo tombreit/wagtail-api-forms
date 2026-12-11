@@ -20,7 +20,9 @@ import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.core.exceptions import PermissionDenied
 from django.test import RequestFactory
+from django.utils import timezone, translation
 
+from wagtail_api_forms.formpages.models import Attachment
 from wagtail_api_forms.formpages.views import AttachmentDownloadView
 
 
@@ -51,7 +53,7 @@ def test_unscanned_attachment_denied_to_authenticated_user(
     settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
     view = _view_for(unscanned_attachment)
 
-    with pytest.raises(PermissionDenied, match="Suspicious"):
+    with pytest.raises(PermissionDenied, match="not been checked for viruses yet"):
         view.can_access_file(_private_file(user=api_user))
 
 
@@ -64,8 +66,32 @@ def test_unscanned_attachment_denied_to_whitelisted_ip(
     settings.FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST = ["10.0.0.7"]
     view = _view_for(unscanned_attachment)
 
-    with pytest.raises(PermissionDenied, match="Suspicious"):
+    with pytest.raises(PermissionDenied, match="not been checked for viruses yet"):
         view.can_access_file(_private_file(ip="10.0.0.7"))
+
+
+@pytest.mark.parametrize(
+    "av_reason, message",
+    [
+        ("scan_error: Connection refused", "could not be completed"),
+        ("{'stream': ('FOUND', 'Eicar-Signature')}", "did not pass the virus check"),
+    ],
+)
+@pytest.mark.django_db
+def test_denial_says_why_the_scan_did_not_pass(
+    api_user, unscanned_attachment, settings, av_reason, message
+):
+    """A failed scan (retried by huey) and a found virus get their own message,
+    distinct from a scan that has not run yet."""
+    settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
+    Attachment.objects.filter(pk=unscanned_attachment.pk).update(
+        av_scanned_at=timezone.now(), av_passed=False, av_reason=av_reason
+    )
+    unscanned_attachment.refresh_from_db()
+    view = _view_for(unscanned_attachment)
+
+    with pytest.raises(PermissionDenied, match=message):
+        view.can_access_file(_private_file(user=api_user))
 
 
 @pytest.mark.django_db
@@ -126,3 +152,14 @@ def test_anonymous_http_get_returns_403(client, clean_attachment, settings):
         f"/attachments/{clean_attachment.file.name}", REMOTE_ADDR="9.9.9.9"
     )
     assert resp.status_code == 403
+
+
+@pytest.mark.django_db
+def test_pending_scan_message_in_german(api_user, unscanned_attachment, settings):
+    settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
+    view = _view_for(unscanned_attachment)
+
+    with translation.override("de"), pytest.raises(
+        PermissionDenied, match="noch nicht auf Viren geprüft"
+    ):
+        view.can_access_file(_private_file(user=api_user))

@@ -11,8 +11,9 @@ Every upload is checked: its size, its extension, its actual type by its content
 
 The menu **Attachments** lists all uploaded files, with the result of the virus scan:
 
-- **Av passed**: the scan found nothing. Only such files can be opened (if virus scanning is switched on).
-- **Av reason**: why a file did not pass, e.g. the name of the virus, or an error of the scan, which is then retried.
+- **Virus scan at**: when the file was scanned; empty while the scan is pending.
+- **Virus scan passed**: the scan found nothing. Only such files can be opened (if virus scanning is switched on).
+- **Virus scan result**: why a file did not pass, e.g. the name of the virus, or an error of the scan (starting with `scan_error:`), which is then retried.
 - **Form submission**: the submission the file belongs to; empty if the submission has been deleted.
 
 ## Who can open uploaded files

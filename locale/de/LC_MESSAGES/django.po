@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:13+0100\n"
+"POT-Creation-Date: 2026-12-11 22:17+0100\n"
 "PO-Revision-Date: 2024-01-29 10:01+0100\n"
 "Last-Translator: Thomas Breitner <t.breitner@mpicc.de>\n"
 "Language-Team: \n"
@@ -90,7 +90,9 @@ msgstr "CSS-Klassen"
 
 #: wagtail_api_forms/formpages/models.py:172
 msgid "Additional CSS classes, space separated. See docs for usage hints."
-msgstr "Zusätzliche CSS-Klassen, durch Leerzeichen getrennt. Hinweise in der Dokumentation."
+msgstr ""
+"Zusätzliche CSS-Klassen, durch Leerzeichen getrennt. Hinweise in der "
+"Dokumentation."
 
 #: wagtail_api_forms/formpages/models.py:175
 msgid "Placeholder"
@@ -100,7 +102,8 @@ msgstr "Platzhalter"
 msgid ""
 "This short placeholder is displayed in the input field before the user "
 "enters a value."
-msgstr "Dieser kurze Platzhalter steht im Eingabefeld, bis etwas eingegeben wird."
+msgstr ""
+"Dieser kurze Platzhalter steht im Eingabefeld, bis etwas eingegeben wird."
 
 #: wagtail_api_forms/formpages/models.py:184
 msgid "help text"
@@ -114,7 +117,9 @@ msgstr "Überschrift"
 msgid ""
 "A standalone heading displayed above this field. For page breaks: the "
 "heading of the new step."
-msgstr "Eine eigene Überschrift über diesem Feld. Bei Seitenumbrüchen: die Überschrift des neuen Schritts."
+msgstr ""
+"Eine eigene Überschrift über diesem Feld. Bei Seitenumbrüchen: die "
+"Überschrift des neuen Schritts."
 
 #: wagtail_api_forms/formpages/models.py:198
 msgid "label"
@@ -166,7 +171,10 @@ msgid ""
 "After submitting, show how often each choice of the radio button, drop down, "
 "checkboxes and multiple select questions was chosen. Answers to other "
 "questions are never shown."
-msgstr "Zeigt nach dem Absenden, wie oft jede Antwort der Auswahlfragen (Radio-Buttons, Drop-down, Checkboxen, Mehrfachauswahl) gewählt wurde. Antworten auf andere Fragen werden nie gezeigt."
+msgstr ""
+"Zeigt nach dem Absenden, wie oft jede Antwort der Auswahlfragen (Radio-"
+"Buttons, Drop-down, Checkboxen, Mehrfachauswahl) gewählt wurde. Antworten "
+"auf andere Fragen werden nie gezeigt."
 
 #: wagtail_api_forms/formpages/models.py:297
 msgid "Use captcha"
@@ -180,7 +188,9 @@ msgstr "Erlaubte Dokument-Dateitypen"
 msgid ""
 "Comma separated list of allowed file extensions for document uploads. Each "
 "one needs its leading dot. E.g. '.pdf, .docx'."
-msgstr "Kommagetrennte Liste der erlaubten Dateiendungen für Dokument-Uploads, jeweils mit Punkt am Anfang, z. B. „.pdf, .docx“."
+msgstr ""
+"Kommagetrennte Liste der erlaubten Dateiendungen für Dokument-Uploads, "
+"jeweils mit Punkt am Anfang, z. B. „.pdf, .docx“."
 
 #: wagtail_api_forms/formpages/models.py:317
 msgid "Some more information in our <a href=\"/docs/\">docs</a>."
@@ -365,6 +375,21 @@ msgstr ""
 "Bitte laden Sie eine Datei kleiner als %(max_size)s hoch. Die Datei hat "
 "%(size)s."
 
+#: wagtail_api_forms/formpages/views.py:47
+msgid ""
+"This file has not been checked for viruses yet. Please try again in a moment."
+msgstr "Diese Datei wurde noch nicht auf Viren geprüft. Bitte versuchen Sie es gleich noch einmal."
+
+#: wagtail_api_forms/formpages/views.py:52
+msgid ""
+"The virus check of this file could not be completed. Please try again later; "
+"if this persists, contact the administrators."
+msgstr "Die Virenprüfung dieser Datei konnte nicht abgeschlossen werden. Bitte versuchen Sie es später noch einmal; wenn das so bleibt, wenden Sie sich an die Administratoren."
+
+#: wagtail_api_forms/formpages/views.py:55
+msgid "This file did not pass the virus check. Access denied."
+msgstr "Diese Datei hat die Virenprüfung nicht bestanden. Zugriff verweigert."
+
 #: wagtail_api_forms/formpages/wagtail_hooks.py:41
 msgid "Attachments"
 msgstr "Anhänge"
@@ -377,7 +402,10 @@ msgstr "API-Zugänge"
 msgid ""
 "Shown at every form below the submit button, also when embedded. Name what "
 "is stored and link the privacy policy. Leave empty for no notice."
-msgstr "Steht in jedem Formular unter dem Absende-Button, auch wenn es eingebettet ist. Nennen Sie, was gespeichert wird, und verlinken Sie die Datenschutzerklärung. Leer lassen für keinen Hinweis."
+msgstr ""
+"Steht in jedem Formular unter dem Absende-Button, auch wenn es eingebettet "
+"ist. Nennen Sie, was gespeichert wird, und verlinken Sie die "
+"Datenschutzerklärung. Leer lassen für keinen Hinweis."
 
 #: wagtail_api_forms/home/models.py:65
 msgid "Name (EN)"
@@ -448,7 +476,10 @@ msgid ""
 "CSS variables to tweak the styling. Expects a dictionary (JSON formatted) "
 "with at least values for the keys `primary_accent_color`, "
 "`primary_accent_color_darken` and `primary_accent_gray`."
-msgstr "CSS-Variablen für die Gestaltung. Erwartet ein Dictionary (JSON) mit mindestens den Schlüsseln `primary_accent_color`, `primary_accent_color_darken` und `primary_accent_gray`."
+msgstr ""
+"CSS-Variablen für die Gestaltung. Erwartet ein Dictionary (JSON) mit "
+"mindestens den Schlüsseln `primary_accent_color`, "
+"`primary_accent_color_darken` und `primary_accent_gray`."
 
 #: wagtail_api_forms/home/models.py:133
 msgid "Show admin link for IPs"
@@ -458,7 +489,10 @@ msgstr "Admin-Link für IPs zeigen"
 msgid ""
 "Display admin link in footer for given IP addresses. Separate multiple IPs "
 "with commas. Each IP has to match exactly, subnets are not possible."
-msgstr "Zeigt für diese IP-Adressen einen Admin-Link im Footer. Mehrere IPs mit Kommas trennen. Jede IP muss genau übereinstimmen, Subnetze sind nicht möglich."
+msgstr ""
+"Zeigt für diese IP-Adressen einen Admin-Link im Footer. Mehrere IPs mit "
+"Kommas trennen. Jede IP muss genau übereinstimmen, Subnetze sind nicht "
+"möglich."
 
 #: wagtail_api_forms/home/models.py:146
 msgid "Privacy notice (EN)"

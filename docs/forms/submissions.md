@@ -53,7 +53,7 @@ The Form Builder does not send a confirmation to the person who submitted the fo
 Files uploaded with a form appear in the submission list, in the export and in the email as links. A link opens the file only
 
 - if you are signed in to the Form Builder, or your computer is in a network approved by the administrators, and
-- once the file has been checked for viruses. This usually takes a few seconds; until then, the link says that access is denied. Files with a virus are never delivered.
+- once the file has been checked for viruses. This usually takes a few seconds; until then, the link says that the file has not been checked yet. Files with a virus are never delivered.
 
 ## Fetch submissions automatically
 

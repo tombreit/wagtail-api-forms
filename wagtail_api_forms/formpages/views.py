@@ -1,10 +1,12 @@
 from django.conf import settings
 from django.shortcuts import get_object_or_404
 from django.core.exceptions import PermissionDenied
+from django.utils.translation import gettext
 from wagtail.contrib.forms.views import SubmissionsListView
 from private_storage.views import PrivateStorageDetailView
 
 
+from .tasks import SCAN_ERROR_PREFIX
 from .validators import validate_ip_whitelisted
 from .models import Attachment
 
@@ -25,7 +27,7 @@ class AttachmentDownloadView(PrivateStorageDetailView):
 
         # Filter out all requests which do not pass our tests/checks/conditions:
         if not condition_viruschecked:
-            raise PermissionDenied("Suspicious file data. Access denied.")
+            raise PermissionDenied(self.virus_check_message())
        
         if any([condition_whitelisted_ip, condition_authenticated_request]):
             can_access_file = True
@@ -33,6 +35,24 @@ class AttachmentDownloadView(PrivateStorageDetailView):
             raise PermissionDenied("Permission denied.")
 
         return can_access_file
+
+    def virus_check_message(self):
+        """Why a file that has not passed the virus check is not delivered.
+
+        The huey consumer scans a file seconds after its upload (tasks.py), so
+        whoever follows the link of a new submission right away may be early.
+        """
+        if self.object.av_scanned_at is None:
+            return gettext(
+                "This file has not been checked for viruses yet. Please try "
+                "again in a moment."
+            )
+        if (self.object.av_reason or "").startswith(SCAN_ERROR_PREFIX):
+            return gettext(
+                "The virus check of this file could not be completed. Please try "
+                "again later; if this persists, contact the administrators."
+            )
+        return gettext("This file did not pass the virus check. Access denied.")
 
 
 class CustomSubmissionsListView(SubmissionsListView):
