@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 22:17+0100\n"
+"POT-Creation-Date: 2026-12-11 23:17+0100\n"
 "PO-Revision-Date: 2024-01-29 10:01+0100\n"
 "Last-Translator: Thomas Breitner <t.breitner@mpicc.de>\n"
 "Language-Team: \n"
@@ -378,13 +378,18 @@ msgstr ""
 #: wagtail_api_forms/formpages/views.py:47
 msgid ""
 "This file has not been checked for viruses yet. Please try again in a moment."
-msgstr "Diese Datei wurde noch nicht auf Viren geprüft. Bitte versuchen Sie es gleich noch einmal."
+msgstr ""
+"Diese Datei wurde noch nicht auf Viren geprüft. Bitte versuchen Sie es "
+"gleich noch einmal."
 
 #: wagtail_api_forms/formpages/views.py:52
 msgid ""
 "The virus check of this file could not be completed. Please try again later; "
 "if this persists, contact the administrators."
-msgstr "Die Virenprüfung dieser Datei konnte nicht abgeschlossen werden. Bitte versuchen Sie es später noch einmal; wenn das so bleibt, wenden Sie sich an die Administratoren."
+msgstr ""
+"Die Virenprüfung dieser Datei konnte nicht abgeschlossen werden. Bitte "
+"versuchen Sie es später noch einmal; wenn das so bleibt, wenden Sie sich an "
+"die Administratoren."
 
 #: wagtail_api_forms/formpages/views.py:55
 msgid "This file did not pass the virus check. Access denied."
@@ -559,29 +564,88 @@ msgstr "Container-Seiten"
 msgid "file"
 msgstr "Datei"
 
-#: wagtail_api_forms/home/wagtail_hooks.py:21
+#: wagtail_api_forms/home/wagtail_hooks.py:24
 msgid "Snippets"
 msgstr "Snippets"
 
-#: wagtail_api_forms/home/wagtail_hooks.py:31
+#: wagtail_api_forms/home/wagtail_hooks.py:34
 msgid "There can only be one Footer Links object."
 msgstr "Es kann nur ein Footer Link-Objekt angelegt werden."
 
-#: wagtail_api_forms/home/wagtail_hooks.py:38
+#: wagtail_api_forms/home/wagtail_hooks.py:41
 msgid "Formbuilder Help"
 msgstr "Hilfe zum Form Builder"
 
-#: wagtail_api_forms/settings/base.py:229
+#: wagtail_api_forms/settings/base.py:232
 msgid "English"
 msgstr "Englisch"
 
-#: wagtail_api_forms/settings/base.py:230
+#: wagtail_api_forms/settings/base.py:233
 msgid "German"
 msgstr "Deutsch"
 
 #: wagtail_api_forms/templates/_base.html:55
 msgid "There is no form for this URL."
 msgstr "Kein Formular für diese URL gefunden."
+
+#: wagtail_api_forms/templates/wagtailadmin/home.html:4
+msgid "Welcome to the Form Builder"
+msgstr "Willkommen im Form Builder"
+
+#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:3
+msgid "No area yet"
+msgstr "Noch kein Bereich"
+
+#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:7
+msgid ""
+"Forms are created in areas, e.g. one per department or project. You do not "
+"have access to an area yet."
+msgstr ""
+"Formulare entstehen in Bereichen, z. B. einem je Abteilung oder Projekt. Sie "
+"haben noch keinen Zugang zu einem Bereich."
+
+#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:11
+#, python-format
+msgid ""
+"Please ask <a href=\"%(mailto)s\">%(name)s</a> for access, and name your "
+"department or project."
+msgstr ""
+"Bitte fragen Sie <a href=\"%(mailto)s\">%(name)s</a> nach einem Zugang und "
+"nennen Sie Ihre Abteilung oder Ihr Projekt."
+
+#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:15
+msgid ""
+"Please ask the administrators of the Form Builder for access, and name your "
+"department or project."
+msgstr ""
+"Bitte fragen Sie die Administration des Form Builders nach einem Zugang und "
+"nennen Sie Ihre Abteilung oder Ihr Projekt."
+
+#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:18
+#: wagtail_api_forms/templates/wagtailadmin/login.html:58
+msgid "Documentation"
+msgstr "Dokumentation"
+
+#: wagtail_api_forms/templates/wagtailadmin/login.html:40
+msgid "Sign in to the Form Builder"
+msgstr "Im Form Builder anmelden"
+
+#: wagtail_api_forms/templates/wagtailadmin/login.html:47
+msgid "No access yet?"
+msgstr "Noch kein Zugang?"
+
+#: wagtail_api_forms/templates/wagtailadmin/login.html:49
+msgid "Access to the Form Builder has to be granted first."
+msgstr "Der Zugang zum Form Builder muss erst eingerichtet werden."
+
+#: wagtail_api_forms/templates/wagtailadmin/login.html:51
+#, python-format
+msgid "Please contact: <a href=\"%(mailto)s\">%(name)s</a>"
+msgstr "Kontakt: <a href=\"%(mailto)s\">%(name)s</a>"
+
+#: wagtail_api_forms/templates/wagtailadmin/login.html:55
+msgid "Please contact the administrators of the Form Builder."
+msgstr "Bitte wenden Sie sich an die Administration des Form Builders."
 
 #: wagtail_api_forms/users/forms.py:14
 msgid "Email or username"
@@ -591,8 +655,14 @@ msgstr "E-Mail oder Benutzername"
 msgid "Enter your email or username"
 msgstr "E-Mail-Adresse oder Benutzername eingeben"
 
-#: wagtail_api_forms/users/forms.py:21
-msgid "Your email/username and password didn't match. Please try again."
+#: wagtail_api_forms/users/forms.py:20
+msgid "Password"
+msgstr "Passwort"
+
+#: wagtail_api_forms/users/forms.py:30
+msgid ""
+"Your email/username and password didn't match, or you have no access to the "
+"Form Builder yet. Please try again."
 msgstr ""
-"E-Mail/Benutzername und Passwort stimmen nicht überein. Bitte erneut "
-"versuchen."
+"E-Mail/Benutzername und Passwort stimmen nicht überein, oder Sie haben noch "
+"keinen Zugang zum Form Builder. Bitte erneut versuchen."

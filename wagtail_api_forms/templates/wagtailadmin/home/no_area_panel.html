@@ -1,0 +1,20 @@
+{% load i18n wagtailadmin_tags %}
+{# For signed-in users without an area: whom to ask (home/wagtail_hooks.py) #}
+{% panel id="formbuilder-no-area" heading=_("No area yet") classname="w-panel--dashboard" %}
+    <div class="help-block help-info">
+        {% icon name="help" %}
+        <p>
+            {% blocktranslate trimmed %}
+                Forms are created in areas, e.g. one per department or project. You do not have access to an area yet.
+            {% endblocktranslate %}
+            {% if contact %}
+                {% blocktranslate trimmed with name=contact.name mailto=contact.mailto %}
+                    Please ask <a href="{{ mailto }}">{{ name }}</a> for access, and name your department or project.
+                {% endblocktranslate %}
+            {% else %}
+                {% translate "Please ask the administrators of the Form Builder for access, and name your department or project." %}
+            {% endif %}
+        </p>
+        <p><a href="/docs/">{% translate "Documentation" %}</a></p>
+    </div>
+{% endpanel %}

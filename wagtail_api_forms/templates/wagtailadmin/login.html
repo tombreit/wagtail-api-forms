@@ -1,5 +1,5 @@
 {% extends "wagtailadmin/login.html" %}
-{% load static %}
+{% load i18n static %}
 
 {% block extra_css %}
     {{ block.super }}
@@ -20,10 +20,44 @@
             /* Keep the corners of the rectangular logo inside the circle */
             width: 72%;
         }
+
+        /* Who to ask for access, below the form */
+        .login .waf-login-help {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .login .waf-login-help h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .login .waf-login-help p {
+            margin: 0 0 0.5rem;
+        }
     </style>
 {% endblock %}
 
-{% block branding_login %}Sign in to the Form Builder{% endblock %}
+{% block branding_login %}{% translate "Sign in to the Form Builder" %}{% endblock %}
+
+{% block below_login %}
+    {{ block.super }}
+    {# Who may sign in is decided outside the Form Builder (settings/ldap.py): #}
+    {# a failed sign-in can also mean "no access yet", so say whom to ask. #}
+    <section class="waf-login-help" aria-labelledby="waf-login-help-title">
+        <h2 class="w-h4" id="waf-login-help-title">{% translate "No access yet?" %}</h2>
+        <p>
+            {% translate "Access to the Form Builder has to be granted first." %}
+            {% if formbuilder_contact %}
+                {% blocktranslate trimmed with name=formbuilder_contact.name mailto=formbuilder_contact.mailto %}
+                    Please contact: <a href="{{ mailto }}">{{ name }}</a>
+                {% endblocktranslate %}
+            {% else %}
+                {% translate "Please contact the administrators of the Form Builder." %}
+            {% endif %}
+        </p>
+        <p><a href="/docs/">{% translate "Documentation" %}</a></p>
+    </section>
+{% endblock %}
 
 {% block branding_logo %}
     {# Set custom wagtail backend branding logo, same as in wagtailadmin/base.html #}

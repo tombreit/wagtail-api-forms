@@ -11,6 +11,8 @@ import environ
 from django.utils.csp import CSP
 from django.utils.translation import gettext_lazy as _
 
+from wagtail_api_forms.contact import parse_contact
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 PROJECT_DIR = Path(__file__).resolve().parent.parent
@@ -117,6 +119,7 @@ TEMPLATES = [
                 "django.template.context_processors.i18n",
                 "wagtail.contrib.settings.context_processors.settings",
                 "wagtail_api_forms.home.context_processors.branding",
+                "wagtail_api_forms.home.context_processors.contact",
             ],
         },
     },
@@ -418,6 +421,10 @@ MORE_WHITENOISE = [
 ]
 
 # Local settings
+# Whom to ask for access and with questions: on the sign-in page, on the
+# dashboard of users without an area, and in the docs (wagtail_api_forms/contact.py)
+FORMBUILDER_CONTACT = parse_contact(env.str("FORMBUILDER_CONTACT_EMAIL", default=""))
+
 FORMBUILDER_EMAIL_DATE_FORMAT = "l d.m.Y"
 FORMBUILDER_EMAIL_DATETIME_FORMAT = "l d.m.Y H:i"
 

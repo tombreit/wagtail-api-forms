@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.templatetags.static import static
 from wagtail.models import Locale
 
@@ -98,3 +99,8 @@ def branding(request):
         "css_variables": css_variables,
         "show_admin_link": show_admin_link,
     }
+
+
+def contact(request):
+    """FORMBUILDER_CONTACT_EMAIL (wagtail_api_forms/contact.py), or None"""
+    return {"formbuilder_contact": settings.FORMBUILDER_CONTACT}
