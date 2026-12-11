@@ -63,7 +63,7 @@ def _compiled_translations():
 
     call_command(
         "compilemessages",
-        ignore_patterns=[".venv/*", "node_modules/*", "assets/*", "_run/*", "staticfiles/*"],
+        ignore_patterns=[".venv/*", "node_modules/*", "assets/*", "_run/*", "staticfiles/*", "docs/*"],
         verbosity=0,
     )
     # Catalogs loaded before compiling would stay cached

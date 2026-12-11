@@ -13,12 +13,15 @@ python manage.py collectstatic --noinput
 
 echo "[deploy] compilemessages"
 # Only the project's catalogs: a virtualenv in the project directory (.venv,
-# docs/ops/installation.md) holds packages' catalogs that msgfmt rejects
+# docs/ops/installation.md) holds packages' catalogs that msgfmt rejects. The
+# catalogs of the documentation (docs/locale) belong to Sphinx, which compiles
+# them in the docs build below; a broken one must not stop the deploy here.
 python manage.py compilemessages \
     --ignore=assets/* \
     --ignore=node_modules/* \
     --ignore=staticfiles/* \
-    --ignore=.venv/*
+    --ignore=.venv/* \
+    --ignore=docs/*
 
 echo "[deploy] docs"
 # Never stop a deploy over the documentation: the migrations below must run.
