@@ -28,9 +28,16 @@
 /*
  * The link to the Form Builder (_templates/tool-link.html): the one prominent
  * control, in the theme's primary colour (light and dark mode), as high as the
- * theme's icon buttons (.pst-navbar-icon).
+ * theme's icon buttons (.pst-navbar-icon). Bootstrap's .btn takes its colours
+ * from the --bs-btn-* variables, also when pressed.
  */
 .waf-tool-link {
+  --bs-btn-color: var(--pst-color-primary-text);
+  --bs-btn-bg: var(--pst-color-primary);
+  --bs-btn-hover-color: var(--pst-color-primary-highlight-text);
+  --bs-btn-hover-bg: var(--pst-color-primary-highlight);
+  --bs-btn-active-color: var(--pst-color-primary-highlight-text);
+  --bs-btn-active-bg: var(--pst-color-primary-highlight);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -38,17 +45,29 @@
   padding: 0 0.75rem;
   border: none;
   border-radius: var(--bs-border-radius-sm);
-  background-color: var(--pst-color-primary);
-  color: var(--pst-color-primary-text);
   font-size: 0.9rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
+/*
+ * The theme colours links, also visited ones (a:visited, a:visited:hover),
+ * in the link colour: the primary colour, i.e. the button's own background.
+ * Everyone has been to /admin/, so the label vanished. These selectors are
+ * more specific than the theme's.
+ */
+.waf-tool-link,
+.waf-tool-link:visited {
+  background-color: var(--bs-btn-bg);
+  color: var(--bs-btn-color);
+}
+
 .waf-tool-link:hover,
-.waf-tool-link:focus-visible {
-  background-color: var(--pst-color-primary-highlight);
-  color: var(--pst-color-primary-highlight-text);
+.waf-tool-link:visited:hover,
+.waf-tool-link:focus-visible,
+.waf-tool-link:active {
+  background-color: var(--bs-btn-hover-bg);
+  color: var(--bs-btn-hover-color);
   text-decoration: none;
 }
 
