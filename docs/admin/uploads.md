@@ -1,0 +1,29 @@
+# Uploads and attachments
+
+## File types and sizes
+
+- **Maximum file size** and **image file types**: the same for all forms, set by the operators (`FORMBUILDER_MAX_UPLOAD_MB`, `FORMBUILDER_ALLOWED_IMAGE_FILE_TYPES`, see [Configuration](../ops/configuration.md#uploads)).
+- **Document file types**: per form. In the editor of the form, tab **Settings**, **Allowed document file types**, e.g. `.pdf, .docx`. Each type needs its leading dot. Only administrators see this setting. New forms start with the types set by the operators (`FORMBUILDER_ALLOWED_DOCUMENT_FILE_TYPES`).
+
+Every upload is checked: its size, its extension, its actual type by its content (a renamed file is rejected), and for viruses.
+
+## Attachments
+
+The menu **Attachments** lists all uploaded files, with the result of the virus scan:
+
+- **Av passed**: the scan found nothing. Only such files can be opened (if virus scanning is switched on).
+- **Av reason**: why a file did not pass, e.g. the name of the virus, or an error of the scan, which is then retried.
+- **Form submission**: the submission the file belongs to; empty if the submission has been deleted.
+
+## Who can open uploaded files
+
+A link to an uploaded file opens it only for
+
+- signed-in users of the Form Builder, and
+- computers with one of the network addresses set by the operators (`FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST`, exact addresses), e.g. a server that processes the submissions;
+
+and only once the virus scan has passed.
+
+## Deleting uploaded files
+
+Deleting a submission or a form does not delete its uploaded files: they stay on the server, and their entry in **Attachments** loses its submission. Deleting the entry in **Attachments** does not remove the file from the server either. To remove the files completely, ask the operators, see [Backup and maintenance](../ops/backup.md#uploaded-files-of-deleted-submissions).

@@ -1,0 +1,124 @@
+"""
+Build the bilingual documentation, served by the site under /docs/.
+
+    python docs/build.py html       all languages -> _run/docs/html/<lang>/
+    python docs/build.py html --lenient   the same, but warnings do not fail
+                                    the build (scripts/deploy.sh)
+    python docs/build.py update-po  extract the English texts and update the
+                                    catalogs in docs/locale/<lang>/LC_MESSAGES/
+    python docs/build.py stat       translated / fuzzy / untranslated per catalog
+
+The sources are English. Each further language is a set of gettext catalogs,
+and each language is built on its own with `-D language=<lang>`: the standard
+Sphinx approach (https://www.sphinx-doc.org/en/master/usage/advanced/intl.html).
+Untranslated texts appear in English.
+
+`html` builds into a new directory and swaps it in at the end, so a failing
+build leaves the served documentation as it was. Warnings fail the build,
+unless --lenient: a deploy must not stop over a broken link in the docs.
+
+Next to the language directories, `html` writes small pages that send a visitor
+to the documentation in their language: /docs/ itself, and the pages of the
+former single-language documentation (LEGACY_PAGES), which may be bookmarked.
+No make: the container image has none (scripts/deploy.sh calls this script).
+"""
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+DOCS_DIR = Path(__file__).resolve().parent
+BUILD_DIR = DOCS_DIR.parent / "_run" / "docs"
+HTML_DIR = BUILD_DIR / "html"
+LOCALE_DIR = DOCS_DIR / "locale"
+
+# The source language first. Keep in step with html_context["doc_languages"]
+# in conf.py, which labels them in the language switcher.
+LANGUAGES = ["en", "de"]
+TRANSLATIONS = LANGUAGES[1:]
+
+# Pages of the former single-language documentation -> their page now
+LEGACY_PAGES = {
+    "index": "index",
+    "getting-started": "forms/getting-started",
+    "faq": "forms/faq",
+    "fields": "forms/fields",
+    "structure": "forms/structure",
+    "polls": "forms/polls",
+    "setup": "ops/installation",
+}
+
+
+def run(*args):
+    print("+", " ".join(str(arg) for arg in args), flush=True)
+    subprocess.run([str(arg) for arg in args], check=True)
+
+
+def sphinx_build(builder, language, out_dir, strict=True):
+    # Strict: warnings, e.g. a broken link or an inconsistent translation,
+    # fail the build; --keep-going reports all of them first
+    warnings = ["-W", "--keep-going"] if strict else []
+    run(
+        sys.executable, "-m", "sphinx",
+        "-b", builder,
+        "-D", f"language={language}",
+        *warnings,
+        "-d", BUILD_DIR / "doctrees" / builder / language,
+        DOCS_DIR, out_dir,
+    )
+
+
+def build_html(strict=True):
+    new_dir = BUILD_DIR / "html.new"
+    shutil.rmtree(new_dir, ignore_errors=True)
+
+    for language in LANGUAGES:
+        sphinx_build("html", language, new_dir / language, strict=strict)
+
+    redirect = (DOCS_DIR / "_root" / "redirect.html").read_text(encoding="utf-8")
+    redirect = redirect.replace("@LANGUAGES@", ",".join(LANGUAGES))
+    for old_page, page in LEGACY_PAGES.items():
+        (new_dir / f"{old_page}.html").write_text(
+            redirect.replace("@PAGE@", page), encoding="utf-8"
+        )
+
+    # Swap in the new build; WhiteNoise (settings MORE_WHITENOISE) reads the
+    # files when the site starts, which the deploy does afterwards
+    old_dir = BUILD_DIR / "html.old"
+    shutil.rmtree(old_dir, ignore_errors=True)
+    if HTML_DIR.exists():
+        HTML_DIR.rename(old_dir)
+    new_dir.rename(HTML_DIR)
+    shutil.rmtree(old_dir, ignore_errors=True)
+    print(f"Built {', '.join(LANGUAGES)} into {HTML_DIR}")
+
+
+def update_po():
+    pot_dir = BUILD_DIR / "gettext"
+    shutil.rmtree(pot_dir, ignore_errors=True)
+    sphinx_build("gettext", LANGUAGES[0], pot_dir)
+    languages = [arg for language in TRANSLATIONS for arg in ("-l", language)]
+    run(
+        sys.executable, "-m", "sphinx_intl", "update",
+        "-p", pot_dir, "-d", LOCALE_DIR, *languages,
+    )
+
+
+def stat():
+    languages = [arg for language in TRANSLATIONS for arg in ("-l", language)]
+    run(sys.executable, "-m", "sphinx_intl", "stat", "-d", LOCALE_DIR, *languages)
+
+
+COMMANDS = {
+    ("html",): build_html,
+    ("html", "--lenient"): lambda: build_html(strict=False),
+    ("update-po",): update_po,
+    ("stat",): stat,
+}
+
+if __name__ == "__main__":
+    command = COMMANDS.get(tuple(sys.argv[1:]))
+    if command is None:
+        sys.exit(f"Usage: {sys.argv[0]} html [--lenient] | update-po | stat")
+    command()

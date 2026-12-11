@@ -17,8 +17,11 @@ python manage.py compilemessages \
     --ignore=node_modules/* \
     --ignore=staticfiles/*
 
-echo "[deploy] sphinx-build docs"
-sphinx-build -b html docs _run/docs/html --fresh-env --write-all
+echo "[deploy] docs"
+# Never stop a deploy over the documentation: the migrations below must run.
+# A failed build keeps the documentation served so far (docs/build.py).
+python docs/build.py html --lenient \
+    || echo "[deploy] WARNING: documentation build failed, the previous one is still served"
 
 echo "[deploy] migrate"
 python manage.py migrate --noinput

@@ -29,8 +29,9 @@ sqlite-snapshot[django] @ https://github.com/tombreit/sqlite-snapshot/releases/d
 # See env.template for the necessary settings.
 pyclamd
 
-# Documentation
+# Documentation, bilingual EN/DE (see docs/build.py)
 Sphinx
 myst_parser
 linkify-it-py
-furo
+pydata-sphinx-theme
+sphinx-design

@@ -1,0 +1,55 @@
+# Configuration
+
+The Form Builder is configured with environment variables, read from the file `.env` in the project directory. Copy `env.template` to `.env` and adjust it. Variables without a default are required: the site does not start without them.
+
+## General
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `SECRET_KEY` | – | Django's secret key; long and random, keep it secret. |
+| `DEBUG` | `false` | `true` only for development: no HTTPS redirect, any host allowed, emails printed to the console. |
+| `ALLOWED_HOSTS` | – | Host names of the site, comma separated, e.g. `forms.example.org`. Ignored with `DEBUG=true`. |
+| `WAGTAILADMIN_BASE_URL` | – | Protocol and host of the site, without a path, e.g. `https://forms.example.org`. Used for links in notification emails. |
+
+## Email
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `EMAIL_HOST`, `EMAIL_PORT` | – | The SMTP server. |
+| `DEFAULT_FROM_EMAIL` | – | Sender of the submission emails of forms without a **From address**. |
+| `SERVER_EMAIL` | – | Sender of error emails to `DJANGO_ADMINS`. |
+| `EMAIL_SUBJECT_PREFIX` | – | Subject prefix of error emails, e.g. `"[forms.example.org] "`. |
+| `DJANGO_ADMINS` | – | Who gets error emails: `Name:email`, comma separated. |
+
+## Embedding
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `FORMBUILDER_CSP_FRAME_ANCESTORS` | – | Websites that may embed form pages in an iframe, comma separated, e.g. `"https://www.example.org,https://intranet.example.org"`. All other pages, the admin included, can only be framed by the site itself. |
+
+## Uploads
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `FORMBUILDER_MAX_UPLOAD_MB` | `3` | Maximum size of an uploaded file, in megabytes. |
+| `FORMBUILDER_ALLOWED_IMAGE_FILE_TYPES` | `.jpg,.jpeg,.png` | File types of **Image file** fields, for all forms. |
+| `FORMBUILDER_ALLOWED_DOCUMENT_FILE_TYPES` | `.pdf,.txt` | File types of **Document file** fields for new forms; administrators can change them per form. |
+| `FORMBUILDER_USE_ANTIVIR_SERVICE` | `true` | Scan uploads with ClamAV. With `false`, files are released without a scan. |
+| `FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST` | – | Network addresses that may open uploaded files without signing in, comma separated, exact addresses (no networks), e.g. a server that processes submissions. |
+
+## User directory (LDAP)
+
+With `AUTH_LDAP=true`, people sign in with their directory account (email address or `sAMAccountName`), and the following variables are required. Passwords are then managed in the directory only.
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `AUTH_LDAP` | `false` | Sign in via LDAP / Active Directory. |
+| `AUTH_LDAP_SERVER_URI` | – | e.g. `ldaps://ldap.example.org` |
+| `AUTH_LDAP_BIND_DN`, `AUTH_LDAP_BIND_PASSWORD` | – | The account used to search the directory. |
+| `AUTH_LDAP_USERS_DN` | – | Where users and groups are searched, e.g. `cn=Users,dc=example,dc=org`. |
+| `AUTH_LDAP_GROUP_SUPERUSERS` | – | DN of the group whose members become administrators (superusers). |
+| `AUTH_LDAP_GROUP_STAFF` | – | DN of a group whose members may sign in. |
+| `AUTH_LDAP_GROUP_EDITORS` | – | DN of a group whose members may sign in. |
+| `AUTH_LDAP_MIRROR_GROUPS` | – | Names of directory groups whose memberships are copied into the groups of the same name at every sign-in, comma separated. See [Areas and permissions](../admin/areas-and-permissions.md#sign-in-with-the-user-directory-ldap). |
+
+Only members of one of the three groups `AUTH_LDAP_GROUP_*` may sign in. What they may do in the admin is decided by the permissions of their groups.

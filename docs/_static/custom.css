@@ -1,0 +1,16 @@
+/* Language switcher in the header: the current language, then the others */
+.waf-language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.waf-language-current {
+  font-weight: 600;
+}
+
+/* The prominent link to the Form Builder on the start page */
+.waf-start-tool .sd-card-body {
+  font-size: 1.1rem;
+}

@@ -2,7 +2,7 @@
 Embed mode tests.
 
 With ?embed=true a form page drops navbar and footer and loads the child side
-of iframe-resizer (README, "iFrame"). Embed mode has to survive the submit,
+of iframe-resizer (docs/forms/embedding.md). Embed mode has to survive the submit,
 and a submitted page is flagged so iframe-resizer.config.js can scroll the
 embedding page to the top of the form.
 """

@@ -1,0 +1,59 @@
+# Development
+
+## Tests
+
+The test suite uses `pytest` and `pytest-django`:
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+The configuration is in `pytest.ini`; the tests live next to the code they cover (e.g. `wagtail_api_forms/formpages/tests/`).
+
+## Static assets
+
+```bash
+npm install && npm run build
+```
+
+## Translations of the app
+
+```bash
+./manage.py makemessages --locale de --ignore=assets/* --ignore=node_modules/* --ignore=staticfiles/* --ignore=.venv/*
+./manage.py compilemessages --ignore=assets/* --ignore=node_modules/* --ignore=staticfiles/* --ignore=.venv/*
+```
+
+## Documentation
+
+The documentation is built with [Sphinx](https://www.sphinx-doc.org/), [MyST](https://myst-parser.readthedocs.io/) (Markdown) and the [PyData theme](https://pydata-sphinx-theme.readthedocs.io/). It is bilingual, the standard way of Sphinx ([Internationalization](https://www.sphinx-doc.org/en/master/usage/advanced/intl.html)):
+
+- The Markdown sources in `docs/` are **English**.
+- The German translation is a set of gettext catalogs, one per page: `docs/locale/de/LC_MESSAGES/<page>.po`.
+- Each language is built on its own into `_run/docs/html/<language>/`. Untranslated texts appear in English: the pages of this section are not translated.
+- `/docs/` sends visitors to the language of their browser, or to the one they chose in the language switcher.
+
+### Build
+
+```bash
+python docs/build.py html      # or: make --directory docs html
+```
+
+Warnings fail the build, e.g. a broken link or a translation whose links differ from the original.
+
+### Translate
+
+1. Change the English Markdown.
+2. Update the catalogs: `python docs/build.py update-po`. New texts get an empty translation; changed texts are marked *fuzzy*, with the old translation as a suggestion.
+3. Translate in `docs/locale/de/LC_MESSAGES/`, with a PO editor such as [Poedit](https://poedit.net/) or a text editor. Check every *fuzzy* entry and remove its `#, fuzzy` mark: fuzzy entries are not used.
+4. `python docs/build.py stat` shows what is left, then build.
+
+Good to know:
+
+- A translation (`msgstr`) is Markdown, like the original: keep links, `**bold**` and `` `code` `` in it.
+- Raw HTML is not translated: use MyST syntax, e.g. `{dropdown}` from [sphinx-design](https://sphinx-design.readthedocs.io/) instead of `<details>`.
+- Code blocks are not translated.
+- The anchors of headings are made from the English headings, so links to anchors work in every language.
+- Screenshots: `docs/img/<name>.png`; a German version `docs/img/<name>.de.png` is used in the German build if it exists.
+- The texts of the header (`docs/_templates/`) are translated in `docs/locale/de/LC_MESSAGES/sphinx.po`.
+- Another language: add it to `LANGUAGES` in `docs/build.py` and to `html_context["doc_languages"]` in `docs/conf.py`.

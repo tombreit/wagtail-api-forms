@@ -353,7 +353,7 @@ SECURE_CSP = {
     "frame-ancestors": [CSP.SELF],
 }
 
-# Form pages may be embedded via iframe on these third party sites (README, "iFrame").
+# Form pages may be embedded via iframe on these third party sites (docs/forms/embedding.md).
 # Applied in FormPage.serve(); csp_override replaces the policy, it doesn't merge.
 FORMBUILDER_FORMPAGE_CSP = {
     **SECURE_CSP,

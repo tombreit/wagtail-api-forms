@@ -1,20 +1,13 @@
-# Minimal makefile for Sphinx documentation
-#
+# Shortcuts for docs/build.py, which builds the bilingual documentation.
+# Run from the project root: make --directory docs html
 
-# You can set these variables from the command line, and also
-# from the environment for the first two.
-SPHINXOPTS    ?= -a
-SPHINXBUILD   ?= sphinx-build
-SOURCEDIR     = .
-BUILDDIR      = ../_run/docs
+.PHONY: html update-po stat
 
-# Put it first so that "make" without argument is like "make help".
-help:
-	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+html:
+	python build.py html
 
-.PHONY: help Makefile
+update-po:
+	python build.py update-po
 
-# Catch-all target: route all unknown targets to Sphinx using the new
-# "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
-%: Makefile
-	@$(SPHINXBUILD) -M $@ "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
+stat:
+	python build.py stat

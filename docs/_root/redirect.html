@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Form Builder Documentation</title>
+  <script>
+    // Written by docs/build.py for /docs/ and for the pages of the former
+    // single-language documentation: send the visitor to @PAGE@ in the
+    // language they chose in the language switcher before, or else in the
+    // first language of their browser that the documentation has.
+    (function () {
+      var languages = "@LANGUAGES@".split(",");
+      var chosen = null;
+      try {
+        chosen = window.localStorage.getItem("waf-docs-language");
+      } catch (error) {
+        // Storage blocked: go by the browser's languages
+      }
+      var preferred = [chosen].concat(navigator.languages || [navigator.language]);
+      var language = languages[0];
+      for (var i = 0; i < preferred.length; i++) {
+        var code = (preferred[i] || "").slice(0, 2).toLowerCase();
+        if (languages.indexOf(code) !== -1) {
+          language = code;
+          break;
+        }
+      }
+      window.location.replace(language + "/@PAGE@.html" + window.location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p><a href="en/@PAGE@.html" hreflang="en" lang="en">Form Builder Documentation (English)</a></p>
+  <p><a href="de/@PAGE@.html" hreflang="de" lang="de">Dokumentation des Form Builders (Deutsch)</a></p>
+</body>
+</html>

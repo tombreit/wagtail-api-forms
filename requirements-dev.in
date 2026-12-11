@@ -2,3 +2,6 @@
 
 pytest
 pytest-django
+
+# Translating the documentation (docs/build.py update-po, stat)
+sphinx-intl
