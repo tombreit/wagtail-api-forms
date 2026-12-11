@@ -92,11 +92,3 @@ msgstr ""
 "sehen die Einsendungen aller Formulare, die einen Eintrag unter **API-"
 "Zugänge** haben."
 
-#~ msgid ""
-#~ "**Allow the token for a form**: "
-#~ "menu **Token Forms** → add an "
-#~ "entry with the **Form** and the "
-#~ "**Api user** (shown as user name "
-#~ "and token)."
-#~ msgstr ""
-

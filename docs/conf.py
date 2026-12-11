@@ -6,6 +6,16 @@
 # is built separately, with `-D language=de`, into its own directory below
 # /docs/: see build.py, which also holds the list of languages.
 import datetime
+import os
+import sys
+from pathlib import Path
+
+import environ
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(BASE_DIR))
+
+from wagtail_api_forms.contact import parse_contact  # noqa: E402
 
 
 # -- Project information -----------------------------------------------------
@@ -13,6 +23,21 @@ import datetime
 project = "Form Builder"
 author = "Thomas Breitner"
 copyright = f"{datetime.date.today().year}, {author}"
+
+
+# -- This instance -----------------------------------------------------------
+
+# The documentation is built on each instance (scripts/deploy.sh), with its
+# .env, like the settings (wagtail_api_forms/settings/base.py). From it: whom to
+# ask for access and with questions, `{{ contact }}` in the pages (see setup()).
+environ.Env.read_env(BASE_DIR / ".env")
+CONTACT = parse_contact(os.environ.get("FORMBUILDER_CONTACT_EMAIL", ""))
+# Without one, in the language being built; only used after a colon, so that
+# the German case fits
+CONTACT_FALLBACK = {
+    "en": "the administrators of your Form Builder",
+    "de": "die Administration Ihres Form Builders",
+}
 
 
 # -- General configuration ---------------------------------------------------
@@ -105,3 +130,23 @@ myst_enable_extensions = [
     "substitution",
     "tasklist",
 ]
+
+# Filled in by setup(), once the language of the build is known
+myst_substitutions = {}
+
+
+def _set_contact(app, config):
+    """`{{ contact }}`: the contact of this instance as an email link, or the
+    fallback in the language being built. `-D language=de` is applied after
+    this file is read, so only config-inited knows the language. MyST keeps the
+    placeholder in the extracted messages and fills it in translations, too."""
+    if CONTACT:
+        name = "".join(f"\\{c}" if c in "[]*_`\\<>" else c for c in CONTACT.name)
+        value = f"[{name}]({CONTACT.mailto})"
+    else:
+        value = CONTACT_FALLBACK.get(config.language, CONTACT_FALLBACK["en"])
+    config.myst_substitutions = {**config.myst_substitutions, "contact": value}
+
+
+def setup(app):
+    app.connect("config-inited", _set_contact)

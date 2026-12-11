@@ -39,6 +39,18 @@ Permissions are given to groups, not to single users.
 
 Who may edit a form sees its submissions, in the menu **Forms**.
 
+## Onboarding a new user
+
+Three steps, often done by different people:
+
+1. **Signing in.** With a user directory, the person has to be a member of one of the directory groups that may sign in (see below). These groups are usually managed by the IT department.
+2. **Entering the Form Builder.** A group with **Can access Wagtail admin**. With a mirrored directory group (see below), this comes with step 1.
+3. **An area.** Membership in a group with the page permissions of the area, see [Give access to an area](#give-access-to-an-area).
+
+After steps 1 and 2, the person can sign in; until step 3, the start page of the Form Builder tells them that they have no area yet.
+
+New users write to the contact for access that the operators set (`FORMBUILDER_CONTACT_EMAIL`, see [Configuration](../ops/configuration.md#general)). It is shown on the sign-in page, on that start page, and in this documentation. Set it to whoever coordinates the three steps, e.g. the IT service desk.
+
 ## Sign-in with the user directory (LDAP)
 
 If the Form Builder is connected to a user directory (LDAP or Active Directory), people sign in with their work account: with their email address or their user name. Passwords are managed in the directory, not in the Form Builder.

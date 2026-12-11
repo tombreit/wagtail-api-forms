@@ -10,6 +10,7 @@ The Form Builder is configured with environment variables, read from the file `.
 | `DEBUG` | `false` | `true` only for development: no HTTPS redirect, any host allowed, emails printed to the console. |
 | `ALLOWED_HOSTS` | – | Host names of the site, comma separated, e.g. `forms.example.org`. Ignored with `DEBUG=true`. |
 | `WAGTAILADMIN_BASE_URL` | – | Protocol and host of the site, without a path, e.g. `https://forms.example.org`. Used for links in notification emails. |
+| `FORMBUILDER_CONTACT_EMAIL` | empty | Whom new users ask for access, and everyone with questions: an address or `Name <address>`, e.g. `"IT-Service <it@example.org>"`. Shown on the sign-in page, on the start page of the admin for users without an area, and in the documentation (built at deploy time: rebuild it after a change, `python docs/build.py html`). Empty: a general note to contact the administrators. |
 
 ## Email
 

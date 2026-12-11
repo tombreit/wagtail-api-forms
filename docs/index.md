@@ -19,7 +19,7 @@ Sign in with your email address or user name, and your password. The button **Op
 
 ## Your first form in five steps
 
-1. [Open the Form Builder](forms/getting-started.md#open-the-form-builder) and sign in.
+1. Ask for access (contact: {{ contact }}), then [open the Form Builder](forms/getting-started.md#open-the-form-builder) and sign in.
 2. In your area, [add a form page](forms/getting-started.md#create-a-form).
 3. Add the [form fields](forms/fields.md): name, email address, a choice, a file upload …
 4. Check it in the [preview](forms/getting-started.md#preview), then [publish](forms/getting-started.md#publish) it.
@@ -62,7 +62,9 @@ Installation, configuration, deployment, backup, API reference. For the people w
 
 ## Help and contact
 
-Questions, problems or ideas: please contact [Thomas Breitner](mailto:t.breitner@csl.mpg.de), or open an [issue](https://gitlab.gwdg.de/t.breitner/wagtail-api-forms/-/issues).
+Access, questions and problems with this Form Builder: {{ contact }}.
+
+Bugs and ideas for the software itself: the [issues](https://gitlab.gwdg.de/t.breitner/wagtail-api-forms/-/issues) of the project.
 
 ```{toctree}
 :hidden:

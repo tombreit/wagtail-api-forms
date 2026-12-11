@@ -94,9 +94,9 @@ Open the Form Builder at `/admin/` and sign in with your email address or user n
 ### I cannot sign in
 
 - Use the same email address or user name and password as for your work account.
-- You may only sign in if the administrators have given you access. Ask them.
+- Without access, signing in fails the same way as with a wrong password: *… didn't match, or you have no access to the Form Builder yet*. Ask for access: {{ contact }}.
 - The Form Builder cannot reset passwords that belong to your work account; ask your IT department.
 
 ### I do not see my form, or my area
 
-Permissions are given per area: everyone sees only the areas and forms they may edit. Ask the administrators for access to the area. See [Areas and permissions](../admin/areas-and-permissions.md).
+Permissions are given per area: everyone sees only the areas and forms they may edit. Ask for access to the area: {{ contact }}. See [Areas and permissions](../admin/areas-and-permissions.md).

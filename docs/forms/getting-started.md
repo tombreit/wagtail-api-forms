@@ -2,8 +2,9 @@
 
 ## What you need
 
+- **Access.** Signing in only works once access has been granted to you, e.g. by adding you to a group in the central user directory of your organisation. Ask for it: {{ contact }}. Say which department or project you create forms for: that is your area (see below).
 - **An account.** You sign in with your email address or user name and your password. If your organisation connects the Form Builder to its central user directory, this is your usual work account.
-- **An area to work in.** Forms are grouped in areas, e.g. one per department or project. The administrators give you access to the areas you work in; until then, you can sign in but see no forms.
+- **An area to work in.** Forms are grouped in areas, e.g. one per department or project. Until you have access to an area, the start page of the Form Builder says so, and you see no forms.
 
 ## Open the Form Builder
 

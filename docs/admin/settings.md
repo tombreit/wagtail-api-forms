@@ -33,7 +33,7 @@ The notice is the same for all forms. Information that only applies to one form 
 
 ## Footer links
 
-The menu **Snippets** → **Footer links** holds the links in the footer of the public pages, e.g. to the imprint and the privacy policy. Each link points to an external address or to a page of the Form Builder.
+**Settings** → **Snippets** → **Footer links** holds the links in the footer of the public pages, e.g. to the imprint and the privacy policy. Each link points to an external address or to a page of the Form Builder.
 
 There is one set of footer links per language: create it once, then add the other language with **Translate** in the list of snippets, and translate the link titles.
 
