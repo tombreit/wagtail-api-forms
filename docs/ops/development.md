@@ -30,7 +30,7 @@ The documentation is built with [Sphinx](https://www.sphinx-doc.org/), [MyST](ht
 
 - The Markdown sources in `docs/` are **English**.
 - The German translation is a set of gettext catalogs, one per page: `docs/locale/de/LC_MESSAGES/<page>.po`.
-- Each language is built on its own into `_run/docs/html/<language>/`. Untranslated texts appear in English: the pages of this section are not translated.
+- Each language is built on its own into `_run/docs/html/<language>/`. Untranslated texts appear in English: the pages of this section are not translated, and `update-po` makes no catalogs for them, except for its start page (`ENGLISH_ONLY` in `docs/build.py`).
 - `/docs/` sends visitors to the language of their browser, or to the one they chose in the language switcher.
 
 ### Build

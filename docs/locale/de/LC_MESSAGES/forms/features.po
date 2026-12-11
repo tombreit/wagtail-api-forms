@@ -1,0 +1,116 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Thomas Breitner
+# This file is distributed under the same license as the Form Builder
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Form Builder \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 22:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Features"
+msgstr "Funktionen"
+
+msgid ""
+"The Form Builder is based on the [Wagtail form "
+"builder](https://docs.wagtail.org/en/latest/reference/contrib/forms/) and"
+" adds:"
+msgstr ""
+"Der Form Builder baut auf dem [Wagtail-"
+"Formularbaukasten](https://docs.wagtail.org/en/latest/reference/contrib/forms/)"
+" auf und ergänzt:"
+
+msgid ""
+"**Field types** for uploaded images and documents, a multiple choice "
+"field with search while typing, and date and time fields with a date "
+"picker. See [Fields](fields.md)."
+msgstr ""
+"**Feldtypen** für hochgeladene Bilder und Dokumente, ein "
+"Mehrfachauswahlfeld mit Suche beim Tippen sowie Datums- und Zeitfelder "
+"mit Datumsauswahl. Siehe [Felder](fields.md)."
+
+msgid ""
+"**Settings per field type**: the editor shows only the settings that "
+"apply to the chosen field type."
+msgstr ""
+"**Einstellungen je Feldtyp**: Der Editor zeigt nur die Einstellungen, die"
+" für den gewählten Feldtyp gelten."
+
+msgid ""
+"**Multi-step forms**: page breaks split a form into steps, each checked "
+"before moving on. See [Structuring a form](structure.md)."
+msgstr ""
+"**Mehrstufige Formulare**: Seitenumbrüche teilen ein Formular in "
+"Schritte, die jeweils vor dem Weitergehen geprüft werden. Siehe [Ein "
+"Formular gliedern](structure.md)."
+
+msgid ""
+"**Thank-you page** with optional poll results: how often each option of "
+"the choice questions was chosen. See [Thank-you page and "
+"polls](polls.md)."
+msgstr ""
+"**Danke-Seite** mit optionalen Umfrage-Ergebnissen: wie oft jede Option "
+"der Auswahlfragen gewählt wurde. Siehe [Danke-Seite und "
+"Umfragen](polls.md)."
+
+msgid ""
+"**Embedding** in other websites, with automatic height. See [Embedding a "
+"form](embedding.md)."
+msgstr ""
+"**Einbetten** in andere Websites, mit automatischer Höhe. Siehe [Ein "
+"Formular einbetten](embedding.md)."
+
+msgid ""
+"**Multilingual forms**, and the Form Builder itself in several languages."
+" See [Multilingual forms](multilingual.md)."
+msgstr ""
+"**Mehrsprachige Formulare**, und der Form Builder selbst in mehreren "
+"Sprachen. Siehe [Mehrsprachige Formulare](multilingual.md)."
+
+msgid "**Captcha**, optional per form."
+msgstr "**Captcha**, optional je Formular."
+
+msgid ""
+"**Privacy**: a short privacy notice below the submit button, shortened IP"
+" addresses, the thank-you page only for the person who submitted. See "
+"[Privacy checklist](privacy.md)."
+msgstr ""
+"**Datenschutz**: ein kurzer Datenschutzhinweis unter dem Absende-Button, "
+"gekürzte IP-Adressen, die Danke-Seite nur für die Person, die das "
+"Formular abgeschickt hat. Siehe [Checkliste Datenschutz](privacy.md)."
+
+msgid ""
+"**Protected uploads**: files are checked for size, type and viruses, and "
+"can only be opened by signed-in users or from approved networks."
+msgstr ""
+"**Geschützte Uploads**: Dateien werden auf Größe, Typ und Viren geprüft "
+"und lassen sich nur von angemeldeten Benutzern oder aus freigegebenen "
+"Netzen öffnen."
+
+msgid ""
+"**Email notifications** and an **API** for fetching submissions. See "
+"[Submissions](submissions.md)."
+msgstr ""
+"**Benachrichtigung per E-Mail** und eine **API** zum Abrufen der "
+"Einsendungen. Siehe [Einsendungen](submissions.md)."
+
+msgid "**Branding**: logo, colours, footer links of your organisation."
+msgstr "**Branding**: Logo, Farben, Footer-Links Ihrer Einrichtung."
+
+msgid "![Example of a published form](../img/form-public.png)"
+msgstr "![Beispiel eines veröffentlichten Formulars](../img/form-public.png)"
+
+msgid "Example of a published form"
+msgstr "Beispiel eines veröffentlichten Formulars"
+

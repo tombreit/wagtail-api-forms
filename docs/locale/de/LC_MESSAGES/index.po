@@ -1,0 +1,170 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Thomas Breitner
+# This file is distributed under the same license as the Form Builder
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Form Builder \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 22:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Form Builder documentation"
+msgstr "Dokumentation des Form Builders"
+
+msgid ""
+"With the Form Builder you create web forms yourself, without any "
+"programming: registrations, applications, surveys, contact forms. You "
+"publish them under their own address or embed them in another website, "
+"and you evaluate the submissions in the Form Builder."
+msgstr ""
+"Mit dem Form Builder erstellen Sie Webformulare selbst, ganz ohne "
+"Programmierung: Anmeldungen, Bewerbungen, Umfragen, Kontaktformulare. Sie"
+" veröffentlichen sie unter einer eigenen Adresse oder betten sie in eine "
+"andere Website ein und werten die Einsendungen im Form Builder aus."
+
+msgid "Open the Form Builder"
+msgstr "Form Builder öffnen"
+
+msgid ""
+"Sign in with your email address or user name, and your password. The "
+"button **Open the Form Builder** at the top of every page of this "
+"documentation leads there, too."
+msgstr ""
+"Melden Sie sich mit Ihrer E-Mail-Adresse oder Ihrem Benutzernamen und "
+"Ihrem Passwort an. Auch der Button **Form Builder öffnen** oben auf jeder"
+" Seite dieser Dokumentation führt dorthin."
+
+msgid ""
+"**Looking for a form?** Every form has its own address, such as "
+"`https://<server>/en/<area>/<form>/`. Use the link you have been given. "
+"The start page of the server (`/`) never shows a form: it only says "
+"*There is no form for this URL*."
+msgstr ""
+"**Sie suchen ein Formular?** Jedes Formular hat eine eigene Adresse, etwa"
+" `https://<server>/de/<bereich>/<formular>/`. Verwenden Sie den Link, den"
+" Sie erhalten haben. Die Startseite des Servers (`/`) zeigt nie ein "
+"Formular, dort steht nur *Kein Formular für diese URL gefunden.*"
+
+msgid "Your first form in five steps"
+msgstr "Ihr erstes Formular in fünf Schritten"
+
+msgid ""
+"[Open the Form Builder](forms/getting-started.md#open-the-form-builder) "
+"and sign in."
+msgstr ""
+"[Öffnen Sie den Form Builder](forms/getting-started.md#open-the-form-"
+"builder) und melden Sie sich an."
+
+msgid "In your area, [add a form page](forms/getting-started.md#create-a-form)."
+msgstr ""
+"[Legen Sie in Ihrem Bereich eine Formularseite an](forms/getting-"
+"started.md#create-a-form)."
+
+msgid ""
+"Add the [form fields](forms/fields.md): name, email address, a choice, a "
+"file upload …"
+msgstr ""
+"Fügen Sie die [Formularfelder](forms/fields.md) hinzu: Name, E-Mail-"
+"Adresse, eine Auswahl, ein Datei-Upload …"
+
+msgid ""
+"Check it in the [preview](forms/getting-started.md#preview), then "
+"[publish](forms/getting-started.md#publish) it."
+msgstr ""
+"Prüfen Sie das Formular in der [Vorschau](forms/getting-"
+"started.md#preview) und [veröffentlichen](forms/getting-"
+"started.md#publish) Sie es."
+
+msgid ""
+"Share the link, or [embed the form](forms/embedding.md) in another "
+"website. The [submissions](forms/submissions.md) are listed in the Form "
+"Builder, and can be sent to you by email."
+msgstr ""
+"Teilen Sie den Link oder [betten Sie das Formular](forms/embedding.md) in"
+" eine andere Website ein. Die [Einsendungen](forms/submissions.md) finden"
+" Sie im Form Builder, auf Wunsch auch per E-Mail."
+
+msgid "Sections"
+msgstr "Bereiche dieser Dokumentation"
+
+msgid "Creating forms"
+msgstr "Formulare erstellen"
+
+msgid "Create, publish, embed and evaluate forms. For everyone who builds forms."
+msgstr ""
+"Formulare erstellen, veröffentlichen, einbetten und auswerten. Für alle, "
+"die Formulare bauen."
+
+msgid "Administration"
+msgstr "Formular-Tool verwalten"
+
+msgid ""
+"Branding, areas and permissions, API access. For the administrators of "
+"the Form Builder."
+msgstr ""
+"Branding, Bereiche und Berechtigungen, API-Zugänge. Für die "
+"Administration des Form Builders."
+
+msgid "Operations & development"
+msgstr "Betrieb & Entwicklung"
+
+msgid ""
+"Installation, configuration, deployment, backup, API reference. For the "
+"people who run the server."
+msgstr ""
+"Installation, Konfiguration, Deployment, Backup, API-Referenz. Für alle, "
+"die den Server betreiben (auf Englisch)."
+
+msgid "Frequent questions"
+msgstr "Häufige Fragen"
+
+msgid ""
+"[The start page of the server shows no form](forms/faq.md#the-start-page-"
+"of-the-server-shows-no-form)"
+msgstr ""
+"[Die Startseite des Servers zeigt kein Formular](forms/faq.md#the-start-"
+"page-of-the-server-shows-no-form)"
+
+msgid "[I cannot sign in](forms/faq.md#i-cannot-sign-in)"
+msgstr "[Ich kann mich nicht anmelden](forms/faq.md#i-cannot-sign-in)"
+
+msgid ""
+"[I do not see my form, or my area](forms/faq.md#i-do-not-see-my-form-or-"
+"my-area)"
+msgstr ""
+"[Ich sehe mein Formular oder meinen Bereich nicht](forms/faq.md#i-do-not-"
+"see-my-form-or-my-area)"
+
+msgid ""
+"[An uploaded file cannot be opened](forms/faq.md#an-uploaded-file-cannot-"
+"be-opened)"
+msgstr ""
+"[Eine hochgeladene Datei lässt sich nicht öffnen](forms/faq.md#an-"
+"uploaded-file-cannot-be-opened)"
+
+msgid "[All questions](forms/faq.md)"
+msgstr "[Alle Fragen](forms/faq.md)"
+
+msgid "Help and contact"
+msgstr "Hilfe und Kontakt"
+
+msgid ""
+"Questions, problems or ideas: please contact [Thomas "
+"Breitner](mailto:t.breitner@csl.mpg.de), or open an "
+"[issue](https://gitlab.gwdg.de/t.breitner/wagtail-api-forms/-/issues)."
+msgstr ""
+"Fragen, Probleme oder Ideen: Bitte wenden Sie sich an [Thomas "
+"Breitner](mailto:t.breitner@csl.mpg.de) oder legen Sie ein "
+"[Issue](https://gitlab.gwdg.de/t.breitner/wagtail-api-forms/-/issues) an."
+

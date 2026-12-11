@@ -1,0 +1,288 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Thomas Breitner
+# This file is distributed under the same license as the Form Builder
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Form Builder \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 22:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Thank-you page and polls"
+msgstr "Danke-Seite und Umfragen"
+
+msgid "The thank-you page"
+msgstr "Die Danke-Seite"
+
+msgid ""
+"After submitting a form, visitors come to its thank-you page (`<address "
+"of the form>/thank-you/`). This applies to all forms."
+msgstr ""
+"Nach dem Absenden eines Formulars kommen Besucherinnen und Besucher auf "
+"seine Danke-Seite (`<adresse des formulars>/thank-you/`). Das gilt für "
+"alle Formulare."
+
+msgid ""
+"It shows the **Thank you text** of the form (section **After "
+"submitting**). If there is none, it says \"Thank you. Your answers have "
+"been sent.\""
+msgstr ""
+"Sie zeigt den **Danke-Text** des Formulars (Abschnitt **Nach dem "
+"Absenden**). Gibt es keinen, steht dort „Vielen Dank. Ihre Angaben wurden"
+" übermittelt.“"
+
+msgid "Reloading the page does not submit the form again."
+msgstr "Neu laden schickt das Formular nicht noch einmal ab."
+
+msgid ""
+"Only the person who has just submitted the form sees the thank-you page, "
+"and only for 30 minutes; everyone else is sent to the form. So on a "
+"shared computer, the next person does not see the answers of the previous"
+" one."
+msgstr ""
+"Nur wer das Formular gerade abgeschickt hat, sieht die Danke-Seite, und "
+"nur 30 Minuten lang; alle anderen werden zum Formular geleitet. So sieht "
+"an einem gemeinsam genutzten Rechner die nächste Person nicht die "
+"Antworten der vorigen."
+
+msgid "A link leads back to the (empty) form, to fill it in again."
+msgstr ""
+"Ein Link führt zurück zum (leeren) Formular, um es noch einmal "
+"auszufüllen."
+
+msgid "Embedded forms (`?embed=true`) stay embedded."
+msgstr "Eingebettete Formulare (`?embed=true`) bleiben eingebettet."
+
+msgid ""
+"In the editor, the preview mode **Landing page** shows what the thank-you"
+" page looks like."
+msgstr ""
+"Im Editor zeigt der Vorschau-Modus **Landingpage**, wie die Danke-Seite "
+"aussieht."
+
+msgid "Show results"
+msgstr "Ergebnisse zeigen"
+
+msgid "For polls, the thank-you page can show the results so far:"
+msgstr "Bei Umfragen kann die Danke-Seite die bisherigen Ergebnisse zeigen:"
+
+msgid ""
+"Create a form with choice questions: **Radio buttons**, **Drop down**, "
+"**Checkboxes**, **Multiple select** or **Multiple Choice (typeahead)**."
+msgstr ""
+"Legen Sie ein Formular mit Auswahlfragen an: **Radiobuttons**, "
+"**Dropdown**, **Checkboxen**, **Mehrfachauswahl** oder **Mehrfachauswahl "
+"(typeahead)**."
+
+msgid ""
+"On the tab **Content**, section **After submitting**, tick **Show poll "
+"results after submitting**."
+msgstr ""
+"Setzen Sie im Reiter **Inhalt**, Abschnitt **Nach dem Absenden**, den "
+"Haken bei **Umfrage-Ergebnisse nach dem Absenden zeigen**."
+
+msgid "Publish."
+msgstr "Veröffentlichen Sie."
+
+msgid ""
+"After submitting, visitors see \"Results so far\" below the thank-you "
+"text: for every choice question, how often each option was chosen, in "
+"percent and as a count. Their own answers are marked."
+msgstr ""
+"Nach dem Absenden sehen Besucherinnen und Besucher unter dem Danke-Text "
+"„Bisherige Ergebnisse“: für jede Auswahlfrage, wie oft jede Option "
+"gewählt wurde, in Prozent und als Anzahl. Ihre eigenen Antworten sind "
+"markiert."
+
+msgid "Results of a poll on the thank-you page"
+msgstr "Ergebnisse einer Umfrage auf der Danke-Seite"
+
+msgid "How the numbers are calculated:"
+msgstr "So werden die Zahlen berechnet:"
+
+msgid "All submissions of the form are counted, including the one just submitted."
+msgstr ""
+"Gezählt werden alle Einsendungen des Formulars, einschließlich der gerade"
+" abgeschickten."
+
+msgid ""
+"\"24 answers\" below a question: so many submissions chose something for "
+"this question. The percentages refer to this number."
+msgstr ""
+"„24 Antworten“ unter einer Frage: So viele Einsendungen haben bei dieser "
+"Frage etwas gewählt. Die Prozentwerte beziehen sich auf diese Zahl."
+
+msgid ""
+"For questions with several possible answers (**Checkboxes**, **Multiple "
+"select**, **Multiple Choice (typeahead)**), the percentages can add up to"
+" more than 100; the question then says so (\"more than one choice "
+"possible\")."
+msgstr ""
+"Bei Fragen mit mehreren möglichen Antworten (**Checkboxen**, "
+"**Mehrfachauswahl**, **Mehrfachauswahl (typeahead)**) können die "
+"Prozentwerte zusammen mehr als 100 ergeben; die Frage sagt das dann dazu "
+"(„Mehrfachauswahl möglich“)."
+
+msgid ""
+"Answers to other questions (free text, email, date, uploads and so on) "
+"are never shown, as they can contain personal data."
+msgstr ""
+"Antworten auf andere Fragen (Freitext, E-Mail, Datum, Uploads usw.) "
+"werden nie gezeigt, da sie personenbezogene Daten enthalten können."
+
+msgid "Example: poll about the institute day"
+msgstr "Beispiel: Umfrage zum Institutstag"
+
+msgid ""
+"Before the next institute day, the staff are to vote on its format and "
+"topics."
+msgstr ""
+"Vor dem nächsten Institutstag sollen die Mitarbeitenden über Format und "
+"Themen abstimmen."
+
+msgid "Create a new form page \"Poll about the institute day\"."
+msgstr "Legen Sie eine neue Formularseite „Umfrage zum Institutstag“ an."
+
+msgid "Add these form fields:"
+msgstr "Fügen Sie diese Formularfelder hinzu:"
+
+msgid "Field type"
+msgstr "Feldtyp"
+
+msgid "Label"
+msgstr "Beschriftung"
+
+msgid "Choices"
+msgstr "Auswahl"
+
+msgid "Required"
+msgstr "Erforderlich"
+
+msgid "Radio buttons"
+msgstr "Radiobuttons"
+
+msgid "Which format do you prefer for the institute day?"
+msgstr "Welches Format bevorzugen Sie für den Institutstag?"
+
+msgid "In person, Hybrid, Online"
+msgstr "Präsenz, Hybrid, Online"
+
+msgid "✓"
+msgstr "✓"
+
+msgid "Checkboxes"
+msgstr "Checkboxen"
+
+msgid "Which topics interest you?"
+msgstr "Welche Themen interessieren Sie?"
+
+msgid "Criminology, Criminal law, Public law, Research methods"
+msgstr "Kriminologie, Strafrecht, Öffentliches Recht, Forschungsmethoden"
+
+msgid "How often do you attend events of the institute?"
+msgstr "Wie oft besuchen Sie Veranstaltungen des Instituts?"
+
+msgid "Rarely, Several times a year, Monthly"
+msgstr "Selten, Mehrmals im Jahr, Monatlich"
+
+msgid "Multi-line text"
+msgstr "Mehrzeiliger Text"
+
+msgid "Suggestions"
+msgstr "Anregungen"
+
+msgid "Enter the **Choices** one per line."
+msgstr "Geben Sie die Optionen unter **Auswahl** eine je Zeile ein."
+
+msgid ""
+"In the section **After submitting**, enter a **Thank you text** such as "
+"\"Thank you for taking part! This is how people have voted so far:\" and "
+"tick **Show poll results after submitting**."
+msgstr ""
+"Tragen Sie im Abschnitt **Nach dem Absenden** einen **Danke-Text** ein, "
+"etwa „Danke fürs Mitmachen! So wurde bisher abgestimmt:“, und setzen Sie "
+"den Haken bei **Umfrage-Ergebnisse nach dem Absenden zeigen**."
+
+msgid "Test (see below), delete the test submissions, publish and share the link."
+msgstr ""
+"Testen (siehe unten), die Testeinsendungen löschen, veröffentlichen und "
+"den Link teilen."
+
+msgid ""
+"The thank-you page then shows the results of the first three questions, "
+"as in the picture above. The \"Suggestions\" are only visible in the "
+"submissions and the export."
+msgstr ""
+"Die Danke-Seite zeigt dann die Ergebnisse der ersten drei Fragen, wie im "
+"Bild oben. Die „Anregungen“ sind nur in den Einsendungen und im Export zu"
+" sehen."
+
+msgid "Tips"
+msgstr "Tipps"
+
+msgid ""
+"**Delete test submissions before the start.** Otherwise they count. See "
+"[Submissions](submissions.md#delete-submissions)."
+msgstr ""
+"**Testeinsendungen vor dem Start löschen.** Sonst zählen sie mit. Siehe "
+"[Einsendungen](submissions.md#delete-submissions)."
+
+msgid ""
+"**Radio buttons rather than a drop down for one answer.** A **Drop down**"
+" shows its first option preselected; whoever skips the question votes for"
+" it unnoticed."
+msgstr ""
+"**Für eine Antwort lieber Radiobuttons als ein Dropdown.** Ein "
+"**Dropdown** zeigt seine erste Option vorausgewählt; wer die Frage "
+"überspringt, stimmt unbemerkt dafür."
+
+msgid ""
+"**Required questions** make sure all participants count for every "
+"question."
+msgstr ""
+"**Erforderliche Fragen** sorgen dafür, dass bei jeder Frage alle "
+"Teilnehmenden zählen."
+
+msgid ""
+"**Do not rename options after the start.** Earlier submissions with the "
+"old name no longer count."
+msgstr ""
+"**Optionen nach dem Start nicht umbenennen.** Frühere Einsendungen mit "
+"dem alten Namen zählen dann nicht mehr."
+
+msgid ""
+"**Voting more than once** is not prevented: whoever fills in the form "
+"again counts again. If only the staff are to vote, restrict the page to "
+"signed-in users, see [Testing, publishing, "
+"closing](publishing.md#test-a-form); a captcha (tab **Settings**) keeps "
+"automated submissions out."
+msgstr ""
+"**Mehrfaches Abstimmen** wird nicht verhindert: Wer das Formular noch "
+"einmal ausfüllt, zählt noch einmal. Sollen nur Mitarbeitende abstimmen, "
+"beschränken Sie die Seite auf angemeldete Benutzer, siehe [Testen, "
+"veröffentlichen, schließen](publishing.md#test-a-form); ein Captcha "
+"(Reiter **Einstellungen**) hält automatisierte Einsendungen fern."
+
+msgid ""
+"**Sharing the results:** only those who have voted see the results. For a"
+" report, export the submissions (Excel, CSV)."
+msgstr ""
+"**Ergebnisse weitergeben:** Nur wer abgestimmt hat, sieht die Ergebnisse."
+" Für einen Bericht exportieren Sie die Einsendungen (Excel, CSV)."
+
+msgid "Polls can have [several steps](structure.md#multi-step-forms), too."
+msgstr ""
+"Auch Umfragen können [mehrere Schritte](structure.md#multi-step-forms) "
+"haben."
+

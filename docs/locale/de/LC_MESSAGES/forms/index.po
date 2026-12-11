@@ -1,0 +1,39 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Thomas Breitner
+# This file is distributed under the same license as the Form Builder
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Form Builder \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 22:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Creating forms"
+msgstr "Formulare erstellen"
+
+msgid ""
+"This section is for everyone who builds forms with the Form Builder: you "
+"create a form, publish it, share or embed it, and evaluate its "
+"submissions. No HTML or programming knowledge is needed."
+msgstr ""
+"Dieser Teil ist für alle, die mit dem Form Builder Formulare bauen: Sie "
+"erstellen ein Formular, veröffentlichen es, teilen es oder betten es ein "
+"und werten die Einsendungen aus. HTML- oder Programmierkenntnisse "
+"brauchen Sie dafür nicht."
+
+msgid "New to the Form Builder? Start with [Getting started](getting-started.md)."
+msgstr ""
+"Neu im Form Builder? Beginnen Sie mit den [ersten Schritten](getting-"
+"started.md)."
+

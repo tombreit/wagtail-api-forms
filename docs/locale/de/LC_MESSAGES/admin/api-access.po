@@ -1,0 +1,102 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Thomas Breitner
+# This file is distributed under the same license as the Form Builder
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Form Builder \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 22:20+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "API access"
+msgstr "API-Zugänge"
+
+msgid ""
+"Other systems can fetch the submissions of a form via the API, e.g. to "
+"process applications further. Each system gets an API user with a token, "
+"and the token is allowed for single forms."
+msgstr ""
+"Andere Systeme können die Einsendungen eines Formulars über die API "
+"abrufen, z. B. um Bewerbungen weiterzuverarbeiten. Jedes System erhält "
+"einen API-Benutzer mit einem Token, und das Token wird für einzelne "
+"Formulare freigegeben."
+
+msgid "Grant access"
+msgstr "Zugang einrichten"
+
+msgid ""
+"**Create the API user and its token.** This is done by the operators, see"
+" [API](../ops/api.md#api-users)."
+msgstr ""
+"**API-Benutzer und Token anlegen.** Das übernimmt der Betrieb, siehe "
+"[API](../ops/api.md#api-users)."
+
+msgid ""
+"**Allow the token for a form**: menu **Token Forms** → add an entry with "
+"the **Form** and the **API user** (shown as user name and token)."
+msgstr ""
+"**Das Token für ein Formular freigeben**: Menü **API-Zugänge** → einen "
+"Eintrag mit dem **Formular** und dem **API-Benutzer** (angezeigt als "
+"Benutzername und Token) hinzufügen."
+
+msgid ""
+"Repeat step 2 for every form, and for **every language version** of a "
+"form: each is a page of its own."
+msgstr ""
+"Wiederholen Sie Schritt 2 für jedes Formular und für **jede "
+"Sprachversion** eines Formulars: Jede ist eine eigene Seite."
+
+msgid ""
+"Give the token to the people running the other system, together with the "
+"[API reference](../ops/api.md). Treat it like a password."
+msgstr ""
+"Geben Sie das Token zusammen mit der [API-Referenz](../ops/api.md) an die"
+" Verantwortlichen des anderen Systems weiter. Behandeln Sie es wie ein "
+"Passwort."
+
+msgid "Revoke access"
+msgstr "Zugang entziehen"
+
+msgid ""
+"Delete the entry in **Token Forms** to revoke the access to one form. To "
+"revoke a token altogether, ask the operators to delete it."
+msgstr ""
+"Löschen Sie den Eintrag unter **API-Zugänge**, um den Zugang zu einem "
+"Formular zu entziehen. Um ein Token ganz zu sperren, bitten Sie den "
+"Betrieb, es zu löschen."
+
+msgid "Good to know"
+msgstr "Gut zu wissen"
+
+msgid "A copied form has no API access; add it for the copy."
+msgstr ""
+"Ein kopiertes Formular hat keinen API-Zugang; richten Sie ihn für die "
+"Kopie ein."
+
+msgid ""
+"Administrators can use the API with their own account, too: they see the "
+"submissions of all forms that have an entry in **Token Forms**."
+msgstr ""
+"Auch Administratoren können die API mit ihrem eigenen Konto nutzen: Sie "
+"sehen die Einsendungen aller Formulare, die einen Eintrag unter **API-"
+"Zugänge** haben."
+
+#~ msgid ""
+#~ "**Allow the token for a form**: "
+#~ "menu **Token Forms** → add an "
+#~ "entry with the **Form** and the "
+#~ "**Api user** (shown as user name "
+#~ "and token)."
+#~ msgstr ""
+

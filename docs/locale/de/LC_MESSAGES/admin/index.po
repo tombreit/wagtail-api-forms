@@ -1,0 +1,36 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Thomas Breitner
+# This file is distributed under the same license as the Form Builder
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Form Builder \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 22:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Administration"
+msgstr "Formular-Tool verwalten"
+
+msgid ""
+"This section is for the administrators of a Form Builder: the people who "
+"set up its look, give colleagues access to areas, and let other systems "
+"fetch submissions. Most of it needs an administrator account (a Wagtail "
+"superuser)."
+msgstr ""
+"Dieser Teil ist für die Administration eines Form Builders: für alle, die"
+" sein Aussehen einrichten, Kolleginnen und Kollegen Zugang zu Bereichen "
+"geben und anderen Systemen erlauben, Einsendungen abzurufen. Für das "
+"meiste davon brauchen Sie ein Administrator-Konto (einen Wagtail-"
+"Superuser)."
+

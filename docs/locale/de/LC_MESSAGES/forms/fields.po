@@ -1,0 +1,446 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Thomas Breitner
+# This file is distributed under the same license as the Form Builder
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Form Builder \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 22:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Fields"
+msgstr "Felder"
+
+msgid ""
+"A form consists of form fields (**Form fields**). Every field has a field"
+" type and some settings. The editor only shows the settings that have an "
+"effect for the chosen field type, e.g. **Choices** only for choice "
+"fields. So choose the field type first."
+msgstr ""
+"Ein Formular besteht aus Formularfeldern (**Formularfelder**). Jedes Feld"
+" hat einen Feldtyp und einige Einstellungen. Der Editor zeigt nur die "
+"Einstellungen, die für den gewählten Feldtyp eine Wirkung haben, z. B. "
+"**Auswahl** nur bei Auswahlfeldern. Wählen Sie deshalb zuerst den "
+"Feldtyp."
+
+msgid ""
+"The settings come in the same order for every field type: first the field"
+" type, then the required **Label**, then the general settings (**Help "
+"text**, **Required**, **Heading**, **CSS class names**), last the "
+"settings that only apply to some field types (**Choices**, **Default "
+"value**, **Placeholder**)."
+msgstr ""
+"Die Einstellungen stehen bei jedem Feldtyp in derselben Reihenfolge: "
+"zuerst der Feldtyp, dann die erforderliche **Beschriftung**, dann die "
+"allgemeinen Einstellungen (**Hilfetext**, **Erforderlich**, "
+"**Überschrift**, **CSS-Klassen**), zuletzt die Einstellungen, die nur für"
+" manche Feldtypen gelten (**Auswahl**, **Vorgabewert**, **Platzhalter**)."
+
+msgid ""
+"Saved form fields are collapsed in the editor. Their title bar shows the "
+"label and the field type; for page breaks, the heading and the step they "
+"start."
+msgstr ""
+"Gespeicherte Formularfelder sind im Editor eingeklappt. Ihre Titelleiste "
+"zeigt die Beschriftung und den Feldtyp; bei Seitenumbrüchen die "
+"Überschrift und den Schritt, den sie beginnen."
+
+msgid ""
+"How to structure a form with headings and steps: [Structuring a "
+"form](structure.md). Surveys with results: [Thank-you page and "
+"polls](polls.md)."
+msgstr ""
+"Wie Sie ein Formular mit Überschriften und Schritten gliedern: [Ein "
+"Formular gliedern](structure.md). Umfragen mit Ergebnissen: [Danke-Seite "
+"und Umfragen](polls.md)."
+
+msgid "Field types"
+msgstr "Feldtypen"
+
+msgid "Field type in the editor"
+msgstr "Feldtyp im Editor"
+
+msgid "For"
+msgstr "Für"
+
+msgid "In poll results"
+msgstr "In Umfrage-Ergebnissen"
+
+msgid "**Single line text**"
+msgstr "**Einzeiliger Text**"
+
+msgid "short texts, e.g. a name"
+msgstr "kurze Texte, z. B. einen Namen"
+
+msgid "no"
+msgstr "nein"
+
+msgid "**Multi-line text**"
+msgstr "**Mehrzeiliger Text**"
+
+msgid "longer texts, e.g. remarks"
+msgstr "längere Texte, z. B. Anmerkungen"
+
+msgid "**Email**"
+msgstr "**E-Mail**"
+
+msgid "email addresses; the format is checked"
+msgstr "E-Mail-Adressen; das Format wird geprüft"
+
+msgid "**Number**"
+msgstr "**Zahl**"
+
+msgid "numbers"
+msgstr "Zahlen"
+
+msgid "**URL**"
+msgstr "**URL**"
+
+msgid "web addresses; the format is checked"
+msgstr "Webadressen; das Format wird geprüft"
+
+msgid "**Checkbox**"
+msgstr "**Checkbox**"
+
+msgid "a single checkbox, e.g. a consent"
+msgstr "eine einzelne Checkbox, z. B. eine Einwilligung"
+
+msgid "**Checkboxes**"
+msgstr "**Checkboxen**"
+
+msgid "several checkboxes, several answers possible"
+msgstr "mehrere Checkboxen, mehrere Antworten möglich"
+
+msgid "yes"
+msgstr "ja"
+
+msgid "**Drop down**"
+msgstr "**Dropdown**"
+
+msgid "one answer from a list"
+msgstr "eine Antwort aus einer Liste"
+
+msgid "**Multiple select**"
+msgstr "**Mehrfachauswahl**"
+
+msgid "several answers from a list"
+msgstr "mehrere Antworten aus einer Liste"
+
+msgid "**Radio buttons**"
+msgstr "**Radiobuttons**"
+
+msgid "one answer from a few visible options"
+msgstr "eine Antwort aus wenigen sichtbaren Optionen"
+
+msgid "**Multiple Choice (typeahead)**"
+msgstr "**Mehrfachauswahl (typeahead)**"
+
+msgid "several answers from a long list, with search while typing"
+msgstr "mehrere Antworten aus einer langen Liste, mit Suche beim Tippen"
+
+msgid "**Date**"
+msgstr "**Datum**"
+
+msgid "a date"
+msgstr "ein Datum"
+
+msgid "**Date/time**"
+msgstr "**Zeitpunkt**"
+
+msgid "a date with a time"
+msgstr "ein Datum mit Uhrzeit"
+
+msgid "**Hidden field**"
+msgstr "**Verstecktes Feld**"
+
+msgid "invisible; always sends its **Default value**, e.g. where the form is used"
+msgstr ""
+"unsichtbar; sendet immer seinen **Vorgabewert**, z. B. wo das Formular "
+"verwendet wird"
+
+msgid "**Image file**"
+msgstr "**Bilddatei**"
+
+msgid "an uploaded image"
+msgstr "ein hochgeladenes Bild"
+
+msgid "**Document file**"
+msgstr "**Dokumentdatei**"
+
+msgid ""
+"an uploaded document; the allowed file types apply per form, see "
+"[Uploads](#uploads)"
+msgstr ""
+"ein hochgeladenes Dokument; die erlaubten Dateitypen gelten je Formular, "
+"siehe [Uploads](#uploads)"
+
+msgid "**Page break (starts a new step)**"
+msgstr "**Seitenumbruch (beginnt einen neuen Schritt)**"
+
+msgid ""
+"not a question: splits the form into steps, see [Multi-step "
+"forms](structure.md#multi-step-forms)"
+msgstr ""
+"keine Frage: teilt das Formular in Schritte, siehe [Mehrstufige "
+"Formulare](structure.md#multi-step-forms)"
+
+msgid "–"
+msgstr "–"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Field type"
+msgstr "Feldtyp"
+
+msgid ""
+"The field type, see [Field types](#field-types). It decides which further"
+" settings are shown."
+msgstr ""
+"Der Feldtyp, siehe [Feldtypen](#field-types). Er entscheidet, welche "
+"weiteren Einstellungen erscheinen."
+
+msgid "Label"
+msgstr "Beschriftung"
+
+msgid ""
+"The question or the name of the field, shown above the input. Required "
+"for all field types except the page break."
+msgstr ""
+"Die Frage oder der Name des Felds, steht über der Eingabe. Erforderlich "
+"für alle Feldtypen außer dem Seitenumbruch."
+
+msgid ""
+"You can change the label after publishing: submissions, export and API "
+"keep assigning the answers correctly, via an internal field name that is "
+"set when the field is first saved and never changes. The submission list "
+"and the export show the new label as the column heading."
+msgstr ""
+"Sie können die Beschriftung nach dem Veröffentlichen ändern: "
+"Einsendungen, Export und API ordnen die Antworten weiter richtig zu, über"
+" einen internen Feldnamen, der beim ersten Speichern des Felds entsteht "
+"und sich nie ändert. Die Liste der Einsendungen und der Export zeigen die"
+" neue Beschriftung als Spaltenüberschrift."
+
+msgid ""
+"Do not delete fields as long as their answers are needed. A deleted field"
+" disappears from the submission list and the export, also for earlier "
+"submissions."
+msgstr ""
+"Löschen Sie keine Felder, solange ihre Antworten noch gebraucht werden. "
+"Ein gelöschtes Feld verschwindet aus der Liste der Einsendungen und aus "
+"dem Export, auch bei früheren Einsendungen."
+
+msgid "Help text (optional)"
+msgstr "Hilfetext (optional)"
+
+msgid ""
+"An explanation, also longer texts with links. Shown dimmed below the "
+"input. See also **Placeholder**."
+msgstr ""
+"Eine Erläuterung, auch längere Texte mit Links. Steht abgeschwächt unter "
+"der Eingabe. Siehe auch **Platzhalter**."
+
+msgid "Required (optional)"
+msgstr "Erforderlich (optional)"
+
+msgid ""
+"Whether the field has to be filled in to submit the form. These fields "
+"are marked with `*` in the form; a note above the form explains the sign."
+msgstr ""
+"Ob das Feld ausgefüllt sein muss, damit sich das Formular absenden lässt."
+" Diese Felder sind im Formular mit `*` markiert; ein Hinweis über dem "
+"Formular erklärt das Zeichen."
+
+msgid ""
+"A required **Checkbox** has to be ticked, otherwise the form cannot be "
+"submitted. This suits a consent (\"I have read the privacy notice.\"). "
+"For a yes/no question, use **Radio buttons** with the choices \"Yes\" and"
+" \"No\" instead."
+msgstr ""
+"Eine erforderliche **Checkbox** muss angehakt sein, sonst lässt sich das "
+"Formular nicht absenden. Das passt für eine Einwilligung („Ich habe den "
+"Datenschutzhinweis gelesen.“). Für eine Ja/Nein-Frage verwenden Sie "
+"stattdessen **Radiobuttons** mit den Auswahlmöglichkeiten „Ja“ und "
+"„Nein“."
+
+msgid "Heading (optional)"
+msgstr "Überschrift (optional)"
+
+msgid ""
+"A heading above the field, to structure a longer form. For a page break: "
+"the heading of the new step. See [Structuring a form](structure.md)."
+msgstr ""
+"Eine Überschrift über dem Feld, um ein längeres Formular zu gliedern. Bei"
+" einem Seitenumbruch: die Überschrift des neuen Schritts. Siehe [Ein "
+"Formular gliedern](structure.md)."
+
+msgid "CSS class names (optional)"
+msgstr "CSS-Klassen (optional)"
+
+msgid ""
+"Your own CSS classes, separated by spaces. Most CSS classes of the user "
+"interface framework [Bootstrap 5](https://getbootstrap.com/docs/5.3"
+"/getting-started/introduction/) are supported. The classes are applied to"
+" a container element around the field."
+msgstr ""
+"Eigene CSS-Klassen, durch Leerzeichen getrennt. Die meisten CSS-Klassen "
+"des Oberflächen-Frameworks [Bootstrap "
+"5](https://getbootstrap.com/docs/5.3/getting-started/introduction/) "
+"werden unterstützt. Die Klassen gelten für ein Element, das das Feld "
+"umschließt."
+
+msgid "Examples:"
+msgstr "Beispiele:"
+
+msgid "A dividing line above the field: `border-top pt-2 mt-2`"
+msgstr "Eine Trennlinie über dem Feld: `border-top pt-2 mt-2`"
+
+msgid "Highlight the whole field, including its help text: `alert alert-info`"
+msgstr "Das ganze Feld samt Hilfetext hervorheben: `alert alert-info`"
+
+msgid ""
+"Radio buttons or checkboxes in one line instead of one below the other: "
+"`to-form-check-inline`"
+msgstr ""
+"Radiobuttons oder Checkboxen in einer Zeile statt untereinander: `to-"
+"form-check-inline`"
+
+msgid "A less prominent field (smaller input, muted text): `field-secondary`"
+msgstr ""
+"Ein weniger auffälliges Feld (kleinere Eingabe, gedämpfter Text): `field-"
+"secondary`"
+
+msgid "Choices (choice fields only)"
+msgstr "Auswahl (nur Auswahlfelder)"
+
+msgid ""
+"The options of a choice field (**Checkboxes**, **Drop down**, **Multiple "
+"select**, **Radio buttons**, **Multiple Choice (typeahead)**): one per "
+"line. If everything is in one line, commas separate the options."
+msgstr ""
+"Die Optionen eines Auswahlfelds (**Checkboxen**, **Dropdown**, "
+"**Mehrfachauswahl**, **Radiobuttons**, **Mehrfachauswahl (typeahead)**): "
+"eine je Zeile. Steht alles in einer Zeile, trennen Kommas die Optionen."
+
+msgid ""
+"Do not rename options once the form is in use. Earlier submissions keep "
+"the old name, and no longer count in the [poll results](polls.md)."
+msgstr ""
+"Benennen Sie Optionen nicht um, sobald das Formular in Gebrauch ist. "
+"Frühere Einsendungen behalten den alten Namen und zählen nicht mehr in "
+"den [Umfrage-Ergebnissen](polls.md)."
+
+msgid "Default value (optional)"
+msgstr "Vorgabewert (optional)"
+
+msgid ""
+"A value the field is filled in with; visitors can change it (except for a"
+" **Hidden field**)."
+msgstr ""
+"Ein Wert, mit dem das Feld vorausgefüllt ist; er lässt sich ändern (außer"
+" bei einem **Versteckten Feld**)."
+
+msgid ""
+"**Checkboxes**: preselected options, one per line, written exactly as in "
+"**Choices**."
+msgstr ""
+"**Checkboxen**: vorausgewählte Optionen, eine je Zeile, genau so "
+"geschrieben wie unter **Auswahl**."
+
+msgid ""
+"**Radio buttons**, **Drop down**, **Multiple select**, **Multiple Choice "
+"(typeahead)**: one preselected option, written exactly as in **Choices**."
+msgstr ""
+"**Radiobuttons**, **Dropdown**, **Mehrfachauswahl**, **Mehrfachauswahl "
+"(typeahead)**: eine vorausgewählte Option, genau so geschrieben wie unter"
+" **Auswahl**."
+
+msgid ""
+"**Checkbox**: e.g. \"yes\" ticks the field; empty, \"no\", \"false\" or "
+"\"0\" leaves it unticked."
+msgstr ""
+"**Checkbox**: z. B. „yes“ hakt das Feld an; leer, „no“, „false“ oder „0“ "
+"lässt es frei."
+
+msgid "**Date**: in the format `YYYY-MM-DD`, e.g. `2027-03-01`."
+msgstr "**Datum**: im Format `JJJJ-MM-TT`, z. B. `2027-03-01`."
+
+msgid ""
+"A value that is none of the **Choices** (e.g. \"Please choose\") has no "
+"effect. A **Drop down** without a **Default value** shows its first "
+"option preselected."
+msgstr ""
+"Ein Wert, der keine der Optionen unter **Auswahl** ist (z. B. „Bitte "
+"wählen“), hat keine Wirkung. Ein **Dropdown** ohne **Vorgabewert** zeigt "
+"seine erste Option vorausgewählt."
+
+msgid "Not for upload fields and page breaks."
+msgstr "Nicht für Upload-Felder und Seitenumbrüche."
+
+msgid "Placeholder (text fields only)"
+msgstr "Platzhalter (nur Textfelder)"
+
+msgid ""
+"A short hint shown inside the input, which disappears as soon as "
+"something is typed. Similar to **Help text**. Only for field types in "
+"which browsers show it (texts, email, number, URL, Multiple Choice "
+"(typeahead))."
+msgstr ""
+"Ein kurzer Hinweis in der Eingabe, der verschwindet, sobald etwas getippt"
+" wird. Ähnlich wie **Hilfetext**. Nur für Feldtypen, in denen Browser ihn"
+" anzeigen (Texte, E-Mail, Zahl, URL, Mehrfachauswahl (typeahead))."
+
+msgid "Uploads"
+msgstr "Uploads"
+
+msgid ""
+"**Image file** and **Document file** let visitors upload a file. Below "
+"the field, the form shows the maximum file size and the allowed file "
+"types."
+msgstr ""
+"Mit **Bilddatei** und **Dokumentdatei** lässt sich eine Datei hochladen. "
+"Unter dem Feld zeigt das Formular die maximale Dateigröße und die "
+"erlaubten Dateitypen."
+
+msgid ""
+"**Images**: the file types and the maximum size are the same for all "
+"forms (usually JPG and PNG)."
+msgstr ""
+"**Bilder**: Die Dateitypen und die maximale Größe sind für alle Formulare"
+" gleich (meist JPG und PNG)."
+
+msgid ""
+"**Documents**: the allowed file types are set per form, not per field "
+"(usually PDF and TXT). Ask the administrators if you need other types, "
+"e.g. Word documents."
+msgstr ""
+"**Dokumente**: Die erlaubten Dateitypen gelten je Formular, nicht je Feld"
+" (meist PDF und TXT). Fragen Sie die Administration, wenn Sie andere "
+"Typen brauchen, z. B. Word-Dokumente."
+
+msgid ""
+"Every file is checked: its size, its type (also by its content, not only "
+"by its name) and for viruses."
+msgstr ""
+"Jede Datei wird geprüft: ihre Größe, ihr Typ (auch anhand des Inhalts, "
+"nicht nur des Namens) und auf Viren."
+
+msgid ""
+"Where to find the uploaded files: [Submissions](submissions.md#uploaded-"
+"files)."
+msgstr ""
+"Wo Sie die hochgeladenen Dateien finden: [Einsendungen](submissions.md"
+"#uploaded-files)."
+

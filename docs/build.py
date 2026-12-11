@@ -38,6 +38,12 @@ LOCALE_DIR = DOCS_DIR / "locale"
 LANGUAGES = ["en", "de"]
 TRANSLATIONS = LANGUAGES[1:]
 
+# Pages for operators and developers stay English: update-po makes no catalogs
+# for them, so the other languages show the English text. Their start page is
+# translated, it says so.
+ENGLISH_ONLY = ["ops/*.pot"]
+TRANSLATED_ANYWAY = ["ops/index.pot"]
+
 # Pages of the former single-language documentation -> their page now
 LEGACY_PAGES = {
     "index": "index",
@@ -98,6 +104,10 @@ def update_po():
     pot_dir = BUILD_DIR / "gettext"
     shutil.rmtree(pot_dir, ignore_errors=True)
     sphinx_build("gettext", LANGUAGES[0], pot_dir)
+    for pattern in ENGLISH_ONLY:
+        for pot in pot_dir.glob(pattern):
+            if pot.relative_to(pot_dir).as_posix() not in TRANSLATED_ANYWAY:
+                pot.unlink()
     languages = [arg for language in TRANSLATIONS for arg in ("-l", language)]
     run(
         sys.executable, "-m", "sphinx_intl", "update",

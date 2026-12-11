@@ -1,0 +1,111 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, Thomas Breitner
+# This file is distributed under the same license as the Form Builder
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Form Builder \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 22:18+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: de\n"
+"Language-Team: de <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Multilingual forms"
+msgstr "Mehrsprachige Formulare"
+
+msgid ""
+"A form in several languages consists of one form page per language. Each "
+"language version has its own address (`/en/…`, `/de/…`), its own texts "
+"and its own submissions."
+msgstr ""
+"Ein Formular in mehreren Sprachen besteht aus einer Formularseite je "
+"Sprache. Jede Sprachversion hat ihre eigene Adresse (`/en/…`, `/de/…`), "
+"ihre eigenen Texte und ihre eigenen Einsendungen."
+
+msgid "Translate a form"
+msgstr "Ein Formular übersetzen"
+
+msgid "Open the form page you want to translate."
+msgstr "Öffnen Sie die Formularseite, die Sie übersetzen möchten."
+
+msgid ""
+"In its actions menu (the three dots next to the title), choose "
+"**Translate**."
+msgstr ""
+"Wählen Sie in ihrem Aktionsmenü (die drei Punkte neben dem Titel) "
+"**Übersetzen**."
+
+msgid "Choose the language and confirm."
+msgstr "Wählen Sie die Sprache und bestätigen Sie."
+
+msgid ""
+"The Form Builder creates a copy of the form in the page tree of the other"
+" language, as a draft, with the original texts. Translate the title, the "
+"texts, the labels, help texts and choices of the fields, then publish the"
+" copy."
+msgstr ""
+"Der Form Builder legt im Seitenbaum der anderen Sprache eine Kopie des "
+"Formulars an, als Entwurf, mit den ursprünglichen Texten. Übersetzen Sie "
+"den Titel, die Texte, die Beschriftungen, Hilfetexte und "
+"Auswahlmöglichkeiten der Felder und veröffentlichen Sie dann die Kopie."
+
+msgid ""
+"If a language cannot be chosen, the area of the form has not been "
+"translated into it yet. Ask the administrators."
+msgstr ""
+"Lässt sich eine Sprache nicht wählen, ist der Bereich des Formulars noch "
+"nicht in sie übersetzt. Fragen Sie die Administration."
+
+msgid "Good to know"
+msgstr "Gut zu wissen"
+
+msgid ""
+"**Separate submissions.** Every language version collects its own "
+"submissions; export each one. Poll results also count per language."
+msgstr ""
+"**Getrennte Einsendungen.** Jede Sprachversion sammelt ihre eigenen "
+"Einsendungen; exportieren Sie jede einzeln. Auch Umfrage-Ergebnisse "
+"zählen je Sprache."
+
+msgid ""
+"**Changes are not carried over.** If you add a field to one language "
+"version, add it to the others, too."
+msgstr ""
+"**Änderungen werden nicht übertragen.** Fügen Sie einer Sprachversion ein"
+" Feld hinzu, fügen Sie es auch den anderen hinzu."
+
+msgid ""
+"**Language switcher.** A published form shows a button for each published"
+" translation in its header, e.g. \"Deutsch\". Embedded forms have no "
+"header: embed the language version that matches the page."
+msgstr ""
+"**Sprachumschalter.** Ein veröffentlichtes Formular zeigt in seinem "
+"Kopfbereich für jede veröffentlichte Übersetzung einen Button, z. B. "
+"„English“. Eingebettete Formulare haben keinen Kopfbereich: Betten Sie "
+"die Sprachversion ein, die zur Seite passt."
+
+msgid ""
+"**Messages of the form** (e.g. \"Fields marked with * are mandatory.\", "
+"error messages, \"Submit\") appear in the language of the form page "
+"automatically."
+msgstr ""
+"**Meldungen des Formulars** (z. B. „Mit * markierte Felder sind "
+"Pflichtfelder.“, Fehlermeldungen, „Absenden“) erscheinen automatisch in "
+"der Sprache der Formularseite."
+
+msgid ""
+"**API access** has to be granted for each language version, see [API "
+"access](../admin/api-access.md)."
+msgstr ""
+"**API-Zugang** muss für jede Sprachversion eingerichtet werden, siehe "
+"[API-Zugänge](../admin/api-access.md)."
+
