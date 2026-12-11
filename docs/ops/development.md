@@ -33,6 +33,8 @@ The documentation is built with [Sphinx](https://www.sphinx-doc.org/), [MyST](ht
 - Each language is built on its own into `_run/docs/html/<language>/`. Untranslated texts appear in English: the pages of this section are not translated, and `update-po` makes no catalogs for them, except for its start page (`ENGLISH_ONLY` in `docs/build.py`).
 - `/docs/` sends visitors to the language of their browser, or to the one they chose in the language switcher.
 
+`docs/build.py` only runs these standard tools: Sphinx's gettext builder, `sphinx-intl`, and one Sphinx build per language. It adds the steps around them that Sphinx leaves to a project: a directory per language, the redirects, and swapping in a new build only when it has succeeded. See its docstring.
+
 ### Build
 
 ```bash

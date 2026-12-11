@@ -11,24 +11,33 @@ Build the bilingual documentation, served by the site under /docs/.
                                     catalogs in docs/locale/<lang>/LC_MESSAGES/
     python docs/build.py stat       translated / fuzzy / untranslated per catalog
 
-The sources are English. Each further language is a set of gettext catalogs,
-and each language is built on its own with `-D language=<lang>`: the standard
-Sphinx approach (https://www.sphinx-doc.org/en/master/usage/advanced/intl.html).
-Untranslated texts appear in English.
+The translation itself is the standard Sphinx tooling, used as it is
+(https://www.sphinx-doc.org/en/master/usage/advanced/intl.html): Sphinx's
+gettext builder extracts the English texts, sphinx-intl updates the catalogs
+and counts what is left, and `sphinx-build -D language=<lang>` builds one
+language, compiling its catalogs on the way. The sources are English;
+untranslated texts appear in English.
 
-`html` builds into a new directory and swaps it in at the end, so a failing
-build leaves the served documentation as it was. Warnings fail the build,
-unless --lenient: a deploy must not stop over a broken link in the docs.
+Sphinx builds one language per run and leaves the rest to the project. This
+script adds:
 
-Next to the language directories, `html` writes small pages that send a visitor
-to the documentation in their language: /docs/ itself, and the pages of the
-former single-language documentation (LEGACY_PAGES), which may be bookmarked.
---standalone sets the Sphinx tag `standalone`: the documentation is not served
-by a Form Builder, so there is no /admin/ next to it. conf.py leaves out the
-button of the header, the pages leave out what points to it
-(`{only} not standalone`).
+- a loop over LANGUAGES, each language into its own directory;
+- small pages that send a visitor to the documentation in their language:
+  /docs/ itself, and the pages of the former single-language documentation
+  (LEGACY_PAGES), which may be bookmarked;
+- a build into a new directory, swapped in at the end, so a failing build
+  leaves the served documentation as it was;
+- no catalogs for the pages that stay English (ENGLISH_ONLY);
+- strict builds, where warnings fail the build, unless --lenient: a deploy
+  must not stop over a broken link in the docs;
+- --standalone, which sets the Sphinx tag `standalone`: the documentation is
+  not served by a Form Builder, so there is no /admin/ next to it. conf.py
+  leaves out the button of the header, the pages leave out what points to it
+  (`{only} not standalone`).
 
-No make: the container image has none (scripts/deploy.sh calls this script).
+Python rather than make: the steps around the Sphinx calls are file operations,
+and one command serves the deploy (scripts/deploy.sh), CI and development.
+docs/Makefile has shortcuts to it.
 """
 
 import shutil
