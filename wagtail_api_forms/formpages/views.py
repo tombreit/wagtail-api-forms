@@ -20,21 +20,19 @@ class AttachmentDownloadView(PrivateStorageDetailView):
         return get_object_or_404(self.model, file=self.kwargs['path'])
 
     def can_access_file(self, private_file):
-        can_access_file = False
         condition_authenticated_request = private_file.request.user.is_authenticated
         condition_viruschecked = self.object.av_passed if settings.FORMBUILDER_USE_ANTIVIR_SERVICE else True
         condition_whitelisted_ip = validate_ip_whitelisted(private_file.request, settings.FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST)
 
-        # Filter out all requests which do not pass our tests/checks/conditions:
-        if not condition_viruschecked:
-            raise PermissionDenied(self.virus_check_message())
-       
-        if any([condition_whitelisted_ip, condition_authenticated_request]):
-            can_access_file = True
-        else:
+        # Filter out all requests which do not pass our tests/checks/conditions.
+        # Access first: only who may have the file learns its scan status.
+        if not any([condition_whitelisted_ip, condition_authenticated_request]):
             raise PermissionDenied("Permission denied.")
 
-        return can_access_file
+        if not condition_viruschecked:
+            raise PermissionDenied(self.virus_check_message())
+
+        return True
 
     def virus_check_message(self):
         """Why a file that has not passed the virus check is not delivered.

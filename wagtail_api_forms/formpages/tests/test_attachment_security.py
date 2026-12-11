@@ -118,6 +118,25 @@ def test_anonymous_request_denied_when_not_whitelisted(
         view.can_access_file(_private_file(ip="9.9.9.9"))
 
 
+@pytest.mark.parametrize("av_reason", [None, "{'stream': ('FOUND', 'Eicar-Signature')}"])
+@pytest.mark.django_db
+def test_anonymous_request_learns_nothing_about_the_scan(
+    unscanned_attachment, settings, av_reason
+):
+    """Who may not have the file gets the same answer for any scan status."""
+    settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
+    settings.FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST = []
+    if av_reason:
+        Attachment.objects.filter(pk=unscanned_attachment.pk).update(
+            av_scanned_at=timezone.now(), av_passed=False, av_reason=av_reason
+        )
+        unscanned_attachment.refresh_from_db()
+    view = _view_for(unscanned_attachment)
+
+    with pytest.raises(PermissionDenied, match="^Permission denied.$"):
+        view.can_access_file(_private_file(ip="9.9.9.9"))
+
+
 @pytest.mark.django_db
 def test_authenticated_user_can_access_clean_attachment(
     api_user, clean_attachment, settings
