@@ -71,7 +71,13 @@ html_theme_options = {
     # The three sections (Creating forms, Administration, Operations &
     # development) are the header links; never fold them into "More"
     "header_links_before_dropdown": 4,
-    "navbar_end": ["tool-link", "language-switcher", "theme-switcher"],
+    # One row from 960px on: the links follow the logo (the default "content"
+    # gives the logo a fixed quarter of the width), and every control is one
+    # of the theme's compact icon buttons (custom.css keeps the row unwrapped).
+    # The search stays in the header on mobile; navbar_end moves to the drawer.
+    "navbar_align": "left",
+    "navbar_persistent": ["search-button"],
+    "navbar_end": ["language-switcher", "theme-switcher", "tool-link"],
     "secondary_sidebar_items": ["page-toc"],
     "show_toc_level": 2,
     "footer_start": ["copyright"],

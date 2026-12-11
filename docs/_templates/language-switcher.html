@@ -1,19 +1,40 @@
 {#
-  Links to the current page in the other languages. Each language is built
-  separately into its own directory (docs/build.py) from the same sources, so
-  the page names are the same: from <lang>/forms/fields.html, the German page is
-  ../../de/forms/fields.html. Relative, so it works under any URL prefix.
-  _static/language-switcher.js keeps the anchor (#...) of the current page;
-  anchors come from the English headings, so they are the same in every language.
+  The current page in the other languages, as a dropdown in the style of the
+  theme's colour mode switcher (components/theme-switcher.html in
+  pydata-sphinx-theme): same button classes, tooltip, caret and menu.
+
+  Each language is built separately into its own directory (docs/build.py)
+  from the same sources, so the page names are the same: from
+  <lang>/forms/fields.html, the German page is ../../de/forms/fields.html.
+  Relative, so it works under any URL prefix. _static/language-switcher.js
+  keeps the anchor (#...) of the current page; anchors come from the English
+  headings, so they are the same in every language.
+
+  The toggle is a link to the page in the next language: with JavaScript,
+  Bootstrap opens the menu instead (its data API prevents the default action);
+  without, the link switches the language directly.
 #}
 {%- set to_root = "../" * (pagename.count("/") + 1) -%}
-<nav class="waf-language-switcher" aria-label="{{ _('Language') }}">
-  <i class="fa-solid fa-language fa-lg" aria-hidden="true"></i>
-  {%- for code, name in doc_languages %}
-    {%- if code == language %}
-  <span class="waf-language-current" lang="{{ code }}" aria-current="true">{{ name }}</span>
-    {%- else %}
-  <a class="waf-language-link" href="{{ to_root }}{{ code }}/{{ pagename }}.html" hreflang="{{ code }}" lang="{{ code }}">{{ name }}</a>
-    {%- endif %}
-  {%- endfor %}
-</nav>
+{%- set codes = doc_languages | map("first") | list -%}
+{%- set current_name = (doc_languages | selectattr("0", "equalto", language) | first)[1] -%}
+{%- set next_code = codes[(codes.index(language) + 1) % codes | length] -%}
+<div class="dropdown waf-language-switcher" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ _('Language') }}">
+  <a class="btn btn-sm nav-link pst-navbar-icon dropdown-toggle waf-language-toggle"
+     href="{{ to_root }}{{ next_code }}/{{ pagename }}.html" hreflang="{{ next_code }}"
+     role="button" data-bs-toggle="dropdown" aria-expanded="false"
+     aria-label="{{ _('Language') }}: {{ current_name }}">
+    <i class="fa-solid fa-language fa-lg" aria-hidden="true"></i>
+    <span class="waf-language-code">{{ language | upper }}</span>
+  </a>
+  <ul class="dropdown-menu dropdown-menu-end">
+    {%- for code, name in doc_languages %}
+    <li>
+      <a class="dropdown-item d-flex align-items-center waf-language-link{% if code == language %} active{% endif %}"
+         href="{{ to_root }}{{ code }}/{{ pagename }}.html" hreflang="{{ code }}" lang="{{ code }}"
+         {%- if code == language %} aria-current="page"{% endif %}>
+        <i class="fa-solid fa-check fa-fw me-2{% if code != language %} invisible{% endif %}" aria-hidden="true"></i>{{ name }}
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

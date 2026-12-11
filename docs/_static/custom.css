@@ -1,13 +1,104 @@
-/* Language switcher in the header: the current language, then the others */
-.waf-language-switcher {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
+/*
+ * Header: logo, section links and controls in one row from 960px on (below,
+ * the theme moves the links and navbar_end into the drawer). The theme lets the
+ * row wrap, which put the controls below the links.
+ */
+@media (min-width: 960px) {
+  .bd-header .navbar-header-items,
+  .bd-header ul.navbar-nav {
+    flex-wrap: nowrap;
+  }
+
+  .bd-header ul.navbar-nav > li.nav-item > .nav-link {
+    white-space: nowrap;
+  }
 }
 
-.waf-language-current {
+/* Language switcher (_templates/language-switcher.html): icon and code */
+.waf-language-toggle {
+  gap: 0.35rem;
+}
+
+.waf-language-code {
+  font-size: 0.875rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/*
+ * The link to the Form Builder (_templates/tool-link.html): the one prominent
+ * control, in the theme's primary colour (light and dark mode), as high as the
+ * theme's icon buttons (.pst-navbar-icon).
+ */
+.waf-tool-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 2.15rem;
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: var(--bs-border-radius-sm);
+  background-color: var(--pst-color-primary);
+  color: var(--pst-color-primary-text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.waf-tool-link:hover,
+.waf-tool-link:focus-visible {
+  background-color: var(--pst-color-primary-highlight);
+  color: var(--pst-color-primary-highlight-text);
+  text-decoration: none;
+}
+
+.waf-tool-link:focus-visible {
+  outline: 3px solid var(--pst-color-accent);
+  outline-offset: 0.1875rem;
+  box-shadow: none;
+}
+
+/*
+ * Narrower header (below 1200px the theme adds the "On this page" button, and
+ * the German section names are long): first the logo loses its text, which
+ * the image says anyway, below 1100px also the tool link its label. Both stay
+ * for screen readers: the title is the name of the logo link (its images have
+ * no alt). Widths measured with the German header in headless Chromium.
+ */
+@media (min-width: 960px) and (max-width: 1199.98px) {
+  .bd-header .logo__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1099.98px) {
+  .bd-header .waf-tool-link {
+    padding: 0 0.6rem;
+  }
+
+  .bd-header .waf-tool-link__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* In the navigation drawer (below 960px), the tool link gets a line of its own */
+.bd-sidebar-primary .sidebar-header-items .sidebar-header-items__end {
+  flex-wrap: wrap;
+  row-gap: 0.75rem;
+}
+
+.bd-sidebar-primary .sidebar-header-items__end .navbar-item:has(> .waf-tool-link) {
+  flex-basis: 100%;
 }
 
 /* The prominent link to the Form Builder on the start page */

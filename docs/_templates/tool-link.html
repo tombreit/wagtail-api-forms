@@ -1,5 +1,10 @@
-{# The Form Builder itself: the documentation is served by the same site, under /docs/, so the admin is at /admin/ #}
-<a class="btn btn-sm btn-primary waf-tool-link" href="/admin/">
+{#
+  The Form Builder itself: the documentation is served by the same site, under
+  /docs/, so the admin is at /admin/. The one prominent control of the header,
+  in the theme's primary colour (custom.css); on narrower screens only its icon,
+  the label stays for screen readers.
+#}
+<a class="btn btn-sm waf-tool-link" href="/admin/" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ _('Open the Form Builder') }}">
   <i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i>
-  {{ _("Open the Form Builder") }}
+  <span class="waf-tool-link__label">{{ _("Open the Form Builder") }}</span>
 </a>
