@@ -12,10 +12,13 @@ echo "[deploy] collectstatic"
 python manage.py collectstatic --noinput
 
 echo "[deploy] compilemessages"
+# Only the project's catalogs: a virtualenv in the project directory (.venv,
+# docs/ops/installation.md) holds packages' catalogs that msgfmt rejects
 python manage.py compilemessages \
     --ignore=assets/* \
     --ignore=node_modules/* \
-    --ignore=staticfiles/*
+    --ignore=staticfiles/* \
+    --ignore=.venv/*
 
 echo "[deploy] docs"
 # Never stop a deploy over the documentation: the migrations below must run.
