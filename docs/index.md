@@ -6,12 +6,14 @@ html_theme.sidebar_secondary.remove: true
 
 With the Form Builder you create web forms yourself, without any programming: registrations, applications, surveys, contact forms. You publish them under their own address or embed them in another website, and you evaluate the submissions in the Form Builder.
 
+::::{only} not standalone
 :::{card} Open the Form Builder
 :class-card: waf-start-tool
 :link: /admin/
 
 Sign in with your email address or user name, and your password. The button **Open the Form Builder** at the top of every page of this documentation leads there, too.
 :::
+::::
 
 :::{note}
 **Looking for a form?** Every form has its own address, such as `https://<server>/en/<area>/<form>/`. Use the link you have been given. The start page of the server (`/`) never shows a form: it only says *There is no form for this URL*.

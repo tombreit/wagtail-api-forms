@@ -109,6 +109,12 @@ html_theme_options = {
     "footer_end": [],
 }
 
+# Built for a place without a Form Builder, i.e. GitHub Pages
+# (`python docs/build.py html --standalone`): no button to /admin/. `tags` is
+# given to conf.py by Sphinx, with the tags of the command line (-t).
+if tags.has("standalone"):  # noqa: F821
+    html_theme_options["navbar_end"].remove("tool-link")
+
 
 # -- MyST --------------------------------------------------------------------
 

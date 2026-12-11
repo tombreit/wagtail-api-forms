@@ -4,6 +4,9 @@ Build the bilingual documentation, served by the site under /docs/.
     python docs/build.py html       all languages -> _run/docs/html/<lang>/
     python docs/build.py html --lenient   the same, but warnings do not fail
                                     the build (scripts/deploy.sh)
+    python docs/build.py html --standalone   the same, for a place without a
+                                    Form Builder: GitHub Pages
+                                    (.github/workflows/docs.yml)
     python docs/build.py update-po  extract the English texts and update the
                                     catalogs in docs/locale/<lang>/LC_MESSAGES/
     python docs/build.py stat       translated / fuzzy / untranslated per catalog
@@ -20,6 +23,11 @@ unless --lenient: a deploy must not stop over a broken link in the docs.
 Next to the language directories, `html` writes small pages that send a visitor
 to the documentation in their language: /docs/ itself, and the pages of the
 former single-language documentation (LEGACY_PAGES), which may be bookmarked.
+--standalone sets the Sphinx tag `standalone`: the documentation is not served
+by a Form Builder, so there is no /admin/ next to it. conf.py leaves out the
+button of the header, the pages leave out what points to it
+(`{only} not standalone`).
+
 No make: the container image has none (scripts/deploy.sh calls this script).
 """
 
@@ -61,7 +69,7 @@ def run(*args):
     subprocess.run([str(arg) for arg in args], check=True)
 
 
-def sphinx_build(builder, language, out_dir, strict=True):
+def sphinx_build(builder, language, out_dir, strict=True, tags=()):
     # Strict: warnings, e.g. a broken link or an inconsistent translation,
     # fail the build; --keep-going reports all of them first
     warnings = ["-W", "--keep-going"] if strict else []
@@ -69,18 +77,19 @@ def sphinx_build(builder, language, out_dir, strict=True):
         sys.executable, "-m", "sphinx",
         "-b", builder,
         "-D", f"language={language}",
+        *[arg for tag in tags for arg in ("-t", tag)],
         *warnings,
         "-d", BUILD_DIR / "doctrees" / builder / language,
         DOCS_DIR, out_dir,
     )
 
 
-def build_html(strict=True):
+def build_html(strict=True, tags=()):
     new_dir = BUILD_DIR / "html.new"
     shutil.rmtree(new_dir, ignore_errors=True)
 
     for language in LANGUAGES:
-        sphinx_build("html", language, new_dir / language, strict=strict)
+        sphinx_build("html", language, new_dir / language, strict=strict, tags=tags)
 
     redirect = (DOCS_DIR / "_root" / "redirect.html").read_text(encoding="utf-8")
     redirect = redirect.replace("@LANGUAGES@", ",".join(LANGUAGES))
@@ -123,6 +132,7 @@ def stat():
 COMMANDS = {
     ("html",): build_html,
     ("html", "--lenient"): lambda: build_html(strict=False),
+    ("html", "--standalone"): lambda: build_html(tags=["standalone"]),
     ("update-po",): update_po,
     ("stat",): stat,
 }
@@ -130,5 +140,5 @@ COMMANDS = {
 if __name__ == "__main__":
     command = COMMANDS.get(tuple(sys.argv[1:]))
     if command is None:
-        sys.exit(f"Usage: {sys.argv[0]} html [--lenient] | update-po | stat")
+        sys.exit(f"Usage: {sys.argv[0]} html [--lenient | --standalone] | update-po | stat")
     command()

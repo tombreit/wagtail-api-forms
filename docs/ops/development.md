@@ -41,6 +41,8 @@ python docs/build.py html      # or: make --directory docs html
 
 Warnings fail the build, e.g. a broken link or a translation whose links differ from the original.
 
+`python docs/build.py html --standalone` builds the documentation for a place without a Form Builder next to it: the public documentation of the project on GitHub Pages (`.github/workflows/docs.yml`, on every push to `main` that changes it). It leaves out the button **Open the Form Builder** and the texts about it, with the Sphinx tag `standalone`: in the pages, `:::{only} not standalone`. Without a `.env`, the contact for access is "the administrators of your Form Builder".
+
 ### Translate
 
 1. Change the English Markdown.

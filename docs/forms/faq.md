@@ -4,7 +4,11 @@
 
 ### Where is the Form Builder?
 
-At `/admin/` on its server, e.g. `https://forms.example.org/admin/`. The button **Open the Form Builder** at the top of every page of this documentation leads there.
+At `/admin/` on its server, e.g. `https://forms.example.org/admin/`.
+
+:::{only} not standalone
+The button **Open the Form Builder** at the top of every page of this documentation leads there.
+:::
 
 ### The start page of the server shows no form
 

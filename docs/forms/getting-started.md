@@ -8,7 +8,11 @@
 
 ## Open the Form Builder
 
-The Form Builder is at `/admin/` on its server, e.g. `https://forms.example.org/admin/`. The button **Open the Form Builder** at the top of every page of this documentation leads there.
+The Form Builder is at `/admin/` on its server, e.g. `https://forms.example.org/admin/`.
+
+:::{only} not standalone
+The button **Open the Form Builder** at the top of every page of this documentation leads there.
+:::
 
 The language of the Form Builder follows your browser. To change it, open your name at the bottom left, then **Account**, and choose a language.
 

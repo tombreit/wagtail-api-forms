@@ -1,3 +1,8 @@
+# The documentation of the project on GitHub Pages, in all its languages.
+# Every Form Builder serves its own copy under /docs/, built at deploy time
+# with the instance's .env (scripts/deploy.sh). This one is built without a
+# Form Builder next to it: `--standalone` leaves out the links to /admin/, and
+# without a .env, whom to ask for access is "the administrators".
 name: Publish docs
 
 on:
@@ -6,6 +11,9 @@ on:
     paths:
       - 'docs/**'
       - '.github/workflows/docs.yml'
+      # docs/conf.py imports it
+      - 'wagtail_api_forms/contact.py'
+      - 'requirements.txt'
   workflow_dispatch:
 
 permissions:
@@ -24,12 +32,23 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with:
+          # As in the Dockerfile
           python-version: '3.13'
           cache: pip
-      - run: pip install sphinx furo myst-parser linkify-it-py
-      - run: sphinx-build -b html docs _site --fresh-env --write-all
+          cache-dependency-path: requirements.txt
+      # python-ldap is built from source (as in the Dockerfile)
+      - run: |
+          sudo apt-get update --quiet
+          sudo apt-get install --yes --quiet --no-install-recommends libldap2-dev libsasl2-dev
+      # The pinned, hashed requirements of the deploy: docs/conf.py needs
+      # Django and django-environ, besides Sphinx and its extensions
+      - run: pip install --requirement requirements.txt
+      # Strict: a warning fails the build, and the site stays as it was
+      - run: python docs/build.py html --standalone
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _run/docs/html
 
   deploy:
     needs: build
