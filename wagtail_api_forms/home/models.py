@@ -51,8 +51,8 @@ def branding_logo_path(instance, filename):
     )
 
 
-PRIVACY_NOTICE_HELP_TEXT = (
-    "Shown at every form above the submit button, also when embedded. Name what "
+PRIVACY_NOTICE_HELP_TEXT = _(
+    "Shown at every form below the submit button, also when embedded. Name what "
     "is stored and link the privacy policy. Leave empty for no notice."
 )
 
@@ -62,21 +62,21 @@ class BrandingSettings(TranslatableMixin, BaseGenericSetting, ClusterableModel):
     brand_name_en = models.CharField(
         max_length=255,
         blank=False,
-        verbose_name="Name (EN)",
+        verbose_name=_("Name (EN)"),
         default=_("A Company that Makes Everything"),
         help_text=_("Company, institute, site name (english version)."),
     )
     brand_name_de = models.CharField(
         max_length=255,
         blank=False,
-        verbose_name="Name (DE)",
+        verbose_name=_("Name (DE)"),
         default=_("A Company that Makes Everything"),
         help_text=_("Company, institute, site name (german version)."),
     )
     brand_abbr = models.CharField(
         max_length=255,
         blank=False,
-        verbose_name="Abbreviation",
+        verbose_name=_("Abbreviation"),
         default="ACME",
         help_text=_("Company, institute, site abbreviation."),
     )
@@ -85,7 +85,7 @@ class BrandingSettings(TranslatableMixin, BaseGenericSetting, ClusterableModel):
         blank=True,
         upload_to="branding/",
         validators=[validate_logo_image_file_extension],
-        verbose_name="Logo file (EN)",
+        verbose_name=_("Logo file (EN)"),
         help_text=_("Logo file (english version). Format: SVG."),
     )
     brand_logo_de = models.FileField(
@@ -93,7 +93,7 @@ class BrandingSettings(TranslatableMixin, BaseGenericSetting, ClusterableModel):
         blank=True,
         upload_to="branding/",
         validators=[validate_logo_image_file_extension],
-        verbose_name="Logo file (DE)",
+        verbose_name=_("Logo file (DE)"),
         help_text=_("Logo file (german version). Format: SVG."),
     )
     brand_figurative_mark = models.FileField(
@@ -101,7 +101,7 @@ class BrandingSettings(TranslatableMixin, BaseGenericSetting, ClusterableModel):
         blank=True,
         upload_to="branding/",
         validators=[validate_logo_image_file_extension],
-        verbose_name="Figurative mark ('Bildmarke')",
+        verbose_name=_("Figurative mark"),
         help_text=_("Figurative mark. Format: SVG."),
     )
     favicon = models.FileField(
@@ -109,7 +109,7 @@ class BrandingSettings(TranslatableMixin, BaseGenericSetting, ClusterableModel):
         blank=True,
         upload_to="branding/",
         validators=[validate_favicon_file_extension],
-        verbose_name="Favicon file",
+        verbose_name=_("Favicon file"),
         help_text=_("Favicon file. Formats: ICO or PNG"),
     )
 
@@ -119,11 +119,11 @@ class BrandingSettings(TranslatableMixin, BaseGenericSetting, ClusterableModel):
     branding_css_variables = models.JSONField(
         default=branding_css_variables_default_json,
         verbose_name=_("CSS Variables"),
-        help_text="""
-            CSS variables to tweak the styling. Expects a dictionary 
-            (JSON formatted) with at least values for the keys
-            `primary_accent_color` `primary_accent_color_darken` and `primary_accent_gray`.
-        """,
+        help_text=_(
+            "CSS variables to tweak the styling. Expects a dictionary (JSON "
+            "formatted) with at least values for the keys `primary_accent_color`, "
+            "`primary_accent_color_darken` and `primary_accent_gray`."
+        ),
     )
 
     # This is not a security thing. Just to keep public pages tidy
@@ -132,7 +132,9 @@ class BrandingSettings(TranslatableMixin, BaseGenericSetting, ClusterableModel):
         blank=True,
         verbose_name=_("Show admin link for IPs"),
         help_text=_(
-            "Display admin link in footer for given IP addresses. Separate multiple IPs with commas. Subnets allowed."
+            "Display admin link in footer for given IP addresses. Separate "
+            "multiple IPs with commas. Each IP has to match exactly, subnets "
+            "are not possible."
         ),
     )
 
@@ -141,13 +143,13 @@ class BrandingSettings(TranslatableMixin, BaseGenericSetting, ClusterableModel):
     privacy_notice_en = RichTextField(
         blank=True,
         features=["bold", "italic", "link"],
-        verbose_name="Privacy notice (EN)",
+        verbose_name=_("Privacy notice (EN)"),
         help_text=PRIVACY_NOTICE_HELP_TEXT,
     )
     privacy_notice_de = RichTextField(
         blank=True,
         features=["bold", "italic", "link"],
-        verbose_name="Privacy notice (DE)",
+        verbose_name=_("Privacy notice (DE)"),
         help_text=PRIVACY_NOTICE_HELP_TEXT,
     )
 
@@ -163,15 +165,20 @@ class BrandingSettings(TranslatableMixin, BaseGenericSetting, ClusterableModel):
         FieldPanel("show_admin_link_for_ips"),
         MultiFieldPanel(
             [FieldPanel("privacy_notice_en"), FieldPanel("privacy_notice_de")],
-            heading="Privacy notice at forms",
+            heading=_("Privacy notice at forms"),
         ),
     ]
+
+    # Keeps unique_together of TranslatableMixin
+    class Meta(TranslatableMixin.Meta):
+        verbose_name = _("branding settings")
+        verbose_name_plural = _("branding settings")
 
 
 @register_snippet
 class FooterLinks(TranslatableMixin, ClusterableModel, models.Model):
     panels = [
-        InlinePanel("footer_links", label="Footer links"),
+        InlinePanel("footer_links", label=_("Footer links")),
     ]
 
     def __str__(self):
@@ -179,15 +186,15 @@ class FooterLinks(TranslatableMixin, ClusterableModel, models.Model):
         return f"{', '.join(links)}"
 
     class Meta:
-        verbose_name = "Footer links"
-        verbose_name_plural = "Footer links"
+        verbose_name = _("footer links")
+        verbose_name_plural = _("footer links")
         unique_together = ("translation_key", "locale")
 
 
 class FooterLink(models.Model):
-    title = models.CharField(max_length=255)
+    title = models.CharField(_("title"), max_length=255)
     external_url = models.URLField(
-        "External link",
+        _("External link"),
         blank=True,
     )
     internal_page = models.ForeignKey(
@@ -196,6 +203,7 @@ class FooterLink(models.Model):
         blank=True,
         on_delete=models.SET_NULL,
         related_name="+",
+        verbose_name=_("internal page"),
     )
 
     @property
@@ -238,10 +246,20 @@ class FooterLinksFooterLink(Orderable, FooterLink):
 class HomePage(Page):
     subpage_types = ["home.ContainerPage"]
 
+    class Meta:
+        verbose_name = _("home page")
+        verbose_name_plural = _("home pages")
+
 
 class ContainerPage(Page):
+    """An area: groups form pages, e.g. of a department, and carries permissions."""
+
     parent_page_types = ["home.HomePage"]
     subpage_types = ["formpages.FormPage"]
+
+    class Meta:
+        verbose_name = _("container page")
+        verbose_name_plural = _("container pages")
 
 
 class CustomImage(AbstractImage):

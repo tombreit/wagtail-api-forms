@@ -88,30 +88,39 @@ def attachment_directory_path(instance, filename):
 
 class Attachment(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    # No verbose_name: changing this field rebuilds the table on SQLite, as the
+    # storage in its migration state differs from the current one
     file = PrivateFileField(
         upload_to=attachment_directory_path,
         blank=True,
     )
-    created_at = models.DateTimeField(auto_now_add=True)
-    modified_at = models.DateTimeField(auto_now=True)
+    created_at = models.DateTimeField(_("created at"), auto_now_add=True)
+    modified_at = models.DateTimeField(_("modified at"), auto_now=True)
     form_submission = models.ForeignKey(
         "CustomFormSubmission",
         blank=True,
         null=True,
         on_delete=models.SET_NULL,
+        verbose_name=_("form submission"),
     )
-    av_scanned_at = models.DateTimeField(blank=True, null=True)
-    av_passed = models.BooleanField(default=False)
+    av_scanned_at = models.DateTimeField(_("virus scan at"), blank=True, null=True)
+    av_passed = models.BooleanField(_("virus scan passed"), default=False)
     av_reason = models.CharField(
+        _("virus scan result"),
         max_length=255,
         blank=True,
         null=True,
     )
     file_art = models.CharField(
+        _("kind of file"),
         max_length=8,
         choices=FileArtChoices.choices,
         default=FileArtChoices.DOCUMENT_FILE,
     )
+
+    class Meta:
+        verbose_name = _("attachment")
+        verbose_name_plural = _("attachments")
 
     def save(self, *args, **kwargs):
         # Schedule an AV scan only on initial create. Subsequent saves come
@@ -159,25 +168,30 @@ class UserFormField(AbstractFormField):
     css_classes = models.CharField(
         blank=True,
         max_length=255,
-        verbose_name="CSS class names",
-        help_text="Additional CSS classes, space separated. See docs for usage hints.",
+        verbose_name=_("CSS class names"),
+        help_text=_("Additional CSS classes, space separated. See docs for usage hints."),
     )
     placeholder = models.CharField(
-        "Placeholder",
+        _("Placeholder"),
         max_length=254,
         blank=True,
-        help_text="This short placeholder is displayed in the input field before the user enters a value.",
+        help_text=_(
+            "This short placeholder is displayed in the input field before "
+            "the user enters a value."
+        ),
     )
     help_text = RichTextField(
         verbose_name=_("help text"),
         blank=True,
     )
     heading = models.CharField(
-        "Heading",
+        _("Heading"),
         max_length=254,
         blank=True,
-        help_text="A standalone heading displayed above this field. "
-        "For page breaks: the heading of the new step.",
+        help_text=_(
+            "A standalone heading displayed above this field. "
+            "For page breaks: the heading of the new step."
+        ),
     )
     # Page breaks have no label, see clean()
     label = models.CharField(
@@ -188,7 +202,7 @@ class UserFormField(AbstractFormField):
     )
 
     field_type = models.CharField(
-        verbose_name="field type",
+        verbose_name=_("field type"),
         max_length=255,
         choices=FIELD_TYPE_CHOICES,
     )
@@ -257,28 +271,35 @@ class FormPage(FormPageApiMixin, FormPageAdditionalFieldsMixin, AbstractEmailFor
     subpage_types = []
 
     intro = RichTextField(
-        blank=True, verbose_name="Intro text", help_text="Displayed above the form."
+        blank=True,
+        verbose_name=_("Intro text"),
+        help_text=_("Displayed above the form."),
     )
     outro = RichTextField(
         blank=True,
-        verbose_name="Outro text",
-        help_text="Displayed below the form, but before the “Submit” button.",
+        verbose_name=_("Outro text"),
+        help_text=_("Displayed below the form, but before the “Submit” button."),
     )
     thank_you_text = RichTextField(
-        blank=True, help_text="Displayed after the form has been submitted."
+        blank=True,
+        verbose_name=_("Thank you text"),
+        help_text=_("Displayed after the form has been submitted."),
     )
     show_results = models.BooleanField(
         default=False,
-        verbose_name="Show poll results after submitting",
-        help_text="After submitting, show how often each choice of the radio "
-        "button, drop down, checkboxes and multiple select questions was "
-        "chosen. Answers to other questions are never shown.",
+        verbose_name=_("Show poll results after submitting"),
+        help_text=_(
+            "After submitting, show how often each choice of the radio "
+            "button, drop down, checkboxes and multiple select questions was "
+            "chosen. Answers to other questions are never shown."
+        ),
     )
-    use_captcha = models.BooleanField(default=False)
+    use_captcha = models.BooleanField(_("Use captcha"), default=False)
     allowed_document_file_types = models.CharField(
+        _("Allowed document file types"),
         max_length=255,
         default=default_document_file_types,
-        help_text=(
+        help_text=_(
             "Comma separated list of allowed file extensions for document uploads. "
             "Each one needs its leading dot. E.g. '.pdf, .docx'."
         ),
@@ -293,11 +314,11 @@ class FormPage(FormPageApiMixin, FormPageAdditionalFieldsMixin, AbstractEmailFor
         FormSubmissionsPanel(),
         FieldPanel("intro", classname="full"),
         HelpPanel(
-            content='Some more information in our <a href="/docs/">docs</a>.',
+            content=_('Some more information in our <a href="/docs/">docs</a>.'),
         ),
         InlinePanel(
             "form_fields",
-            label="Form fields",
+            label=_("Form fields"),
             attrs={
                 # w-rules shows/hides the attributes of the form fields (see
                 # FieldTypePanel), waf-form-fields titles and collapses them
@@ -315,7 +336,7 @@ class FormPage(FormPageApiMixin, FormPageAdditionalFieldsMixin, AbstractEmailFor
                 FieldPanel("thank_you_text", classname="full"),
                 FieldPanel("show_results"),
             ],
-            "After submitting",
+            _("After submitting"),
         ),
         MultiFieldPanel(
             [
@@ -327,9 +348,13 @@ class FormPage(FormPageApiMixin, FormPageAdditionalFieldsMixin, AbstractEmailFor
                 ),
                 FieldPanel("subject"),
             ],
-            "Email",
+            _("Email"),
         ),
     ]
+
+    class Meta:
+        verbose_name = _("form page")
+        verbose_name_plural = _("form pages")
 
     def get_context(self, request):
         context = super().get_context(request)
@@ -601,12 +626,14 @@ class TokenForm(models.Model):
         blank=True,
         null=True,
         on_delete=models.SET_NULL,
+        verbose_name=_("form"),
     )
     api_user = models.ForeignKey(
         TokenUserProxy,
         blank=True,
         null=True,
         on_delete=models.SET_NULL,
+        verbose_name=_("API user"),
     )
 
     def __str__(self):
@@ -614,6 +641,8 @@ class TokenForm(models.Model):
 
     class Meta:
         unique_together = ["form", "api_user"]
+        verbose_name = _("token form")
+        verbose_name_plural = _("token forms")
 
 
 class CustomFormSubmission(AbstractFormSubmission):

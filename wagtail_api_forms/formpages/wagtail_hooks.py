@@ -1,5 +1,6 @@
 from django.templatetags.static import static
 from django.utils.html import format_html
+from django.utils.translation import gettext_lazy as _
 from wagtail import hooks
 from wagtail.admin.viewsets.model import ModelViewSet
 from wagtail.admin.ui.tables import BooleanColumn
@@ -37,7 +38,7 @@ class AttachmentAdminViewSet(ModelViewSet):
     model = Attachment
     form_fields = "__all__"
     menu_icon = "pilcrow"
-    menu_label = "Attachments"
+    menu_label = _("Attachments")
     menu_order = 300
     add_to_admin_menu = True
     add_to_settings_menu = True
@@ -60,7 +61,7 @@ class TokenFormAdminViewSet(ModelViewSet):
     model = TokenForm
     form_fields = "__all__"
     icon = "pilcrow"
-    menu_label = "Token Forms"
+    menu_label = _("Token Forms")
     menu_order = 300
     add_to_admin_menu = True
     add_to_settings_menu = True

@@ -3,6 +3,7 @@ from collections import OrderedDict
 from django.conf import settings
 from django.forms import DateField, DateTimeField, MultipleChoiceField, widgets
 from django.utils.text import camel_case_to_spaces, slugify
+from django.utils.translation import gettext
 
 from wagtail.contrib.forms.forms import FormBuilder, WagtailAdminFormPageForm
 from wagtail.contrib.forms.models import AbstractFormField
@@ -125,8 +126,9 @@ class CustomFormBuilder(FormBuilder):
             formfields[clean_name] = create_field(field, options)
 
         # Add wagtailcaptcha to formfields property
+        # In the language of the form page: the form class is built per request
         formfields[self.CAPTCHA_FIELD_NAME] = CaptchaField(
-            label="Captcha. Add one to each digit. 9 becomes 0."
+            label=gettext("Captcha. Add one to each digit. 9 becomes 0.")
         )
         return formfields
 
