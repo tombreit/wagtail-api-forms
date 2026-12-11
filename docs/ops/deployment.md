@@ -40,6 +40,7 @@ It runs these tasks:
 | Virus scan of an uploaded file | after each upload; retried three times on errors |
 | Database snapshot (`_data/db/db.snapshot.sqlite3`) | every hour |
 | Delete expired sessions (`clearsessions`) | daily at 03:30 |
+| Publish and unpublish scheduled pages (`publish_scheduled`) | every 5 minutes |
 
 ## Documentation
 

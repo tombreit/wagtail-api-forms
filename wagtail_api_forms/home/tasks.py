@@ -21,3 +21,19 @@ def clear_expired_sessions_task():
     id for the thank-you page.
     """
     call_command("clearsessions")
+
+
+@periodic_task(crontab(minute="*/5"))
+def publish_scheduled_task():
+    """
+    Carry out what editors have scheduled under Status → Set schedule: publish
+    pages at their go-live date, unpublish them at their expiry date, e.g. to
+    close a registration at its deadline. Wagtail leaves this to its
+    publish_scheduled command, which has to run regularly
+    (https://docs.wagtail.org/en/stable/reference/management_commands.html).
+
+    Wagtail recommends once an hour; every 5 minutes, a deadline is kept within
+    minutes, not up to an hour late. Without anything due, the command only
+    reads.
+    """
+    call_command("publish_scheduled")
