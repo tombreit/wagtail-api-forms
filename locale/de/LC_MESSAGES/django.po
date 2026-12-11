@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:17+0100\n"
+"POT-Creation-Date: 2026-12-11 23:55+0100\n"
 "PO-Revision-Date: 2024-01-29 10:01+0100\n"
 "Last-Translator: Thomas Breitner <t.breitner@mpicc.de>\n"
 "Language-Team: \n"
@@ -375,14 +375,14 @@ msgstr ""
 "Bitte laden Sie eine Datei kleiner als %(max_size)s hoch. Die Datei hat "
 "%(size)s."
 
-#: wagtail_api_forms/formpages/views.py:47
+#: wagtail_api_forms/formpages/views.py:45
 msgid ""
 "This file has not been checked for viruses yet. Please try again in a moment."
 msgstr ""
 "Diese Datei wurde noch nicht auf Viren geprüft. Bitte versuchen Sie es "
 "gleich noch einmal."
 
-#: wagtail_api_forms/formpages/views.py:52
+#: wagtail_api_forms/formpages/views.py:50
 msgid ""
 "The virus check of this file could not be completed. Please try again later; "
 "if this persists, contact the administrators."
@@ -391,7 +391,7 @@ msgstr ""
 "versuchen Sie es später noch einmal; wenn das so bleibt, wenden Sie sich an "
 "die Administratoren."
 
-#: wagtail_api_forms/formpages/views.py:55
+#: wagtail_api_forms/formpages/views.py:53
 msgid "This file did not pass the virus check. Access denied."
 msgstr "Diese Datei hat die Virenprüfung nicht bestanden. Zugriff verweigert."
 
@@ -647,22 +647,31 @@ msgstr "Kontakt: <a href=\"%(mailto)s\">%(name)s</a>"
 msgid "Please contact the administrators of the Form Builder."
 msgstr "Bitte wenden Sie sich an die Administration des Form Builders."
 
-#: wagtail_api_forms/users/forms.py:14
-msgid "Email or username"
-msgstr "E-Mail oder Benutzername"
-
-#: wagtail_api_forms/users/forms.py:16
-msgid "Enter your email or username"
-msgstr "E-Mail-Adresse oder Benutzername eingeben"
-
 #: wagtail_api_forms/users/forms.py:20
+#, python-format
+msgid ""
+"Your %(username_field)s and password didn't match, or you have no access to "
+"the Form Builder yet. Please try again."
+msgstr ""
+"Ihr %(username_field)s und Passwort stimmen nicht überein, oder Sie haben "
+"noch keinen Zugang zum Form Builder. Bitte erneut versuchen."
+
+#: wagtail_api_forms/users/forms.py:29
 msgid "Password"
 msgstr "Passwort"
 
-#: wagtail_api_forms/users/forms.py:30
+#: wagtail_api_forms/users/forms.py:38
 msgid ""
 "Your email/username and password didn't match, or you have no access to the "
 "Form Builder yet. Please try again."
 msgstr ""
 "E-Mail/Benutzername und Passwort stimmen nicht überein, oder Sie haben noch "
 "keinen Zugang zum Form Builder. Bitte erneut versuchen."
+
+#: wagtail_api_forms/users/forms.py:45
+msgid "Email or username"
+msgstr "E-Mail oder Benutzername"
+
+#: wagtail_api_forms/users/forms.py:47
+msgid "Enter your email or username"
+msgstr "E-Mail-Adresse oder Benutzername eingeben"

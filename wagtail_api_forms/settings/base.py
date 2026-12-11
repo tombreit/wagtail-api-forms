@@ -318,6 +318,10 @@ WAGTAILFORMS_HELP_TEXT_ALLOW_HTML = True
 # e.g. in notification emails. Don't include '/admin' or a trailing slash
 WAGTAILADMIN_BASE_URL = env.str("WAGTAILADMIN_BASE_URL")
 
+# Sign-in form, translated, which names missing access as a cause of a failed
+# sign-in; with LDAP, settings/ldap.py replaces it by one for email or username
+WAGTAILADMIN_USER_LOGIN_FORM = "wagtail_api_forms.users.forms.FormBuilderLoginForm"
+
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"

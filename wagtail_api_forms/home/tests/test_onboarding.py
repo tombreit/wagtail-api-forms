@@ -14,7 +14,7 @@ from django.utils import translation
 from wagtail.models import GroupPagePermission, Page
 
 from wagtail_api_forms.contact import Contact, parse_contact
-from wagtail_api_forms.users.forms import EmailOrUsernameLoginForm
+from wagtail_api_forms.users.forms import EmailOrUsernameLoginForm, FormBuilderLoginForm
 
 
 User = get_user_model()
@@ -75,21 +75,47 @@ def test_sign_in_page_in_german(client, settings):
     html = client.get("/admin/login/", HTTP_ACCEPT_LANGUAGE="de").content.decode()
 
     assert "Im Form Builder anmelden" in html
-    assert ">Passwort<" in html.replace("\n", "").replace(" ", "")
     assert "Noch kein Zugang?" in html
     assert 'Kontakt: <a href="mailto:it@example.org">IT-Service</a>' in html
 
 
-def test_failed_sign_in_mentions_missing_access():
-    """Wrong password and no access yet fail the same way (AUTH_LDAP_REQUIRE_GROUP),
-    and are deliberately not told apart."""
+@pytest.mark.parametrize(
+    "form, en, de",
+    [
+        # Without a user directory: Wagtail's wording, with the user name field
+        (FormBuilderLoginForm, "Your username and password didn't match, or",
+         "Ihr Benutzername und Passwort stimmen nicht überein, oder"),
+        (EmailOrUsernameLoginForm, "Your email/username and password didn't match, or",
+         "E-Mail/Benutzername und Passwort stimmen nicht überein, oder"),
+    ],
+)
+def test_failed_sign_in_mentions_missing_access(form, en, de):
+    """Wrong password and no access yet fail the same way (no account, or no
+    directory group: AUTH_LDAP_REQUIRE_GROUP), and are deliberately not told
+    apart."""
     with translation.override("en"):
-        message = EmailOrUsernameLoginForm().get_invalid_login_error().messages[0]
+        message = form().get_invalid_login_error().messages[0]
+    assert en in message
     assert "or you have no access to the Form Builder yet" in message
 
     with translation.override("de"):
-        message = EmailOrUsernameLoginForm().get_invalid_login_error().messages[0]
+        message = form().get_invalid_login_error().messages[0]
+    assert de in message
     assert "oder Sie haben noch keinen Zugang zum Form Builder" in message
+
+
+@pytest.mark.parametrize(
+    "login_form",
+    ["wagtail_api_forms.users.forms.FormBuilderLoginForm",
+     "wagtail_api_forms.users.forms.EmailOrUsernameLoginForm"],
+)
+@pytest.mark.django_db
+def test_sign_in_form_in_german_with_and_without_directory(client, settings, login_form):
+    settings.WAGTAILADMIN_USER_LOGIN_FORM = login_form
+
+    html = client.get("/admin/login/", HTTP_ACCEPT_LANGUAGE="de").content.decode()
+
+    assert ">Passwort<" in html.replace("\n", "").replace(" ", "")
 
 
 # ----- Dashboard without an area ---------------------------------------------
