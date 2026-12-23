@@ -1,7 +1,7 @@
 # Sphinx configuration of the Form Builder documentation.
 #
 # The documentation is bilingual. The Markdown sources are English; the German
-# translation lives in locale/de/LC_MESSAGES/*.po (Sphinx gettext + sphinx-intl,
+# translation lives in locale/de/LC_MESSAGES/sphinx.po (gettext + sphinx-intl,
 # https://www.sphinx-doc.org/en/master/usage/advanced/intl.html). Each language
 # is built separately, with `-D language=de`, into its own directory below
 # /docs/: see build.py, which also holds the list of languages.
@@ -58,11 +58,11 @@ exclude_patterns = ["_build", "_root", "locale", "Thumbs.db", ".DS_Store"]
 # -- Internationalisation ----------------------------------------------------
 
 locale_dirs = ["locale/"]
-# One catalog per document (locale/de/LC_MESSAGES/forms/fields.po), not one per
-# directory, so a translator sees which page a message belongs to
-gettext_compact = False
-# No source line numbers in the catalogs: they would change in every catalog
-# after the edited line, burying the actual changes in the diff
+# One catalog for all pages: locale/de/LC_MESSAGES/sphinx.po. The name is given
+# by Sphinx, which looks there for the texts of the templates (_templates/)
+gettext_compact = "sphinx"
+# No source line numbers in the catalog: they would change after every edited
+# line, burying the actual changes in the diff
 gettext_location = False
 # Screenshots per language: img/polls-results.de.png is used in the German
 # build if it exists, otherwise img/polls-results.png (the Sphinx default)

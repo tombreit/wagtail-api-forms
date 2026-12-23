@@ -8,14 +8,14 @@ Build the bilingual documentation, served by the site under /docs/.
                                     Form Builder: GitHub Pages
                                     (.github/workflows/docs.yml)
     python docs/build.py update-po  extract the English texts and update the
-                                    catalogs in docs/locale/<lang>/LC_MESSAGES/
-    python docs/build.py stat       translated / fuzzy / untranslated per catalog
+                                    catalog docs/locale/<lang>/LC_MESSAGES/sphinx.po
+    python docs/build.py stat       translated / fuzzy / untranslated texts
 
 The translation itself is the standard Sphinx tooling, used as it is
 (https://www.sphinx-doc.org/en/master/usage/advanced/intl.html): Sphinx's
-gettext builder extracts the English texts, sphinx-intl updates the catalogs
+gettext builder extracts the English texts, sphinx-intl updates the catalog
 and counts what is left, and `sphinx-build -D language=<lang>` builds one
-language, compiling its catalogs on the way. The sources are English;
+language, compiling its catalog on the way. The sources are English;
 untranslated texts appear in English.
 
 Sphinx builds one language per run and leaves the rest to the project. This
@@ -27,7 +27,7 @@ script adds:
   (LEGACY_PAGES), which may be bookmarked;
 - a build into a new directory, swapped in at the end, so a failing build
   leaves the served documentation as it was;
-- no catalogs for the pages that stay English (ENGLISH_ONLY);
+- a catalog without the pages that stay English (ENGLISH_ONLY);
 - strict builds, where warnings fail the build, unless --lenient: a deploy
   must not stop over a broken link in the docs;
 - --standalone, which sets the Sphinx tag `standalone`: the documentation is
@@ -55,8 +55,8 @@ LOCALE_DIR = DOCS_DIR / "locale"
 LANGUAGES = ["en", "de"]
 TRANSLATIONS = LANGUAGES[1:]
 
-# Pages for operators and developers stay English: update-po makes no catalogs
-# for them, so the other languages show the English text. Their start page is
+# Pages for operators and developers stay English: update-po leaves them out of
+# the catalog, so the other languages show the English text. Their start page is
 # translated, it says so.
 ENGLISH_ONLY = ["ops/*.pot"]
 TRANSLATED_ANYWAY = ["ops/index.pot"]
@@ -78,7 +78,7 @@ def run(*args):
     subprocess.run([str(arg) for arg in args], check=True)
 
 
-def sphinx_build(builder, language, out_dir, strict=True, tags=()):
+def sphinx_build(builder, language, out_dir, strict=True, tags=(), options=()):
     # Strict: warnings, e.g. a broken link or an inconsistent translation,
     # fail the build; --keep-going reports all of them first
     warnings = ["-W", "--keep-going"] if strict else []
@@ -87,6 +87,7 @@ def sphinx_build(builder, language, out_dir, strict=True, tags=()):
         "-b", builder,
         "-D", f"language={language}",
         *[arg for tag in tags for arg in ("-t", tag)],
+        *[arg for option in options for arg in ("-D", option)],
         *warnings,
         "-d", BUILD_DIR / "doctrees" / builder / language,
         DOCS_DIR, out_dir,
@@ -121,15 +122,21 @@ def build_html(strict=True, tags=()):
 def update_po():
     pot_dir = BUILD_DIR / "gettext"
     shutil.rmtree(pot_dir, ignore_errors=True)
-    sphinx_build("gettext", LANGUAGES[0], pot_dir)
+    # One file per page first, to leave out the pages that stay English
+    sphinx_build("gettext", LANGUAGES[0], pot_dir, options=["gettext_compact=0"])
     for pattern in ENGLISH_ONLY:
         for pot in pot_dir.glob(pattern):
             if pot.relative_to(pot_dir).as_posix() not in TRANSLATED_ANYWAY:
                 pot.unlink()
+    # Then all pages in one, the catalog of gettext_compact in conf.py
+    catalog_dir = BUILD_DIR / "catalog"
+    catalog_dir.mkdir(exist_ok=True)
+    pots = sorted(pot_dir.rglob("*.pot"))
+    run("msgcat", "--use-first", "-o", catalog_dir / "sphinx.pot", *pots)
     languages = [arg for language in TRANSLATIONS for arg in ("-l", language)]
     run(
-        sys.executable, "-m", "sphinx_intl", "update",
-        "-p", pot_dir, "-d", LOCALE_DIR, *languages,
+        sys.executable, "-m", "sphinx_intl", "update", "--no-obsolete",
+        "-p", catalog_dir, "-d", LOCALE_DIR, *languages,
     )
 
 
