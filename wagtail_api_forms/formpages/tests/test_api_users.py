@@ -62,6 +62,23 @@ def test_list_is_filtered_by_the_id_of_the_user(
 
 
 @pytest.mark.django_db
+@pytest.mark.parametrize(
+    "search_term, form_titles",
+    [("contact", ["Contact"]), ("other-api", ["Other"]), ("unknown", [])],
+)
+def test_list_is_searched_by_form_title_and_user_name(
+    admin_client, other_api_token, token_form, other_form_page, search_term, form_titles
+):
+    other_api_user = TokenUserProxy.objects.get(user=other_api_token.user)
+    TokenForm.objects.create(form=other_form_page, api_user=other_api_user)
+
+    response = admin_client.get(reverse("tokenform:index"), {"q": search_term})
+
+    found = [entry.form.title for entry in response.context["object_list"]]
+    assert found == form_titles
+
+
+@pytest.mark.django_db
 def test_token_is_allowed_for_a_form_in_the_admin(
     admin_client, api_enabled, api_token, token_api_client, form_page, form_submission
 ):

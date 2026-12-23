@@ -102,7 +102,7 @@ class TokenFormAdminViewSet(ModelViewSet):
 
     list_display = ["form", "api_user"]
     filterset_class = TokenFormFilterSet
-    search_fields = ["form", "api_user"]
+    search_fields = ["form__title", "api_user__user__username"]
 
     def get_form_class(self, for_update=False):
         return TokenFormAdminForm
