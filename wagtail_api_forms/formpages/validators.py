@@ -216,7 +216,9 @@ def av_scan(file):
 
     try:
         cd = pyclamd.ClamdNetworkSocket(
-            host=settings.CLAMD_HOST, port=settings.CLAMD_PORT
+            host=settings.CLAMD_HOST,
+            port=settings.CLAMD_PORT,
+            timeout=settings.CLAMD_TIMEOUT,
         )
         cd.ping()
     except pyclamd.ConnectionError:

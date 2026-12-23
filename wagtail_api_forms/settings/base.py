@@ -463,6 +463,9 @@ FORMBUILDER_USE_ANTIVIR_SERVICE = env.bool(
 # without touching app code.
 CLAMD_HOST = "127.0.0.1"
 CLAMD_PORT = 3310
+# Seconds to wait for the scanner to connect and to answer. pyclamd waits for an
+# answer up to five times, so longer than clamd scans a file (MaxScanTime, 120 s)
+CLAMD_TIMEOUT = 60
 FORMBUILDER_MAX_UPLOAD_SIZE = (
     env.int("FORMBUILDER_MAX_UPLOAD_MB", default=3) * 1024 * 1024
 )
