@@ -152,7 +152,8 @@ class TokenUserProxy(Token):
         proxy = True
 
     def __str__(self):
-        return f"{self.user}: {self.key}"
+        # The last characters tell which token it is
+        return f"{self.user} (…{self.key[-4:]})"
 
 
 # Sub-URLs of a form page: the step validation of multi-step forms, and the
