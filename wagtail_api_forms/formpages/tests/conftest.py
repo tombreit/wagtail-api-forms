@@ -158,9 +158,8 @@ def other_form_submission(other_form_page):
 
 
 @pytest.fixture
-def unscanned_attachment(db, tmp_path, settings):
+def unscanned_attachment(db):
     """Attachment that has NOT been AV-scanned yet (av_passed=False)."""
-    settings.PRIVATE_STORAGE_ROOT = str(tmp_path)
     a = Attachment(
         file=SimpleUploadedFile("unscanned.txt", b"data", content_type="text/plain"),
     )
@@ -169,9 +168,8 @@ def unscanned_attachment(db, tmp_path, settings):
 
 
 @pytest.fixture
-def clean_attachment(db, tmp_path, settings):
+def clean_attachment(db):
     """Attachment whose AV scan came back clean (av_passed=True)."""
-    settings.PRIVATE_STORAGE_ROOT = str(tmp_path)
     a = Attachment(
         file=SimpleUploadedFile("clean.txt", b"data", content_type="text/plain"),
     )
@@ -181,10 +179,10 @@ def clean_attachment(db, tmp_path, settings):
     return a
 
 
-@pytest.fixture
+@pytest.fixture(autouse=True)
 def private_storage(tmp_path, monkeypatch):
-    """Store uploads in tmp_path. The storage resolved its location on import,
-    so overriding PRIVATE_STORAGE_ROOT alone would not redirect it."""
+    """Store the uploads of all tests in tmp_path. The storage resolved its
+    location on import, so overriding PRIVATE_STORAGE_ROOT would not redirect it."""
     storage = Attachment._meta.get_field("file").storage
     monkeypatch.setitem(storage.__dict__, "base_location", str(tmp_path))
     monkeypatch.setitem(storage.__dict__, "location", str(tmp_path))
