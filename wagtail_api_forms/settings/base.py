@@ -321,6 +321,8 @@ WAGTAILADMIN_BASE_URL = env.str("WAGTAILADMIN_BASE_URL")
 # Sign-in form, translated, which names missing access as a cause of a failed
 # sign-in; with LDAP, settings/ldap.py replaces it by one for email or username
 WAGTAILADMIN_USER_LOGIN_FORM = "wagtail_api_forms.users.forms.FormBuilderLoginForm"
+# The same sign-in page for restricted pages and documents (see also urls.py)
+WAGTAIL_FRONTEND_LOGIN_URL = "wagtailadmin_login"
 
 
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"

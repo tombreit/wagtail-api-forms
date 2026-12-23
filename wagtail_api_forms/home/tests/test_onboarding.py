@@ -11,7 +11,7 @@ from django.contrib.auth.models import Group, Permission
 from django.core.exceptions import ImproperlyConfigured
 from django.utils import translation
 
-from wagtail.models import GroupPagePermission, Page
+from wagtail.models import GroupPagePermission, Page, PageViewRestriction
 
 from wagtail_api_forms.contact import Contact, parse_contact
 from wagtail_api_forms.users.forms import EmailOrUsernameLoginForm, FormBuilderLoginForm
@@ -116,6 +116,47 @@ def test_sign_in_form_in_german_with_and_without_directory(client, settings, log
     html = client.get("/admin/login/", HTTP_ACCEPT_LANGUAGE="de").content.decode()
 
     assert ">Passwort<" in html.replace("\n", "").replace(" ", "")
+
+
+@pytest.mark.parametrize("language", ["en", "de"])
+@pytest.mark.django_db
+def test_frontend_sign_in_leads_to_the_sign_in_page(client, language):
+    response = client.get(f"/{language}/_util/login/")
+
+    assert response.status_code == 302
+    assert response.url == "/admin/login/"
+
+
+@pytest.mark.django_db
+def test_frontend_sign_in_keeps_the_page_to_return_to(client):
+    response = client.get("/en/_util/login/?next=/en/it/workshop/")
+
+    assert response.url == "/admin/login/?next=/en/it/workshop/"
+
+
+@pytest.mark.django_db
+def test_signing_in_happens_on_the_sign_in_page_only(client):
+    User.objects.create_user(username="editor", password="pw")
+
+    response = client.post("/en/_util/login/", {"username": "editor", "password": "pw"})
+
+    assert response.status_code == 302
+    assert response.url == "/admin/login/"
+    assert "_auth_user_id" not in client.session
+
+
+@pytest.mark.django_db
+def test_restricted_page_leads_to_the_sign_in_page(client):
+    PageViewRestriction.objects.create(
+        page=Page.objects.get(depth=2), restriction_type=PageViewRestriction.LOGIN
+    )
+
+    # Not page.url: it depends on Wagtail's cached site root paths, which
+    # outlast the tests before this one
+    response = client.get("/en/")
+
+    assert response.status_code == 302
+    assert response.url == "/admin/login/?next=/en/"
 
 
 # ----- Dashboard without an area ---------------------------------------------
