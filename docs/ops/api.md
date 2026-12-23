@@ -2,6 +2,12 @@
 
 The API lists the submissions of the forms an API user may access, newest first. It is read-only.
 
+## On and off
+
+The API is off by default. Administrators switch it on in the admin, see [API access](../admin/api-access.md#switch-the-api-on-or-off).
+
+While it is off, the address of the API behaves like any unknown address, for every token and every signed-in user: a redirect to the language of the visitor, then *Page not found* (404). Tokens and the entries in **Token Forms** are kept, and work again once the API is switched on. Links to uploaded files do not depend on this setting.
+
 ## Request
 
 ```bash

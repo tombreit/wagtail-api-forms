@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 23:55+0100\n"
+"POT-Creation-Date: 2026-12-23 10:04+0100\n"
 "PO-Revision-Date: 2024-01-29 10:01+0100\n"
 "Last-Translator: Thomas Breitner <t.breitner@mpicc.de>\n"
 "Language-Team: \n"
@@ -48,72 +48,72 @@ msgstr "Erlaubte Dateitypen: %(types)s"
 msgid "Captcha. Add one to each digit. 9 becomes 0."
 msgstr "Captcha: Zählen Sie zu jeder Ziffer eins dazu. Aus 9 wird 0."
 
-#: wagtail_api_forms/formpages/models.py:97
+#: wagtail_api_forms/formpages/models.py:98
 msgid "created at"
 msgstr "erstellt am"
 
-#: wagtail_api_forms/formpages/models.py:98
+#: wagtail_api_forms/formpages/models.py:99
 msgid "modified at"
 msgstr "geändert am"
 
-#: wagtail_api_forms/formpages/models.py:104
+#: wagtail_api_forms/formpages/models.py:105
 msgid "form submission"
 msgstr "Einsendung"
 
-#: wagtail_api_forms/formpages/models.py:106
+#: wagtail_api_forms/formpages/models.py:107
 msgid "virus scan at"
 msgstr "Virenscan am"
 
-#: wagtail_api_forms/formpages/models.py:107
+#: wagtail_api_forms/formpages/models.py:108
 msgid "virus scan passed"
 msgstr "Virenscan bestanden"
 
-#: wagtail_api_forms/formpages/models.py:109
+#: wagtail_api_forms/formpages/models.py:110
 msgid "virus scan result"
 msgstr "Ergebnis des Virenscans"
 
-#: wagtail_api_forms/formpages/models.py:115
+#: wagtail_api_forms/formpages/models.py:116
 msgid "kind of file"
 msgstr "Dateiart"
 
-#: wagtail_api_forms/formpages/models.py:122
+#: wagtail_api_forms/formpages/models.py:123
 msgid "attachment"
 msgstr "Anhang"
 
-#: wagtail_api_forms/formpages/models.py:123
+#: wagtail_api_forms/formpages/models.py:124
 msgid "attachments"
 msgstr "Anhänge"
 
-#: wagtail_api_forms/formpages/models.py:171
+#: wagtail_api_forms/formpages/models.py:172
 msgid "CSS class names"
 msgstr "CSS-Klassen"
 
-#: wagtail_api_forms/formpages/models.py:172
+#: wagtail_api_forms/formpages/models.py:173
 msgid "Additional CSS classes, space separated. See docs for usage hints."
 msgstr ""
 "Zusätzliche CSS-Klassen, durch Leerzeichen getrennt. Hinweise in der "
 "Dokumentation."
 
-#: wagtail_api_forms/formpages/models.py:175
+#: wagtail_api_forms/formpages/models.py:176
 msgid "Placeholder"
 msgstr "Platzhalter"
 
-#: wagtail_api_forms/formpages/models.py:179
+#: wagtail_api_forms/formpages/models.py:180
 msgid ""
 "This short placeholder is displayed in the input field before the user "
 "enters a value."
 msgstr ""
 "Dieser kurze Platzhalter steht im Eingabefeld, bis etwas eingegeben wird."
 
-#: wagtail_api_forms/formpages/models.py:184
+#: wagtail_api_forms/formpages/models.py:185
 msgid "help text"
 msgstr "Hilfetext"
 
-#: wagtail_api_forms/formpages/models.py:188
+#: wagtail_api_forms/formpages/models.py:189
 msgid "Heading"
 msgstr "Überschrift"
 
-#: wagtail_api_forms/formpages/models.py:192
+#: wagtail_api_forms/formpages/models.py:193
 msgid ""
 "A standalone heading displayed above this field. For page breaks: the "
 "heading of the new step."
@@ -121,52 +121,52 @@ msgstr ""
 "Eine eigene Überschrift über diesem Feld. Bei Seitenumbrüchen: die "
 "Überschrift des neuen Schritts."
 
-#: wagtail_api_forms/formpages/models.py:198
+#: wagtail_api_forms/formpages/models.py:199
 msgid "label"
 msgstr "Beschriftung"
 
-#: wagtail_api_forms/formpages/models.py:201
+#: wagtail_api_forms/formpages/models.py:202
 msgid "The label of the form field"
 msgstr "Die Bezeichnung dieses Formularfeldes"
 
-#: wagtail_api_forms/formpages/models.py:205
+#: wagtail_api_forms/formpages/models.py:206
 msgid "field type"
 msgstr "Feldtyp"
 
-#: wagtail_api_forms/formpages/models.py:239
+#: wagtail_api_forms/formpages/models.py:240
 #: wagtail_api_forms/formpages/validators.py:145
 msgid "This field is required."
 msgstr "Dieses Feld ist erforderlich."
 
-#: wagtail_api_forms/formpages/models.py:275
+#: wagtail_api_forms/formpages/models.py:276
 msgid "Intro text"
 msgstr "Einleitungstext"
 
-#: wagtail_api_forms/formpages/models.py:276
+#: wagtail_api_forms/formpages/models.py:277
 msgid "Displayed above the form."
 msgstr "Steht über dem Formular."
 
-#: wagtail_api_forms/formpages/models.py:280
+#: wagtail_api_forms/formpages/models.py:281
 msgid "Outro text"
 msgstr "Schlusstext"
 
-#: wagtail_api_forms/formpages/models.py:281
+#: wagtail_api_forms/formpages/models.py:282
 msgid "Displayed below the form, but before the “Submit” button."
 msgstr "Steht unter den Feldern, vor dem Button „Absenden“."
 
-#: wagtail_api_forms/formpages/models.py:285
+#: wagtail_api_forms/formpages/models.py:286
 msgid "Thank you text"
 msgstr "Danke-Text"
 
-#: wagtail_api_forms/formpages/models.py:286
+#: wagtail_api_forms/formpages/models.py:287
 msgid "Displayed after the form has been submitted."
 msgstr "Erscheint nach dem Absenden des Formulars."
 
-#: wagtail_api_forms/formpages/models.py:290
+#: wagtail_api_forms/formpages/models.py:291
 msgid "Show poll results after submitting"
 msgstr "Umfrage-Ergebnisse nach dem Absenden zeigen"
 
-#: wagtail_api_forms/formpages/models.py:292
+#: wagtail_api_forms/formpages/models.py:293
 msgid ""
 "After submitting, show how often each choice of the radio button, drop down, "
 "checkboxes and multiple select questions was chosen. Answers to other "
@@ -176,15 +176,15 @@ msgstr ""
 "Buttons, Drop-down, Checkboxen, Mehrfachauswahl) gewählt wurde. Antworten "
 "auf andere Fragen werden nie gezeigt."
 
-#: wagtail_api_forms/formpages/models.py:297
+#: wagtail_api_forms/formpages/models.py:298
 msgid "Use captcha"
 msgstr "Captcha verwenden"
 
-#: wagtail_api_forms/formpages/models.py:299
+#: wagtail_api_forms/formpages/models.py:300
 msgid "Allowed document file types"
 msgstr "Erlaubte Dokument-Dateitypen"
 
-#: wagtail_api_forms/formpages/models.py:303
+#: wagtail_api_forms/formpages/models.py:304
 msgid ""
 "Comma separated list of allowed file extensions for document uploads. Each "
 "one needs its leading dot. E.g. '.pdf, .docx'."
@@ -192,60 +192,80 @@ msgstr ""
 "Kommagetrennte Liste der erlaubten Dateiendungen für Dokument-Uploads, "
 "jeweils mit Punkt am Anfang, z. B. „.pdf, .docx“."
 
-#: wagtail_api_forms/formpages/models.py:317
+#: wagtail_api_forms/formpages/models.py:318
 msgid "Some more information in our <a href=\"/docs/\">docs</a>."
 msgstr "Weitere Informationen in unserer <a href=\"/docs/\">Dokumentation</a>."
 
-#: wagtail_api_forms/formpages/models.py:321
+#: wagtail_api_forms/formpages/models.py:322
 msgid "Form fields"
 msgstr "Formularfelder"
 
-#: wagtail_api_forms/formpages/models.py:330
+#: wagtail_api_forms/formpages/models.py:331
 #, python-format
 msgid "Step %(number)s"
 msgstr "Schritt %(number)s"
 
-#: wagtail_api_forms/formpages/models.py:339
+#: wagtail_api_forms/formpages/models.py:340
 msgid "After submitting"
 msgstr "Nach dem Absenden"
 
-#: wagtail_api_forms/formpages/models.py:351
+#: wagtail_api_forms/formpages/models.py:352
 msgid "Email"
 msgstr "E-Mail"
 
-#: wagtail_api_forms/formpages/models.py:356
+#: wagtail_api_forms/formpages/models.py:357
 msgid "form page"
 msgstr "Formularseite"
 
-#: wagtail_api_forms/formpages/models.py:357
+#: wagtail_api_forms/formpages/models.py:358
 msgid "form pages"
 msgstr "Formularseiten"
 
-#: wagtail_api_forms/formpages/models.py:444
+#: wagtail_api_forms/formpages/models.py:445
 msgid "IP"
 msgstr "IP"
 
-#: wagtail_api_forms/formpages/models.py:445
+#: wagtail_api_forms/formpages/models.py:446
 msgid "Referrer"
 msgstr "Referrer"
 
-#: wagtail_api_forms/formpages/models.py:629
+#: wagtail_api_forms/formpages/models.py:630
 msgid "form"
 msgstr "Formular"
 
-#: wagtail_api_forms/formpages/models.py:636
+#: wagtail_api_forms/formpages/models.py:637
 msgid "API user"
 msgstr "API-Benutzer"
 
-#: wagtail_api_forms/formpages/models.py:644
+#: wagtail_api_forms/formpages/models.py:645
 msgid "token form"
 msgstr "API-Zugang"
 
-#: wagtail_api_forms/formpages/models.py:645
+#: wagtail_api_forms/formpages/models.py:646
 msgid "token forms"
 msgstr "API-Zugänge"
 
 #: wagtail_api_forms/formpages/models.py:654
+msgid "Switch on the API"
+msgstr "API einschalten"
+
+#: wagtail_api_forms/formpages/models.py:657
+msgid ""
+"Other systems can fetch submissions via the API, each with its token and "
+"only of the forms allowed under Token Forms. While the API is switched off, "
+"nobody can use it; the tokens and Token Forms are kept."
+msgstr ""
+"Andere Systeme können Einsendungen über die API abrufen, jedes mit seinem "
+"Token und nur von den Formularen, die unter API-Zugänge freigegeben sind. "
+"Solange die API ausgeschaltet ist, kann niemand sie nutzen; die Token und "
+"API-Zugänge bleiben erhalten."
+
+#: wagtail_api_forms/formpages/models.py:666
+#: wagtail_api_forms/formpages/models.py:667
+msgid "API settings"
+msgstr "API-Einstellungen"
+
+#: wagtail_api_forms/formpages/models.py:676
 msgid "Referrer URL"
 msgstr "Referrer URL"
 

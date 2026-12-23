@@ -1,6 +1,7 @@
 import json
 
 from django.db.models import Q
+from django.http import Http404
 
 from wagtail.models import Site
 
@@ -8,7 +9,7 @@ from rest_framework import pagination
 from rest_framework import serializers, generics, permissions
 from rest_framework.authentication import SessionAuthentication, TokenAuthentication
 
-from .models import CustomFormSubmission, TokenForm
+from .models import ApiSettings, CustomFormSubmission, TokenForm
 
 
 class FormSubmissionSerializer(serializers.HyperlinkedModelSerializer):
@@ -81,6 +82,17 @@ class FormSubmissionList(generics.ListAPIView):
         # IsSuperuserPermission,
         # IsOwnerOrReadOnly,
     ]
+
+    def dispatch(self, request, *args, **kwargs):
+        """
+        While the API is switched off in the admin (ApiSettings), there is
+        none: the same page as for any unknown address, whoever asks. Hence
+        here, before the REST framework authenticates the request and answers
+        in its own format.
+        """
+        if not ApiSettings.load(request_or_site=request).enabled:
+            raise Http404
+        return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
         request_user = self.request.user

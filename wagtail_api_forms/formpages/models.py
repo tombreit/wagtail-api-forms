@@ -53,6 +53,7 @@ from wagtail.contrib.forms.models import (
     AbstractFormSubmission,
 )
 from wagtail.contrib.forms.panels import FormSubmissionsPanel
+from wagtail.contrib.settings.models import BaseGenericSetting, register_setting
 
 from .constants import (
     CHOICE_FIELD_TYPES,
@@ -643,6 +644,27 @@ class TokenForm(models.Model):
         unique_together = ["form", "api_user"]
         verbose_name = _("token form")
         verbose_name_plural = _("token forms")
+
+
+@register_setting(icon="key")
+class ApiSettings(BaseGenericSetting):
+    """Switches the API for submissions (api.py) on, for all forms and tokens."""
+
+    enabled = models.BooleanField(
+        _("Switch on the API"),
+        default=False,
+        help_text=_(
+            "Other systems can fetch submissions via the API, each with its token "
+            "and only of the forms allowed under Token Forms. While the API is "
+            "switched off, nobody can use it; the tokens and Token Forms are kept."
+        ),
+    )
+
+    panels = [FieldPanel("enabled")]
+
+    class Meta:
+        verbose_name = _("API settings")
+        verbose_name_plural = _("API settings")
 
 
 class CustomFormSubmission(AbstractFormSubmission):

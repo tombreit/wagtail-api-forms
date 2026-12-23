@@ -2,6 +2,8 @@
 
 ## 2026
 
+- The API for submissions is switched on in the admin, under Settings → API settings;
+  it is off by default. If it is in use, switch it on right after the update.
 - Upgraded `iframe-resizer` from 4.x to 5.x (`@iframe-resizer/parent` and
   `@iframe-resizer/child`). Upstream relicensed from MIT to GPL-3.0; the GPLv3 open
   source license key is set on the form page, so embedding sites need no configuration.

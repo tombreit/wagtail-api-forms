@@ -12,6 +12,8 @@ import pytest
 
 API_URL = "/api/formsubmission/v2/"
 
+pytestmark = pytest.mark.usefixtures("api_enabled")
+
 
 @pytest.mark.django_db
 def test_anonymous_request_is_rejected(anonymous_api_client, form_submission):

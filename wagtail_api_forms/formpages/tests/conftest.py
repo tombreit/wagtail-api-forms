@@ -19,6 +19,7 @@ from rest_framework.test import APIClient
 from wagtail.models import Page, Site
 
 from wagtail_api_forms.formpages.models import (
+    ApiSettings,
     Attachment,
     CustomFormSubmission,
     FormPage,
@@ -191,6 +192,13 @@ def private_storage(tmp_path, monkeypatch):
 
 
 # ----- Clients ---------------------------------------------------------------
+
+
+@pytest.fixture
+def api_enabled(db):
+    api_settings = ApiSettings.load()
+    api_settings.enabled = True
+    api_settings.save()
 
 
 @pytest.fixture

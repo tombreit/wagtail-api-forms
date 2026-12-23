@@ -9,7 +9,7 @@ Wagtail as a standalone builder for form pages or simply forms.
 *Building upon the feature set of [Wagtail form builder](https://docs.wagtail.org/en/latest/reference/contrib/forms/) and customized to provide the following additional features.*
 
 * Branding with custom Logos, Favicon, colors etc.
-* Expose API endpoint for forms, authentification via token (optional, configurable per form)
+* Expose API endpoint for forms, authentification via token (off by default, configurable per form)
 * Custom form fields:
   * Document file field
   * Image file field

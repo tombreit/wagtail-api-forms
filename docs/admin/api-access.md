@@ -2,6 +2,12 @@
 
 Other systems can fetch the submissions of a form via the API, e.g. to process applications further. Each system gets an API user with a token, and the token is allowed for single forms.
 
+## Switch the API on or off
+
+**Settings** → **API settings** → **Switch on the API**. It is off by default, and applies to all forms and tokens at once.
+
+While the API is off, nobody can use it. The tokens and the entries in **Token Forms** are kept, and work again as soon as it is switched on. Links to uploaded files do not depend on this setting.
+
 ## Grant access
 
 1. **Create the API user and its token.** This is done by the operators, see [API](../ops/api.md#api-users).
