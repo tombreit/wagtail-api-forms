@@ -14,7 +14,7 @@ The configuration is in `pytest.ini`; the tests live next to the code they cover
 ## Static assets
 
 ```bash
-npm install && npm run build
+npm ci && npm run build
 ```
 
 ## Translations of the app

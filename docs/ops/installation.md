@@ -19,7 +19,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-npm install
+npm ci
 cp env.template .env    # then adjust .env, see Configuration
 ./scripts/deploy.sh     # assets, collectstatic, translations, documentation, migrations
 ./manage.py createsuperuser

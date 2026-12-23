@@ -29,6 +29,8 @@ echo "==================================================="
 echo "Ensure docker-compse is up"
 echo "==================================================="
 
+# Fetch the current ClamAV image. Without a connection, the one at hand is used.
+docker-compose build --pull || echo "WARNING: could not fetch the ClamAV image"
 docker-compose down
 docker-compose up --build --force-recreate --no-deps --detach
 
@@ -46,7 +48,7 @@ echo "Install pip requirements..."
 pip install -r requirements.txt
 
 echo "[npm] Installing npm requirements..."
-npm install --quiet
+npm ci --quiet
 
 echo "Running app-level deploy steps (scripts/deploy.sh)..."
 ./scripts/deploy.sh
