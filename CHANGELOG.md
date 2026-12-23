@@ -13,6 +13,7 @@
 - A form accepts up to 100 submissions from one network within 10 minutes
   (`FORMBUILDER_SUBMISSION_LIMIT` in `settings/base.py`).
 - The address stored with a submission is the network part of `REMOTE_ADDR`.
+- Users sign in once a day: a sign-in lasts 12 hours at most (`SESSION_COOKIE_AGE`).
 - Upgraded `iframe-resizer` from 4.x to 5.x (`@iframe-resizer/parent` and
   `@iframe-resizer/child`). Upstream relicensed from MIT to GPL-3.0; the GPLv3 open
   source license key is set on the form page, so embedding sites need no configuration.

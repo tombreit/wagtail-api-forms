@@ -99,6 +99,8 @@ Uploaded files only open if you are signed in to the Form Builder and may edit t
 
 Open the Form Builder at `/admin/` and sign in with your email address or user name, and your password.
 
+With **Remember me**, you stay signed in for 12 hours. Without it, you are signed out when you close the browser, and after 12 hours at the latest.
+
 ### I cannot sign in
 
 - Use the same email address or user name and password as for your work account.

@@ -402,6 +402,9 @@ PRIVATE_STORAGE_ROOT = DATA_DIR / "attachments/"
 # PRIVATE_STORAGE_AUTH_FUNCTION = 'private_storage.permissions.allow_authenticated'
 
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
+# Sign in once a day: 12 hours with "Remember me", otherwise until the browser is
+# closed, but not longer either
+SESSION_COOKIE_AGE = 12 * 60 * 60
 
 # Task queue huey
 # https://huey.readthedocs.io/en/latest/
