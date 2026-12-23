@@ -477,6 +477,9 @@ ALLOWED_HOSTS = env.list("ALLOWED_HOSTS")
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_HOST = env.str("EMAIL_HOST")
 EMAIL_PORT = env.int("EMAIL_PORT")
+# Seconds to wait for the mail server: submissions are emailed while the visitor
+# waits for the thank-you page (formpages/model_mixins.py)
+EMAIL_TIMEOUT = 10
 
 # LDAP
 AUTH_LDAP = env.bool("AUTH_LDAP")

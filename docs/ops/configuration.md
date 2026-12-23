@@ -22,6 +22,8 @@ The Form Builder is configured with environment variables, read from the file `.
 | `EMAIL_SUBJECT_PREFIX` | – | Subject prefix of error emails, e.g. `"[forms.example.org] "`. |
 | `DJANGO_ADMINS` | – | Who gets error emails: `Name:email`, comma separated. |
 
+The Form Builder waits up to 10 seconds for the mail server (`EMAIL_TIMEOUT` in `wagtail_api_forms/settings/base.py`). A submission email that cannot be sent is written to the error log of the web server, with the id of the submission but without its answers. If the mail server refuses an address, `DJANGO_ADMINS` get an email as well.
+
 ## Embedding
 
 | Variable | Default | Meaning |
@@ -52,5 +54,7 @@ With `AUTH_LDAP=true`, people sign in with their directory account (email addres
 | `AUTH_LDAP_GROUP_STAFF` | – | DN of a group whose members may sign in. |
 | `AUTH_LDAP_GROUP_EDITORS` | – | DN of a group whose members may sign in. |
 | `AUTH_LDAP_MIRROR_GROUPS` | – | Names of directory groups whose memberships are copied into the groups of the same name at every sign-in, comma separated. See [Areas and permissions](../admin/areas-and-permissions.md#sign-in-with-the-user-directory-ldap). |
+
+The Form Builder waits up to 5 seconds for each answer of the directory (`AUTH_LDAP_CONNECTION_OPTIONS` in `wagtail_api_forms/settings/ldap.py`); without one, signing in fails like with a wrong password.
 
 Only members of one of the three groups `AUTH_LDAP_GROUP_*` may sign in. What they may do in the admin is decided by the permissions of their groups.

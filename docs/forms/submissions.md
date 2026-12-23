@@ -46,6 +46,8 @@ The email lists the title and address of the form, the time of the submission, a
 
 Without a **To address**, no email is sent; the submissions are stored all the same.
 
+Every submission is stored first, then emailed. If the email cannot be sent, e.g. because the mail server is being maintained, it is not sent again later: the submission list is always complete, the mailbox may not be.
+
 The Form Builder does not send a confirmation to the person who submitted the form: it does not know whether a field such as "Email" holds their address.
 
 ## Uploaded files

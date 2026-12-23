@@ -30,6 +30,13 @@ AUTH_LDAP_BIND_DN = env.str("AUTH_LDAP_BIND_DN")
 AUTH_LDAP_BIND_PASSWORD = env.str("AUTH_LDAP_BIND_PASSWORD")
 AUTH_LDAP_MIRROR_GROUPS = env.list("AUTH_LDAP_MIRROR_GROUPS")
 
+# Seconds to wait for the directory. Both are needed: for connecting (incl. TLS),
+# and for each answer on an open connection.
+AUTH_LDAP_CONNECTION_OPTIONS = {
+    ldap.OPT_NETWORK_TIMEOUT: 5,
+    ldap.OPT_TIMEOUT: 5,
+}
+
 if env.bool("DEBUG"):
     ldap.set_option(ldap.OPT_X_TLS_REQUIRE_CERT, ldap.OPT_X_TLS_NEVER)
     ldap.set_option(ldap.OPT_DEBUG_LEVEL, 255)

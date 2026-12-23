@@ -4,7 +4,16 @@ as a deploy prepares them (scripts/deploy.sh). The admin pages and the error
 pages need the static files manifest; some tests check German texts.
 """
 
+import socket
+
 import pytest
+
+
+@pytest.fixture
+def silent_server():
+    """The port of a local server that takes connections but never answers."""
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        yield server.getsockname()[1]
 
 
 @pytest.fixture(scope="session", autouse=True)

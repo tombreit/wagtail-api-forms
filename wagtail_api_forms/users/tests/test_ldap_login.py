@@ -7,6 +7,8 @@ attributes an Active Directory search would return.
 
 from types import SimpleNamespace
 
+import time
+
 import ldap
 import pytest
 
@@ -73,3 +75,31 @@ def test_ldap_settings_search_by_email_or_account_name():
     assert settings.WAGTAILADMIN_USER_LOGIN_FORM == (
         "wagtail_api_forms.users.forms.EmailOrUsernameLoginForm"
     )
+
+
+@pytest.mark.skipif(
+    not getattr(settings, "AUTH_LDAP", False), reason="AUTH_LDAP is disabled"
+)
+def test_ldap_settings_limit_the_waiting_time():
+    options = settings.AUTH_LDAP_CONNECTION_OPTIONS
+
+    assert options[ldap.OPT_NETWORK_TIMEOUT] == 5
+    assert options[ldap.OPT_TIMEOUT] == 5
+
+
+@pytest.mark.skipif(
+    not getattr(settings, "AUTH_LDAP", False), reason="AUTH_LDAP is disabled"
+)
+@pytest.mark.django_db
+@pytest.mark.parametrize("scheme", ["ldap", "ldaps"])
+def test_sign_in_ends_without_an_answer_of_the_directory(silent_server, settings, scheme):
+    settings.AUTH_LDAP_SERVER_URI = f"{scheme}://127.0.0.1:{silent_server}"
+    settings.AUTH_LDAP_CONNECTION_OPTIONS = dict.fromkeys(
+        settings.AUTH_LDAP_CONNECTION_OPTIONS, 0.5
+    )
+
+    start = time.monotonic()
+    user = EmailOrUsernameLDAPBackend().authenticate(None, username="jdoe", password="pw")
+
+    assert user is None
+    assert time.monotonic() - start < 5

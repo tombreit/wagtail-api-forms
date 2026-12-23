@@ -1,5 +1,9 @@
+import contextlib
 import json
+import logging
+import smtplib
 
+from django.core.mail import mail_admins
 from django.core.serializers.json import DjangoJSONEncoder
 from django import forms
 
@@ -8,6 +12,16 @@ from wagtail.models import Site
 from .constants import FileArtChoices
 from .forms import CustomFormBuilder, remove_captcha_field
 from .utils import anonymize_ip
+
+logger = logging.getLogger(__name__)
+
+# Refused by the mail server, or not a valid address: trying again would not
+# help, somebody has to correct the form or the settings
+EMAIL_ERRORS_TO_CORRECT = (
+    smtplib.SMTPRecipientsRefused,
+    smtplib.SMTPResponseException,
+    ValueError,
+)
 
 
 class FormPageApiMixin(object):
@@ -106,7 +120,27 @@ class FormPageAdditionalFieldsMixin(object):
 
         # important: if extending AbstractEmailForm, email logic must be re-added here
         if self.to_address:
-            self.send_mail(form)
+            self.send_submission_email(form, submission)
 
         return submission
+
+    def send_submission_email(self, form, submission):
+        """
+        Email a submission. It is already stored, so the visitor gets the
+        thank-you page in any case. An email that can't be sent is logged,
+        without the answers; the admins are told if somebody has to act.
+        """
+        try:
+            self.send_mail(form)
+        # OSError: no connection, a timeout, or any smtplib.SMTPException.
+        # ValueError: not a valid address.
+        except (OSError, ValueError) as error:
+            message = (
+                f"The email for submission {submission.pk} of the form "
+                f"{self.title!r} (page {self.pk}) could not be sent: {error!r}"
+            )
+            logger.error(message)
+            if isinstance(error, EMAIL_ERRORS_TO_CORRECT):
+                with contextlib.suppress(OSError):
+                    mail_admins("Submission email not sent", message)
 
