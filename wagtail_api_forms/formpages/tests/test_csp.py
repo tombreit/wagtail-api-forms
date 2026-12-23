@@ -14,10 +14,14 @@ from django.conf import settings
 from django.utils.csp import CSP
 
 
-def frame_ancestors(resp):
+def directive(resp, name):
     policy = resp.headers["Content-Security-Policy"]
     directives = [d.strip() for d in policy.split(";")]
-    return next(d for d in directives if d.startswith("frame-ancestors "))
+    return next(d for d in directives if d.startswith(f"{name} "))
+
+
+def frame_ancestors(resp):
+    return directive(resp, "frame-ancestors")
 
 
 @pytest.mark.django_db
@@ -48,3 +52,12 @@ def test_form_page_is_frameable_by_third_party_sites(client, form_url, monkeypat
     assert frame_ancestors(resp) == (
         "frame-ancestors 'self' https://embedder.example.org"
     )
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("query", ["", "?embed=true"])
+def test_form_page_runs_only_script_files_of_the_site(client, form_url, query):
+    resp = client.get(f"{form_url}{query}")
+
+    assert resp.status_code == 200
+    assert directive(resp, "script-src") == "script-src 'self'"

@@ -366,6 +366,8 @@ SECURE_CSP = {
 # Applied in FormPage.serve(); csp_override replaces the policy, it doesn't merge.
 FORMBUILDER_FORMPAGE_CSP = {
     **SECURE_CSP,
+    # Only script files; the inline scripts allowed above are for the admin
+    "script-src": [CSP.SELF],
     "frame-ancestors": [CSP.SELF, *env.list("FORMBUILDER_CSP_FRAME_ANCESTORS")],
 }
 
