@@ -90,6 +90,14 @@ def test_ldap_settings_limit_the_waiting_time():
 @pytest.mark.skipif(
     not getattr(settings, "AUTH_LDAP", False), reason="AUTH_LDAP is disabled"
 )
+def test_certificate_of_the_directory_is_checked():
+    """The default of the library, in development as well."""
+    assert ldap.get_option(ldap.OPT_X_TLS_REQUIRE_CERT) == ldap.OPT_X_TLS_DEMAND
+
+
+@pytest.mark.skipif(
+    not getattr(settings, "AUTH_LDAP", False), reason="AUTH_LDAP is disabled"
+)
 @pytest.mark.django_db
 @pytest.mark.parametrize("scheme", ["ldap", "ldaps"])
 def test_sign_in_ends_without_an_answer_of_the_directory(silent_server, settings, scheme):

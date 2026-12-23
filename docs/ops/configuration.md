@@ -61,6 +61,6 @@ With `AUTH_LDAP=true`, people sign in with their directory account (email addres
 | `AUTH_LDAP_GROUP_EDITORS` | – | DN of a group whose members may sign in. |
 | `AUTH_LDAP_MIRROR_GROUPS` | – | Names of directory groups whose memberships are copied into the groups of the same name at every sign-in, comma separated. See [Areas and permissions](../admin/areas-and-permissions.md#sign-in-with-the-user-directory-ldap). |
 
-The Form Builder waits up to 5 seconds for each answer of the directory (`AUTH_LDAP_CONNECTION_OPTIONS` in `wagtail_api_forms/settings/ldap.py`); without one, signing in fails like with a wrong password.
+The Form Builder waits up to 5 seconds for each answer of the directory (`AUTH_LDAP_CONNECTION_OPTIONS` in `wagtail_api_forms/settings/ldap.py`); without one, signing in fails like with a wrong password. With `ldaps://`, the certificate of the directory has to be valid, in development as well. If it is issued by an authority of your own, install that on the computer, or name its file in the environment variable `LDAPTLS_CACERT`.
 
 Only members of one of the three groups `AUTH_LDAP_GROUP_*` may sign in. What they may do in the admin is decided by the permissions of their groups.

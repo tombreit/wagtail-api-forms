@@ -38,8 +38,8 @@ AUTH_LDAP_CONNECTION_OPTIONS = {
 }
 
 if env.bool("DEBUG"):
-    ldap.set_option(ldap.OPT_X_TLS_REQUIRE_CERT, ldap.OPT_X_TLS_NEVER)
-    ldap.set_option(ldap.OPT_DEBUG_LEVEL, 255)
+    # ldap.set_option(ldap.OPT_X_TLS_REQUIRE_CERT, ldap.OPT_X_TLS_NEVER)
+    # ldap.set_option(ldap.OPT_DEBUG_LEVEL, 255)
     print(f"{AUTH_LDAP=}: against {AUTH_LDAP_SERVER_URI}")
 
 # First check LDAPBackend, than ModelBackend
