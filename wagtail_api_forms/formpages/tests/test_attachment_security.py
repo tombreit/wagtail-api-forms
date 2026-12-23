@@ -5,8 +5,9 @@ The view layers three gates:
 
 1. AV scan: when FORMBUILDER_USE_ANTIVIR_SERVICE is on, an attachment
    whose av_passed flag is still False MUST NOT be served — even to an
-   authenticated user or a whitelisted IP.
-2. Authentication: an authenticated session may fetch an AV-passed file.
+   editor of the form or a whitelisted IP.
+2. Permission: who may see the submissions of a form may fetch its AV-passed
+   files; files without a submission are for superusers.
 3. IP whitelist: a request from a whitelisted IP may fetch an AV-passed
    file without authentication (used by an internal puller).
 
@@ -46,15 +47,15 @@ def _view_for(attachment):
 
 
 @pytest.mark.django_db
-def test_unscanned_attachment_denied_to_authenticated_user(
-    api_user, unscanned_attachment, settings
+def test_unscanned_attachment_denied_to_editor_of_the_form(
+    form_editor, unscanned_attachment, settings
 ):
-    """av_passed=False blocks even an authenticated request when AV is on."""
+    """av_passed=False blocks even an editor of the form when AV is on."""
     settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
     view = _view_for(unscanned_attachment)
 
     with pytest.raises(PermissionDenied, match="not been checked for viruses yet"):
-        view.can_access_file(_private_file(user=api_user))
+        view.can_access_file(_private_file(user=form_editor))
 
 
 @pytest.mark.django_db
@@ -79,7 +80,7 @@ def test_unscanned_attachment_denied_to_whitelisted_ip(
 )
 @pytest.mark.django_db
 def test_denial_says_why_the_scan_did_not_pass(
-    api_user, unscanned_attachment, settings, av_reason, message
+    form_editor, unscanned_attachment, settings, av_reason, message
 ):
     """A failed scan (retried by huey) and a found virus get their own message,
     distinct from a scan that has not run yet."""
@@ -91,19 +92,19 @@ def test_denial_says_why_the_scan_did_not_pass(
     view = _view_for(unscanned_attachment)
 
     with pytest.raises(PermissionDenied, match=message):
-        view.can_access_file(_private_file(user=api_user))
+        view.can_access_file(_private_file(user=form_editor))
 
 
 @pytest.mark.django_db
-def test_av_disabled_bypasses_scan_gate(api_user, unscanned_attachment, settings):
-    """With AV disabled, av_passed is ignored — auth alone is enough."""
+def test_av_disabled_bypasses_scan_gate(form_editor, unscanned_attachment, settings):
+    """With AV disabled, av_passed is ignored — the permission is enough."""
     settings.FORMBUILDER_USE_ANTIVIR_SERVICE = False
     view = _view_for(unscanned_attachment)
 
-    assert view.can_access_file(_private_file(user=api_user)) is True
+    assert view.can_access_file(_private_file(user=form_editor)) is True
 
 
-# ----- Auth / IP gates -------------------------------------------------------
+# ----- Permission / IP gates -------------------------------------------------
 
 
 @pytest.mark.django_db
@@ -138,13 +139,44 @@ def test_anonymous_request_learns_nothing_about_the_scan(
 
 
 @pytest.mark.django_db
-def test_authenticated_user_can_access_clean_attachment(
-    api_user, clean_attachment, settings
+def test_editor_of_the_form_can_access_clean_attachment(
+    form_editor, clean_attachment, settings
 ):
     settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
     view = _view_for(clean_attachment)
 
-    assert view.can_access_file(_private_file(user=api_user)) is True
+    assert view.can_access_file(_private_file(user=form_editor)) is True
+
+
+@pytest.mark.parametrize("scanned", [True, False])
+@pytest.mark.django_db
+def test_editor_of_another_form_gets_the_answer_of_a_visitor(
+    form_editor, clean_attachment, other_form_submission, settings, scanned
+):
+    settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
+    Attachment.objects.filter(pk=clean_attachment.pk).update(
+        form_submission=other_form_submission, av_passed=scanned
+    )
+    clean_attachment.refresh_from_db()
+    view = _view_for(clean_attachment)
+
+    with pytest.raises(PermissionDenied, match="^Permission denied.$"):
+        view.can_access_file(_private_file(user=form_editor))
+
+
+@pytest.mark.django_db
+def test_attachment_without_submission_is_for_superusers(
+    form_editor, superuser, clean_attachment, form_submission, settings
+):
+    """The submission was deleted, its files stay."""
+    settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
+    form_submission.delete()
+    clean_attachment.refresh_from_db()
+    view = _view_for(clean_attachment)
+
+    assert view.can_access_file(_private_file(user=superuser)) is True
+    with pytest.raises(PermissionDenied, match="^Permission denied.$"):
+        view.can_access_file(_private_file(user=form_editor))
 
 
 @pytest.mark.django_db
@@ -195,12 +227,32 @@ def test_anonymous_http_get_returns_403(client, clean_attachment, settings):
     assert resp.status_code == 403
 
 
+@pytest.mark.parametrize(
+    "user, status_code", [("form_editor", 200), ("api_user", 403), ("superuser", 200)]
+)
 @pytest.mark.django_db
-def test_pending_scan_message_in_german(api_user, unscanned_attachment, settings):
+def test_http_get_of_signed_in_users(
+    request, client, clean_attachment, settings, user, status_code
+):
+    """api_user has no permission for any page."""
+    settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
+    settings.FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST = []
+    client.force_login(
+        request.getfixturevalue(user),
+        backend="django.contrib.auth.backends.ModelBackend",
+    )
+
+    resp = client.get(f"/attachments/{clean_attachment.file.name}")
+
+    assert resp.status_code == status_code
+
+
+@pytest.mark.django_db
+def test_pending_scan_message_in_german(form_editor, unscanned_attachment, settings):
     settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
     view = _view_for(unscanned_attachment)
 
     with translation.override("de"), pytest.raises(
         PermissionDenied, match="noch nicht auf Viren geprüft"
     ):
-        view.can_access_file(_private_file(user=api_user))
+        view.can_access_file(_private_file(user=form_editor))

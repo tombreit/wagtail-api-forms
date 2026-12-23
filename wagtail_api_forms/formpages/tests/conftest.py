@@ -10,13 +10,14 @@ hermetic and fast.
 import pytest
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import translation
 
 from rest_framework.authtoken.models import Token
 from rest_framework.test import APIClient
 
-from wagtail.models import Page, Site
+from wagtail.models import GroupPagePermission, Page, Site
 
 from wagtail_api_forms.formpages.models import (
     ApiSettings,
@@ -101,6 +102,20 @@ def form_page(container_page):
 
 
 @pytest.fixture
+def form_editor(form_page):
+    """May edit form_page, and so see its submissions, but no other form."""
+    group = Group.objects.create(name="Contact editors")
+    GroupPagePermission.objects.create(
+        group=group,
+        page=form_page,
+        permission=Permission.objects.get(codename="change_page"),
+    )
+    user = User.objects.create_user(username="form-editor", password="pw")
+    user.groups.add(group)
+    return user
+
+
+@pytest.fixture
 def form_url(form_page):
     """The form page's URL, with the page served by the default site."""
     site = Site.objects.get(is_default_site=True)
@@ -158,20 +173,22 @@ def other_form_submission(other_form_page):
 
 
 @pytest.fixture
-def unscanned_attachment(db):
+def unscanned_attachment(form_submission):
     """Attachment that has NOT been AV-scanned yet (av_passed=False)."""
     a = Attachment(
         file=SimpleUploadedFile("unscanned.txt", b"data", content_type="text/plain"),
+        form_submission=form_submission,
     )
     a.save()
     return a
 
 
 @pytest.fixture
-def clean_attachment(db):
+def clean_attachment(form_submission):
     """Attachment whose AV scan came back clean (av_passed=True)."""
     a = Attachment(
         file=SimpleUploadedFile("clean.txt", b"data", content_type="text/plain"),
+        form_submission=form_submission,
     )
     a.save()
     Attachment.objects.filter(pk=a.pk).update(av_passed=True)

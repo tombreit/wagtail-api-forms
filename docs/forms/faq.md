@@ -87,7 +87,7 @@ No. The Form Builder cannot send confirmations, as it does not know whether a fi
 
 ### An uploaded file cannot be opened
 
-Uploaded files only open if you are signed in to the Form Builder (or in a network approved by the administrators), and once they have been checked for viruses, which usually takes a few seconds. Sign in, and try again a little later. See [Uploaded files](submissions.md#uploaded-files).
+Uploaded files only open if you are signed in to the Form Builder and may edit the form (or are in a network approved by the administrators), and once they have been checked for viruses, which usually takes a few seconds. Sign in, and try again a little later. See [Uploaded files](submissions.md#uploaded-files).
 
 ## Sign-in and permissions
 

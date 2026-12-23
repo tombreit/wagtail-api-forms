@@ -10,7 +10,7 @@ The Form Builder is based on the [Wagtail form builder](https://docs.wagtail.org
 - **Multilingual forms**, and the Form Builder itself in several languages. See [Multilingual forms](multilingual.md).
 - **Captcha**, optional per form.
 - **Privacy**: a short privacy notice below the submit button, shortened IP addresses, the thank-you page only for the person who submitted. See [Privacy checklist](privacy.md).
-- **Protected uploads**: files are checked for size, type and viruses, and can only be opened by signed-in users or from approved networks.
+- **Protected uploads**: files are checked for size, type and viruses, and can only be opened by users who may edit the form, or from approved networks.
 - **Email notifications** and an **API** for fetching submissions. See [Submissions](submissions.md).
 - **Branding**: logo, colours, footer links of your organisation.
 

@@ -19,7 +19,7 @@ The container image (`Dockerfile`) runs `scripts/deploy.sh` at start, then gunic
 ```
 
 ```{danger}
-Do **not** let the web server serve `_data/attachments/`. These files are served by the Form Builder, which checks that the request is signed in or comes from an allowed address, and that the virus scan has passed.
+Do **not** let the web server serve `_data/attachments/`. These files are served by the Form Builder, which checks that the user may edit the form or the request comes from an allowed address, and that the virus scan has passed.
 ```
 
 - `LimitRequestBody` has to leave room for all uploads of a form together: the number of its upload fields times `FORMBUILDER_MAX_UPLOAD_MB`.

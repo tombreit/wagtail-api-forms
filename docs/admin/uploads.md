@@ -20,10 +20,12 @@ The menu **Attachments** lists all uploaded files, with the result of the virus 
 
 A link to an uploaded file opens it only for
 
-- signed-in users of the Form Builder, and
+- signed-in users who may edit the form, and so see its submissions, see [Areas and permissions](areas-and-permissions.md), and
 - computers with one of the network addresses set by the operators (`FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST`, exact addresses), e.g. a server that processes the submissions;
 
-and only once the virus scan has passed.
+and only once the virus scan has passed. This also applies to the recipients of the emails.
+
+If the submission has been deleted, only administrators and these computers can open its files.
 
 ## Deleting uploaded files
 
