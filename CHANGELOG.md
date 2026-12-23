@@ -7,6 +7,7 @@
 - `FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST` is compared with the address of the
   connection (`REMOTE_ADDR`). Behind a proxy, let the web server set it to the address
   of the client.
+- The content of an uploaded file has to match its own extension.
 - Upgraded `iframe-resizer` from 4.x to 5.x (`@iframe-resizer/parent` and
   `@iframe-resizer/child`). Upstream relicensed from MIT to GPL-3.0; the GPLv3 open
   source license key is set on the form page, so embedding sites need no configuration.

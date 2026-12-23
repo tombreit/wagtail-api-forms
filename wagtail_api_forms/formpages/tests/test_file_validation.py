@@ -136,7 +136,7 @@ def test_non_docx_payload_named_docx_is_rejected():
     extension: a renamed binary is still refused."""
     upload = _upload(b"\x7fELF\x02\x01\x01\x00" + bytes(range(256)) * 40)
 
-    with pytest.raises(ValidationError, match="Unsupported file type"):
+    with pytest.raises(ValidationError, match="does not match its extension"):
         validate_filetype(upload, [".docx"])
 
 
@@ -238,7 +238,7 @@ def test_empty_upload_is_rejected_as_empty_not_as_wrong_type(name):
         validate_filetype(upload, [".txt", ".docx", ".pdf"])
 
     assert "empty" in str(excinfo.value)
-    assert "Unsupported file type" not in str(excinfo.value)
+    assert "extension" not in str(excinfo.value)
 
 
 # ----- Genuine mismatches must still be caught -------------------------------
@@ -249,8 +249,36 @@ def test_jpeg_payload_named_pdf_is_rejected():
     jpeg = b"\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00\x00\x01\x00\x01\x00\x00"
     upload = _upload(jpeg + b"\x00" * 512, name="report.pdf")
 
-    with pytest.raises(ValidationError, match="Unsupported file type"):
+    with pytest.raises(ValidationError, match="does not match its extension"):
         validate_filetype(upload, [".pdf"])
+
+
+PDF = b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n" + b"0" * 512
+PNG = b"\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00"
+TXT = b"Just some notes.\n"
+
+
+@pytest.mark.parametrize(
+    "name,content",
+    [("cv.pdf", TXT), ("cv.docx", PDF), ("cv.txt", PDF), ("photo.jpg", PNG)],
+)
+def test_content_has_to_match_the_extension_of_the_file(name, content):
+    """The content is of an allowed type, but not the one the name says."""
+    allowed = [".pdf", ".txt", ".docx", ".jpg", ".png"]
+
+    with pytest.raises(ValidationError, match="does not match its extension"):
+        validate_filetype(_upload(content, name=name), allowed)
+
+
+@pytest.mark.parametrize(
+    "name,content",
+    [("CV.PDF", PDF), ("cv.txt", TXT), ("cv.docx", _docx_bytes()), ("photo.PNG", PNG)],
+)
+def test_each_allowed_type_is_accepted_under_its_own_extension(name, content):
+    allowed = [".pdf", ".txt", ".docx", ".jpg", ".png"]
+    upload = _upload(content, name=name)
+
+    assert validate_filetype(upload, allowed) is upload
 
 
 @pytest.mark.parametrize(
@@ -342,9 +370,10 @@ def test_partially_unresolvable_config_still_accepts_the_known_type():
     assert validate_filetype(upload, [".pdf", UNKNOWN_EXT]) is upload
 
 
-def test_entirely_unresolvable_config_reports_misconfiguration():
-    """When nothing could ever pass, blame the configuration, not the file."""
+@pytest.mark.parametrize("allowed", [[UNKNOWN_EXT], [".txt", UNKNOWN_EXT]])
+def test_unresolvable_type_reports_misconfiguration(allowed):
+    """A file of this type could never pass: blame the configuration, not the file."""
     upload = _upload(b"hello\n", name=f"notes{UNKNOWN_EXT}")
 
     with pytest.raises(ValidationError, match="misconfigured"):
-        validate_filetype(upload, [UNKNOWN_EXT])
+        validate_filetype(upload, allowed)

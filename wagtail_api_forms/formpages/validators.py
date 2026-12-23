@@ -158,16 +158,26 @@ def validate_filetype(file, valid_file_extensions):
             )
         )
 
-    canonical_types = _canonical_mime_types(valid_file_extensions)
-    if not canonical_types:
-        # Nothing could ever pass — that's a configuration problem, not the
-        # visitor's file. Say so instead of blaming whatever they uploaded.
+    ext = os.path.splitext(file.name)[1].lower()
+    if ext not in valid_file_extensions:
         raise ValidationError(
             gettext(
-                "This form is misconfigured: none of the configured file types "
-                "(`%(types)s`) are recognised. Please contact the site administrator."
+                "Unacceptable file extension: Valid file extensions: `%(extensions)s`, "
+                "got `%(extension)s`!"
             )
-            % {"types": ", ".join(valid_file_extensions)}
+            % {"extensions": ", ".join(valid_file_extensions), "extension": ext}
+        )
+
+    canonical_type = _canonical_mime_types(valid_file_extensions).get(ext)
+    if not canonical_type:
+        # No file of this type could ever pass — that's a configuration problem,
+        # not the visitor's file. Say so instead of blaming whatever they uploaded.
+        raise ValidationError(
+            gettext(
+                "This form is misconfigured: the file type `%(extension)s` is not "
+                "known. Please contact the site administrator."
+            )
+            % {"extension": ext}
         )
 
     file_mime_type = magic.from_buffer(file.read(MIME_SNIFF_BYTES), mime=True)
@@ -175,23 +185,13 @@ def validate_filetype(file, valid_file_extensions):
     # see the full payload instead of starting at the end of the sniff window.
     file.seek(0)
 
-    if not any(
-        _mime_matches_extension(file_mime_type, canonical)
-        for canonical in canonical_types.values()
-    ):
-        raise ValidationError(
-            gettext("Unsupported file type. Valid file types: `%(types)s`, got `%(type)s`!")
-            % {"types": ", ".join(valid_file_extensions), "type": file_mime_type}
-        )
-
-    ext = os.path.splitext(file.name)[1]
-    if ext.lower() not in valid_file_extensions:
+    if not _mime_matches_extension(file_mime_type, canonical_type):
         raise ValidationError(
             gettext(
-                "Unacceptable file extension: Valid file extensions: `%(extensions)s`, "
-                "got `%(extension)s`!"
+                "The content of the file (`%(type)s`) does not match its extension "
+                "`%(extension)s`. Please check the file and try again."
             )
-            % {"extensions": ", ".join(valid_file_extensions), "extension": ext}
+            % {"type": file_mime_type, "extension": ext}
         )
 
     return file

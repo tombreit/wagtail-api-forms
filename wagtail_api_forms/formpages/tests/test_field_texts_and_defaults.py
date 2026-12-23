@@ -57,7 +57,7 @@ def test_upload_hint_in_german():
             lambda: validate_filetype(
                 SimpleUploadedFile("cv.pdf", b"MZ\x90\x00binary"), [".pdf"]
             ),
-            "Nicht unterstützter Dateityp. Erlaubte Dateitypen: `.pdf`",
+            "Der Inhalt der Datei (`",
         ),
         (
             lambda: validate_filetype(SimpleUploadedFile("notes.csv", b"a,b\n"), [".txt"]),
