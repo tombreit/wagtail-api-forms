@@ -22,6 +22,9 @@ The container image (`Dockerfile`) runs `scripts/deploy.sh` at start, then gunic
 Do **not** let the web server serve `_data/attachments/`. These files are served by the Form Builder, which checks that the request is signed in or comes from an allowed address, and that the virus scan has passed.
 ```
 
+- `LimitRequestBody` has to leave room for all uploads of a form together: the number of its upload fields times `FORMBUILDER_MAX_UPLOAD_MB`.
+- `request-timeout` (seconds) restarts a process of the Form Builder in which a request does not end. It includes the time of an upload, so leave enough for slow connections.
+- The address rule covers the sign-in page, as it is part of `/admin/`. Forms, uploaded files, the API and the documentation are not affected.
 - Do not put the huey database into the global `/tmp/`: Apache runs with `PrivateTmp`, so mod_wsgi could not put tasks on the queue ([details](https://stackoverflow.com/questions/68185057/huey-db-task-successfully-registered-by-consumer-but-does-not-receive-execut)). The Form Builder keeps it in `_data/db/`.
 - Set `WSGIPassAuthorization On`, otherwise the API never sees the token ([Django REST framework](https://www.django-rest-framework.org/api-guide/authentication/#apache-mod_wsgi-specific-configuration)).
 
