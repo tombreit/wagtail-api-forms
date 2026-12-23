@@ -1,3 +1,12 @@
+# Settings, data and builds of this computer: the container gets its own
+.env*
+/_data/
+/_run/
+.venv/
+.git/
+.claude/
+.parcel-cache/
+
 # Django project
 /media/
 /static/

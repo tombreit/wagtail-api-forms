@@ -10,7 +10,7 @@ On a server, a git `post-receive` hook checks out the code, installs the require
 :language: bash
 ```
 
-The container image (`Dockerfile`) runs `scripts/deploy.sh` at start, then gunicorn. It is meant for a single replica: with several, move `migrate` into a release step.
+The container image (`Dockerfile`) runs `scripts/deploy.sh` at start, then gunicorn. It is meant for a single replica: with several, move `migrate` into a release step. The image contains neither `.env` nor `_data/`: mount both into `/app/`. The user in the container (`wagtail`) must be able to read `.env` and to write to `_data/`.
 
 ## Web server (Apache and mod_wsgi)
 

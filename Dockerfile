@@ -7,8 +7,8 @@ ENV VIRTUAL_ENV=/opt/venv
 RUN python3 -m venv $VIRTUAL_ENV
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
-# Add user that will be used in the container.
-RUN useradd wagtail
+# Add user that will be used in the container. npm needs its home folder.
+RUN useradd --create-home wagtail
 
 # Port used by this container to serve HTTP.
 EXPOSE 8000
@@ -53,7 +53,7 @@ RUN apt-get update --yes --quiet \
 # Install the project requirements.
 COPY requirements.txt /
 RUN pip install --no-cache-dir --upgrade pip wheel setuptools \
-    && pip install --no-cache-dir "gunicorn==20.0.4" \
+    && pip install --no-cache-dir "gunicorn==27.0.1" \
     && pip install --no-cache-dir -r /requirements.txt
 
 # Use /app folder as a directory where the source code is stored.
@@ -75,7 +75,7 @@ USER wagtail
 # collectstatic, compilemessages, docs build, and migrate all run at container
 # start via scripts/deploy.sh — single source of truth, shared with the
 # bare-metal post-receive deploy.
-RUN npm install --quiet
+RUN npm ci --quiet
 
 # Runtime command. scripts/deploy.sh runs the app-level deploy steps (build,
 # collectstatic, compilemessages, docs, migrate) before gunicorn starts.
