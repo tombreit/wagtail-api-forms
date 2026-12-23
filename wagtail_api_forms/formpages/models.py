@@ -34,7 +34,6 @@ from django.views.decorators.csp import csp_override
 from private_storage.fields import PrivateFileField
 from rest_framework.authtoken.models import Token
 from modelcluster.fields import ParentalKey
-from ipware import get_client_ip
 
 from wagtail.admin.panels import (
     FieldPanel,
@@ -69,6 +68,7 @@ from .model_mixins import FormPageApiMixin, FormPageAdditionalFieldsMixin
 from .panels import FieldTypePanel
 from .results import get_results
 from .steps import bind_steps, split_into_steps
+from .utils import anonymize_ip
 
 logger = logging.getLogger(__name__)
 
@@ -164,6 +164,11 @@ THANK_YOU_PATH = "thank-you"
 # Not for the whole session: on a shared computer, the next person could open
 # it, and see the poll answers of the previous one.
 THANK_YOU_MAX_AGE = datetime.timedelta(minutes=30)
+
+SUBMISSION_LIMIT_MESSAGE = _(
+    "This form has received too many submissions from your network in a short "
+    "time. Please try again in a few minutes."
+)
 
 
 class UserFormField(AbstractFormField):
@@ -550,6 +555,14 @@ class FormPage(FormPageApiMixin, FormPageAdditionalFieldsMixin, AbstractEmailFor
 
         return content
 
+    def submission_limit_reached(self, client_ip):
+        """Whether the network of client_ip has sent many submissions recently."""
+        recent = self.get_submissions().filter(
+            client_ip=anonymize_ip(client_ip),
+            submit_time__gt=timezone.now() - settings.FORMBUILDER_SUBMISSION_LIMIT_PERIOD,
+        )
+        return recent.count() >= settings.FORMBUILDER_SUBMISSION_LIMIT
+
     @method_decorator(csp_override(settings.FORMBUILDER_FORMPAGE_CSP))
     def serve(self, request, *args, validate_step=False, thank_you=False, **kwargs):
         if validate_step:
@@ -557,9 +570,10 @@ class FormPage(FormPageApiMixin, FormPageAdditionalFieldsMixin, AbstractEmailFor
         if thank_you:
             return self.serve_thank_you(request)
 
+        status = 200
         if request.method == "POST":
             referrer = request.META.get("HTTP_REFERER", "")
-            client_ip, _ = get_client_ip(request)
+            client_ip = request.META.get("REMOTE_ADDR") or None
 
             form = self.get_form(
                 request.POST,
@@ -568,7 +582,10 @@ class FormPage(FormPageApiMixin, FormPageAdditionalFieldsMixin, AbstractEmailFor
                 user=request.user,
             )
 
-            if form.is_valid():
+            if form.is_valid() and self.submission_limit_reached(client_ip):
+                form.add_error(None, SUBMISSION_LIMIT_MESSAGE)
+                status = 429
+            elif form.is_valid():
                 form_submission = self.process_form_submission(
                     form, client_ip, referrer
                 )
@@ -586,7 +603,9 @@ class FormPage(FormPageApiMixin, FormPageAdditionalFieldsMixin, AbstractEmailFor
         )
         context.update(self.get_step_context(request, form))
 
-        return TemplateResponse(request, self.get_template(request), context)
+        return TemplateResponse(
+            request, self.get_template(request), context, status=status
+        )
 
     def serve_step_validation(self, request):
         """

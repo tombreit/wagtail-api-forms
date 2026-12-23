@@ -7,7 +7,6 @@ django-crispy-forms
 crispy-bootstrap5
 django-auth-ldap
 django-simple-captcha
-django-ipware
 # django-sendfile2
 django-private-storage
 

@@ -10,6 +10,9 @@
 - The content of an uploaded file has to match its own extension.
 - Uploaded files open for users who may see the submissions of the form. Recipients of
   the emails need an account with this permission.
+- A form accepts up to 100 submissions from one network within 10 minutes
+  (`FORMBUILDER_SUBMISSION_LIMIT` in `settings/base.py`).
+- The address stored with a submission is the network part of `REMOTE_ADDR`.
 - Upgraded `iframe-resizer` from 4.x to 5.x (`@iframe-resizer/parent` and
   `@iframe-resizer/child`). Upstream relicensed from MIT to GPL-3.0; the GPLv3 open
   source license key is set on the form page, so embedding sites need no configuration.

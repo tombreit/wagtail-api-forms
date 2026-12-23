@@ -30,6 +30,12 @@ The Form Builder waits up to 10 seconds for the mail server (`EMAIL_TIMEOUT` in 
 | --- | --- | --- |
 | `FORMBUILDER_CSP_FRAME_ANCESTORS` | – | Websites that may embed form pages in an iframe, comma separated, e.g. `"https://www.example.org,https://intranet.example.org"`. All other pages, the admin included, can only be framed by the site itself. |
 
+## Submissions
+
+A form accepts up to 100 submissions from one network (IPv4 /24, IPv6 /48) within 10 minutes; the next ones are answered with status 429 and a message. To change this, edit `FORMBUILDER_SUBMISSION_LIMIT` and `FORMBUILDER_SUBMISSION_LIMIT_PERIOD` in `wagtail_api_forms/settings/base.py`.
+
+The network is taken from the address of the connection (`REMOTE_ADDR`), and also shown in the submission list. Behind a proxy, let the web server set it to the address of the client, e.g. with Apache's `mod_remoteip`; otherwise all visitors count as one network.
+
 ## Uploads
 
 | Variable | Default | Meaning |

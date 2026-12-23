@@ -5,6 +5,7 @@ See end of file for development specific settings, triggered by
 `DEBUG = True`.
 """
 
+import datetime
 from pathlib import Path
 import environ
 
@@ -445,6 +446,11 @@ FORMBUILDER_DEFAULT_CSS_VARIABLES = {
 FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST = env.list(
     "FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST"
 )
+
+# How many submissions a form accepts from one network (IPv4 /24, IPv6 /48)
+# within the period; the next one is asked to try again later
+FORMBUILDER_SUBMISSION_LIMIT = 100
+FORMBUILDER_SUBMISSION_LIMIT_PERIOD = datetime.timedelta(minutes=10)
 
 # Local settings populated by .env
 FORMBUILDER_USE_ANTIVIR_SERVICE = env.bool(

@@ -232,7 +232,6 @@ django==6.1.4 \
     #   django-crispy-forms
     #   django-extensions
     #   django-filter
-    #   django-ipware
     #   django-modelcluster
     #   django-ninja
     #   django-permissionedforms
@@ -269,10 +268,6 @@ django-filter==26.2 \
     --hash=sha256:df8f737841d6359df00b84dda9b5ab59067fe60292091f1bdae1e3e6281cedb0 \
     --hash=sha256:fd5cc83995fbe9f5f07fb5dcda16fde0f04de1ecf8ef82628b6c0ec921b751af
     # via wagtail
-django-ipware==9.0.1 \
-    --hash=sha256:18700e9f116ccf6ea761931a16695fbf2db154a498de63332cce350a64632a9e \
-    --hash=sha256:3087d933d4158e64a7b0463b74ed39cd2dadb36efc3eac0bbdc72fb39c7acd43
-    # via -r requirements.in
 django-modelcluster==6.5.1 \
     --hash=sha256:a33f28fab3dce2031ab2f4eb4ddb7cb82d8f5d1a620fa0547350170db80a7d35 \
     --hash=sha256:beb2c942348c8cbe2b589e651ed6e61d61c70c8f20b28499aa9683d04637d5da
@@ -878,10 +873,6 @@ pygments==2.21.0 \
     #   accessible-pygments
     #   pydata-sphinx-theme
     #   sphinx
-python-ipware==5.0.1 \
-    --hash=sha256:7bfc43b90f81b2942cef586efc4491cbc5c4e8d8781e568a461e9e8342e7d683 \
-    --hash=sha256:fd063d38eb414b5c39d7c1a7d58d444ce51ac3c59c387fb1c17132944d8a6179
-    # via django-ipware
 python-ldap==3.4.8 \
     --hash=sha256:18dc7460470c6ff64ed5c04ee21c56dbfee7ab433a53213ba91e407eea44c34c
     # via django-auth-ldap

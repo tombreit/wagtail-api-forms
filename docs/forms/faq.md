@@ -85,6 +85,10 @@ Enter your email address as **To address** in the section **Email** of the form.
 
 No. The Form Builder cannot send confirmations, as it does not know whether a field such as "Email" holds the address of the visitor.
 
+### Visitors are told that there are too many submissions
+
+A form accepts up to 100 submissions from one network within 10 minutes. After that, visitors of this network see a message, keep their answers (except uploaded files), and can submit the form a few minutes later. If many people will submit a form at the same time and place, e.g. in a lecture hall, ask the administrators beforehand to raise the limit.
+
 ### An uploaded file cannot be opened
 
 Uploaded files only open if you are signed in to the Form Builder and may edit the form (or are in a network approved by the administrators), and once they have been checked for viruses, which usually takes a few seconds. Sign in, and try again a little later. See [Uploaded files](submissions.md#uploaded-files).
