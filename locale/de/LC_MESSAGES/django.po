@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 12:18+0100\n"
+"POT-Creation-Date: 2026-12-23 12:54+0100\n"
 "PO-Revision-Date: 2024-01-29 10:01+0100\n"
 "Last-Translator: Thomas Breitner <t.breitner@mpicc.de>\n"
 "Language-Team: \n"
@@ -18,102 +18,79 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.4.2\n"
 
-#: wagtail_api_forms/formpages/constants.py:21
 msgid "Image file"
 msgstr "Bilddatei"
 
-#: wagtail_api_forms/formpages/constants.py:22
 msgid "Document file"
 msgstr "Dokumentdatei"
 
-#: wagtail_api_forms/formpages/constants.py:23
 msgid "Multiple Choice (typeahead)"
 msgstr "Mehrfachauswahl (typeahead)"
 
-#: wagtail_api_forms/formpages/constants.py:25
 msgid "Page break (starts a new step)"
 msgstr "Seitenumbruch (beginnt einen neuen Schritt)"
 
-#: wagtail_api_forms/formpages/fields.py:24
 #, python-format
 msgid "Max file size: %(size)s."
 msgstr "Maximale Dateigröße: %(size)s."
 
-#: wagtail_api_forms/formpages/fields.py:27
 #, python-format
 msgid "Valid file types: %(types)s"
 msgstr "Erlaubte Dateitypen: %(types)s"
 
-#: wagtail_api_forms/formpages/forms.py:131
 msgid "Captcha. Add one to each digit. 9 becomes 0."
 msgstr "Captcha: Zählen Sie zu jeder Ziffer eins dazu. Aus 9 wird 0."
 
-#: wagtail_api_forms/formpages/models.py:98
 msgid "created at"
 msgstr "erstellt am"
 
-#: wagtail_api_forms/formpages/models.py:99
 msgid "modified at"
 msgstr "geändert am"
 
-#: wagtail_api_forms/formpages/models.py:105
 msgid "form submission"
 msgstr "Einsendung"
 
-#: wagtail_api_forms/formpages/models.py:107
 msgid "virus scan at"
 msgstr "Virenscan am"
 
-#: wagtail_api_forms/formpages/models.py:108
 msgid "virus scan passed"
 msgstr "Virenscan bestanden"
 
-#: wagtail_api_forms/formpages/models.py:110
 msgid "virus scan result"
 msgstr "Ergebnis des Virenscans"
 
-#: wagtail_api_forms/formpages/models.py:116
 msgid "kind of file"
 msgstr "Dateiart"
 
-#: wagtail_api_forms/formpages/models.py:123
 msgid "attachment"
 msgstr "Anhang"
 
-#: wagtail_api_forms/formpages/models.py:124
 msgid "attachments"
 msgstr "Anhänge"
 
-#: wagtail_api_forms/formpages/models.py:173
 msgid "CSS class names"
 msgstr "CSS-Klassen"
 
-#: wagtail_api_forms/formpages/models.py:174
 msgid "Additional CSS classes, space separated. See docs for usage hints."
 msgstr ""
 "Zusätzliche CSS-Klassen, durch Leerzeichen getrennt. Hinweise in der "
 "Dokumentation."
 
-#: wagtail_api_forms/formpages/models.py:177
 msgid "Placeholder"
 msgstr "Platzhalter"
 
-#: wagtail_api_forms/formpages/models.py:181
 msgid ""
 "This short placeholder is displayed in the input field before the user "
 "enters a value."
 msgstr ""
 "Dieser kurze Platzhalter steht im Eingabefeld, bis etwas eingegeben wird."
 
-#: wagtail_api_forms/formpages/models.py:186
 msgid "help text"
 msgstr "Hilfetext"
 
-#: wagtail_api_forms/formpages/models.py:190
 msgid "Heading"
 msgstr "Überschrift"
 
-#: wagtail_api_forms/formpages/models.py:194
 msgid ""
 "A standalone heading displayed above this field. For page breaks: the "
 "heading of the new step."
@@ -121,52 +98,39 @@ msgstr ""
 "Eine eigene Überschrift über diesem Feld. Bei Seitenumbrüchen: die "
 "Überschrift des neuen Schritts."
 
-#: wagtail_api_forms/formpages/models.py:200
 msgid "label"
 msgstr "Beschriftung"
 
-#: wagtail_api_forms/formpages/models.py:203
 msgid "The label of the form field"
 msgstr "Die Bezeichnung dieses Formularfeldes"
 
-#: wagtail_api_forms/formpages/models.py:207
 msgid "field type"
 msgstr "Feldtyp"
 
-#: wagtail_api_forms/formpages/models.py:241
-#: wagtail_api_forms/formpages/validators.py:144
 msgid "This field is required."
 msgstr "Dieses Feld ist erforderlich."
 
-#: wagtail_api_forms/formpages/models.py:277
 msgid "Intro text"
 msgstr "Einleitungstext"
 
-#: wagtail_api_forms/formpages/models.py:278
 msgid "Displayed above the form."
 msgstr "Steht über dem Formular."
 
-#: wagtail_api_forms/formpages/models.py:282
 msgid "Outro text"
 msgstr "Schlusstext"
 
-#: wagtail_api_forms/formpages/models.py:283
 msgid "Displayed below the form, but before the “Submit” button."
 msgstr "Steht unter den Feldern, vor dem Button „Absenden“."
 
-#: wagtail_api_forms/formpages/models.py:287
 msgid "Thank you text"
 msgstr "Danke-Text"
 
-#: wagtail_api_forms/formpages/models.py:288
 msgid "Displayed after the form has been submitted."
 msgstr "Erscheint nach dem Absenden des Formulars."
 
-#: wagtail_api_forms/formpages/models.py:292
 msgid "Show poll results after submitting"
 msgstr "Umfrage-Ergebnisse nach dem Absenden zeigen"
 
-#: wagtail_api_forms/formpages/models.py:294
 msgid ""
 "After submitting, show how often each choice of the radio button, drop down, "
 "checkboxes and multiple select questions was chosen. Answers to other "
@@ -176,15 +140,12 @@ msgstr ""
 "Buttons, Drop-down, Checkboxen, Mehrfachauswahl) gewählt wurde. Antworten "
 "auf andere Fragen werden nie gezeigt."
 
-#: wagtail_api_forms/formpages/models.py:299
 msgid "Use captcha"
 msgstr "Captcha verwenden"
 
-#: wagtail_api_forms/formpages/models.py:301
 msgid "Allowed document file types"
 msgstr "Erlaubte Dokument-Dateitypen"
 
-#: wagtail_api_forms/formpages/models.py:305
 msgid ""
 "Comma separated list of allowed file extensions for document uploads. Each "
 "one needs its leading dot. E.g. '.pdf, .docx'."
@@ -192,65 +153,49 @@ msgstr ""
 "Kommagetrennte Liste der erlaubten Dateiendungen für Dokument-Uploads, "
 "jeweils mit Punkt am Anfang, z. B. „.pdf, .docx“."
 
-#: wagtail_api_forms/formpages/models.py:319
 msgid "Some more information in our <a href=\"/docs/\">docs</a>."
 msgstr "Weitere Informationen in unserer <a href=\"/docs/\">Dokumentation</a>."
 
-#: wagtail_api_forms/formpages/models.py:323
 msgid "Form fields"
 msgstr "Formularfelder"
 
-#: wagtail_api_forms/formpages/models.py:332
 #, python-format
 msgid "Step %(number)s"
 msgstr "Schritt %(number)s"
 
-#: wagtail_api_forms/formpages/models.py:341
 msgid "After submitting"
 msgstr "Nach dem Absenden"
 
-#: wagtail_api_forms/formpages/models.py:353
 msgid "Email"
 msgstr "E-Mail"
 
-#: wagtail_api_forms/formpages/models.py:358
 msgid "form page"
 msgstr "Formularseite"
 
-#: wagtail_api_forms/formpages/models.py:359
 msgid "form pages"
 msgstr "Formularseiten"
 
-#: wagtail_api_forms/formpages/models.py:446
 msgid "IP"
 msgstr "IP"
 
-#: wagtail_api_forms/formpages/models.py:447
 msgid "Referrer"
 msgstr "Referrer"
 
-#: wagtail_api_forms/formpages/models.py:631
 msgid "form"
 msgstr "Formular"
 
-#: wagtail_api_forms/formpages/models.py:638
-#: wagtail_api_forms/formpages/wagtail_hooks.py:74
 msgid "API user"
 msgstr "API-Benutzer"
 
-#: wagtail_api_forms/formpages/models.py:646
 msgid "token form"
 msgstr "API-Zugang"
 
-#: wagtail_api_forms/formpages/models.py:647
 msgid "token forms"
 msgstr "API-Zugänge"
 
-#: wagtail_api_forms/formpages/models.py:655
 msgid "Switch on the API"
 msgstr "API einschalten"
 
-#: wagtail_api_forms/formpages/models.py:658
 msgid ""
 "Other systems can fetch submissions via the API, each with its token and "
 "only of the forms allowed under Token Forms. While the API is switched off, "
@@ -261,109 +206,82 @@ msgstr ""
 "Solange die API ausgeschaltet ist, kann niemand sie nutzen; die Token und "
 "API-Zugänge bleiben erhalten."
 
-#: wagtail_api_forms/formpages/models.py:667
-#: wagtail_api_forms/formpages/models.py:668
 msgid "API settings"
 msgstr "API-Einstellungen"
 
-#: wagtail_api_forms/formpages/models.py:677
 msgid "Referrer URL"
 msgstr "Referrer URL"
 
-#: wagtail_api_forms/formpages/templates/formpages/form_page.html:6
 msgid "Error"
 msgstr "Fehler"
 
-#: wagtail_api_forms/formpages/templates/formpages/form_page.html:28
 msgid "Clear all your answers?"
 msgstr "Alle Ihre Angaben löschen?"
 
-#: wagtail_api_forms/formpages/templates/formpages/form_page.html:40
 msgid "Fields marked with * are mandatory."
 msgstr "Mit * markierte Felder sind Pflichtfelder."
 
-#: wagtail_api_forms/formpages/templates/formpages/form_page.html:59
-#: wagtail_api_forms/formpages/templates/formpages/includes/form_steps.html:65
 msgid "Submit"
 msgstr "Absenden"
 
-#: wagtail_api_forms/formpages/templates/formpages/form_page.html:62
-#: wagtail_api_forms/formpages/templates/formpages/includes/form_steps.html:57
 msgid "Reset"
 msgstr "Zurücksetzen"
 
-#: wagtail_api_forms/formpages/templates/formpages/form_page_landing.html:5
 msgid "Thank you"
 msgstr "Vielen Dank"
 
-#: wagtail_api_forms/formpages/templates/formpages/form_page_landing.html:16
 msgid "Thank you. Your answers have been sent."
 msgstr "Vielen Dank. Ihre Angaben wurden übermittelt."
 
-#: wagtail_api_forms/formpages/templates/formpages/form_page_landing.html:26
 msgid "Fill in the form again"
 msgstr "Formular erneut ausfüllen"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/error_summary.html:12
 #, python-format
 msgid "There is a problem with %(counter)s field"
 msgid_plural "There is a problem with %(counter)s fields"
 msgstr[0] "Bitte korrigieren Sie %(counter)s Feld"
 msgstr[1] "Bitte korrigieren Sie %(counter)s Felder"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/form_steps.html:13
 #, python-format
 msgid "Step %(number)s of %(total)s"
 msgstr "Schritt %(number)s von %(total)s"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/form_steps.html:46
 msgid "Please correct the marked fields to continue."
 msgstr "Bitte korrigieren Sie die markierten Felder, um fortzufahren."
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/form_steps.html:53
 msgid "Back"
 msgstr "Zurück"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/form_steps.html:61
 msgid "Next"
 msgstr "Weiter"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/form_steps.html:75
 msgid "Checking your answers …"
 msgstr "Ihre Angaben werden geprüft …"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/results.html:7
 msgid "Results so far"
 msgstr "Bisherige Ergebnisse"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/results.html:10
 msgid "Your answers are marked"
 msgstr "Ihre Antworten sind markiert"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/results.html:19
-#: wagtail_api_forms/formpages/templates/formpages/includes/results.html:39
 #, python-format
 msgid "%(counter)s answer"
 msgid_plural "%(counter)s answers"
 msgstr[0] "%(counter)s Antwort"
 msgstr[1] "%(counter)s Antworten"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/results.html:23
 msgid "more than one choice possible"
 msgstr "Mehrfachauswahl möglich"
 
-#: wagtail_api_forms/formpages/templates/formpages/includes/results.html:32
 msgid "your answer"
 msgstr "Ihre Antwort"
 
-#: wagtail_api_forms/formpages/validators.py:157
 msgid ""
 "The uploaded file is empty (0 bytes). Please check the file and try again."
 msgstr ""
 "Die hochgeladene Datei ist leer (0 Bytes). Bitte prüfen Sie die Datei und "
 "versuchen Sie es erneut."
 
-#: wagtail_api_forms/formpages/validators.py:165
 #, python-format
 msgid ""
 "Unacceptable file extension: Valid file extensions: `%(extensions)s`, got "
@@ -372,7 +290,6 @@ msgstr ""
 "Nicht erlaubte Dateiendung. Erlaubte Dateiendungen: `%(extensions)s`, "
 "erhalten: `%(extension)s`."
 
-#: wagtail_api_forms/formpages/validators.py:177
 #, python-format
 msgid ""
 "This form is misconfigured: the file type `%(extension)s` is not known. "
@@ -381,7 +298,6 @@ msgstr ""
 "Dieses Formular ist fehlerhaft eingerichtet: Der Dateityp `%(extension)s` "
 "ist nicht bekannt. Bitte wenden Sie sich an die Administration der Website."
 
-#: wagtail_api_forms/formpages/validators.py:191
 #, python-format
 msgid ""
 "The content of the file (`%(type)s`) does not match its extension "
@@ -390,21 +306,18 @@ msgstr ""
 "Der Inhalt der Datei (`%(type)s`) passt nicht zur Dateiendung "
 "`%(extension)s`. Bitte prüfen Sie die Datei und versuchen Sie es erneut."
 
-#: wagtail_api_forms/formpages/validators.py:204
 #, python-format
 msgid "Please keep file size under %(max_size)s. Current size is %(size)s."
 msgstr ""
 "Bitte laden Sie eine Datei kleiner als %(max_size)s hoch. Die Datei hat "
 "%(size)s."
 
-#: wagtail_api_forms/formpages/views.py:45
 msgid ""
 "This file has not been checked for viruses yet. Please try again in a moment."
 msgstr ""
 "Diese Datei wurde noch nicht auf Viren geprüft. Bitte versuchen Sie es "
 "gleich noch einmal."
 
-#: wagtail_api_forms/formpages/views.py:50
 msgid ""
 "The virus check of this file could not be completed. Please try again later; "
 "if this persists, contact the administrators."
@@ -413,19 +326,15 @@ msgstr ""
 "versuchen Sie es später noch einmal; wenn das so bleibt, wenden Sie sich an "
 "die Administratoren."
 
-#: wagtail_api_forms/formpages/views.py:53
 msgid "This file did not pass the virus check. Access denied."
 msgstr "Diese Datei hat die Virenprüfung nicht bestanden. Zugriff verweigert."
 
-#: wagtail_api_forms/formpages/wagtail_hooks.py:45
 msgid "Attachments"
 msgstr "Anhänge"
 
-#: wagtail_api_forms/formpages/wagtail_hooks.py:98
 msgid "Token Forms"
 msgstr "API-Zugänge"
 
-#: wagtail_api_forms/home/models.py:55
 msgid ""
 "Shown at every form below the submit button, also when embedded. Name what "
 "is stored and link the privacy policy. Leave empty for no notice."
@@ -434,71 +343,54 @@ msgstr ""
 "ist. Nennen Sie, was gespeichert wird, und verlinken Sie die "
 "Datenschutzerklärung. Leer lassen für keinen Hinweis."
 
-#: wagtail_api_forms/home/models.py:65
 msgid "Name (EN)"
 msgstr "Name (EN)"
 
-#: wagtail_api_forms/home/models.py:66 wagtail_api_forms/home/models.py:73
 msgid "A Company that Makes Everything"
 msgstr "A Company that Makes Everything"
 
-#: wagtail_api_forms/home/models.py:67
 msgid "Company, institute, site name (english version)."
 msgstr "Unternehmens-/Institutsname (english version)"
 
-#: wagtail_api_forms/home/models.py:72
 msgid "Name (DE)"
 msgstr "Name (DE)"
 
-#: wagtail_api_forms/home/models.py:74
 msgid "Company, institute, site name (german version)."
 msgstr "Unternehmens-/Institutsname (deutsche Version)"
 
-#: wagtail_api_forms/home/models.py:79
 msgid "Abbreviation"
 msgstr "Abkürzung"
 
-#: wagtail_api_forms/home/models.py:81
 msgid "Company, institute, site abbreviation."
 msgstr "Unternehmens-/Instituts-Abkürzung."
 
-#: wagtail_api_forms/home/models.py:88
 msgid "Logo file (EN)"
 msgstr "Logo-Datei (EN)"
 
-#: wagtail_api_forms/home/models.py:89
 msgid "Logo file (english version). Format: SVG."
 msgstr "Logo-Datei (english version). Format: SVG."
 
-#: wagtail_api_forms/home/models.py:96
 msgid "Logo file (DE)"
 msgstr "Logo-Datei (DE)"
 
-#: wagtail_api_forms/home/models.py:97
 msgid "Logo file (german version). Format: SVG."
 msgstr "Logo-Datei (deutsche Version). Format: SVG."
 
-#: wagtail_api_forms/home/models.py:104
 msgid "Figurative mark"
 msgstr "Bildmarke"
 
-#: wagtail_api_forms/home/models.py:105
 msgid "Figurative mark. Format: SVG."
 msgstr "Wortbildmarke. Format: SVG."
 
-#: wagtail_api_forms/home/models.py:112
 msgid "Favicon file"
 msgstr "Favicon-Datei"
 
-#: wagtail_api_forms/home/models.py:113
 msgid "Favicon file. Formats: ICO or PNG"
 msgstr "Favicon Datei. Formate: ICO oder PNG"
 
-#: wagtail_api_forms/home/models.py:121
 msgid "CSS Variables"
 msgstr "CSS-Variablen"
 
-#: wagtail_api_forms/home/models.py:123
 msgid ""
 "CSS variables to tweak the styling. Expects a dictionary (JSON formatted) "
 "with at least values for the keys `primary_accent_color`, "
@@ -508,11 +400,9 @@ msgstr ""
 "mindestens den Schlüsseln `primary_accent_color`, "
 "`primary_accent_color_darken` und `primary_accent_gray`."
 
-#: wagtail_api_forms/home/models.py:133
 msgid "Show admin link for IPs"
 msgstr "Admin-Link für IPs zeigen"
 
-#: wagtail_api_forms/home/models.py:135
 msgid ""
 "Display admin link in footer for given IP addresses. Separate multiple IPs "
 "with commas. Each IP has to match exactly, subnets are not possible."
@@ -521,104 +411,79 @@ msgstr ""
 "Kommas trennen. Jede IP muss genau übereinstimmen, Subnetze sind nicht "
 "möglich."
 
-#: wagtail_api_forms/home/models.py:146
 msgid "Privacy notice (EN)"
 msgstr "Datenschutzhinweis (EN)"
 
-#: wagtail_api_forms/home/models.py:152
 msgid "Privacy notice (DE)"
 msgstr "Datenschutzhinweis (DE)"
 
-#: wagtail_api_forms/home/models.py:168
 msgid "Privacy notice at forms"
 msgstr "Datenschutzhinweis in Formularen"
 
-#: wagtail_api_forms/home/models.py:174 wagtail_api_forms/home/models.py:175
 msgid "branding settings"
 msgstr "Branding-Einstellungen"
 
-#: wagtail_api_forms/home/models.py:181
 msgid "Footer links"
 msgstr "Footer-Links"
 
-#: wagtail_api_forms/home/models.py:189 wagtail_api_forms/home/models.py:190
 msgid "footer links"
 msgstr "Footer-Links"
 
-#: wagtail_api_forms/home/models.py:195
 msgid "title"
 msgstr "Titel"
 
-#: wagtail_api_forms/home/models.py:197
 msgid "External link"
 msgstr "Externer Link"
 
-#: wagtail_api_forms/home/models.py:206
 msgid "internal page"
 msgstr "interne Seite"
 
-#: wagtail_api_forms/home/models.py:227
 msgid "Choose external URL or Internal page, not both."
 msgstr "Wählen Sie eine externe URL oder eine interne Seite, nicht beides."
 
-#: wagtail_api_forms/home/models.py:230
 msgid "You must set either External URL or Internal page."
 msgstr ""
 "Es muss entweder eine externe URL oder eine interne Seite definiert sein."
 
-#: wagtail_api_forms/home/models.py:250
 msgid "home page"
 msgstr "Startseite"
 
-#: wagtail_api_forms/home/models.py:251
 msgid "home pages"
 msgstr "Startseiten"
 
-#: wagtail_api_forms/home/models.py:261
 msgid "container page"
 msgstr "Container-Seite"
 
-#: wagtail_api_forms/home/models.py:262
 msgid "container pages"
 msgstr "Container-Seiten"
 
-#: wagtail_api_forms/home/models.py:316
 msgid "file"
 msgstr "Datei"
 
-#: wagtail_api_forms/home/wagtail_hooks.py:24
 msgid "Snippets"
 msgstr "Snippets"
 
-#: wagtail_api_forms/home/wagtail_hooks.py:34
 msgid "There can only be one Footer Links object."
 msgstr "Es kann nur ein Footer Link-Objekt angelegt werden."
 
-#: wagtail_api_forms/home/wagtail_hooks.py:41
 msgid "Formbuilder Help"
 msgstr "Hilfe zum Form Builder"
 
-#: wagtail_api_forms/settings/base.py:232
 msgid "English"
 msgstr "Englisch"
 
-#: wagtail_api_forms/settings/base.py:233
 msgid "German"
 msgstr "Deutsch"
 
-#: wagtail_api_forms/templates/_base.html:55
 msgid "There is no form for this URL."
 msgstr "Kein Formular für diese URL gefunden."
 
-#: wagtail_api_forms/templates/wagtailadmin/home.html:4
 msgid "Welcome to the Form Builder"
 msgstr "Willkommen im Form Builder"
 
-#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:3
 msgid "No area yet"
 msgstr "Noch kein Bereich"
 
-#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:7
 msgid ""
 "Forms are created in areas, e.g. one per department or project. You do not "
 "have access to an area yet."
@@ -626,7 +491,6 @@ msgstr ""
 "Formulare entstehen in Bereichen, z. B. einem je Abteilung oder Projekt. Sie "
 "haben noch keinen Zugang zu einem Bereich."
 
-#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:11
 #, python-format
 msgid ""
 "Please ask <a href=\"%(mailto)s\">%(name)s</a> for access, and name your "
@@ -635,7 +499,6 @@ msgstr ""
 "Bitte fragen Sie <a href=\"%(mailto)s\">%(name)s</a> nach einem Zugang und "
 "nennen Sie Ihre Abteilung oder Ihr Projekt."
 
-#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:15
 msgid ""
 "Please ask the administrators of the Form Builder for access, and name your "
 "department or project."
@@ -643,33 +506,25 @@ msgstr ""
 "Bitte fragen Sie die Administration des Form Builders nach einem Zugang und "
 "nennen Sie Ihre Abteilung oder Ihr Projekt."
 
-#: wagtail_api_forms/templates/wagtailadmin/home/no_area_panel.html:18
-#: wagtail_api_forms/templates/wagtailadmin/login.html:58
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: wagtail_api_forms/templates/wagtailadmin/login.html:40
 msgid "Sign in to the Form Builder"
 msgstr "Im Form Builder anmelden"
 
-#: wagtail_api_forms/templates/wagtailadmin/login.html:47
 msgid "No access yet?"
 msgstr "Noch kein Zugang?"
 
-#: wagtail_api_forms/templates/wagtailadmin/login.html:49
 msgid "Access to the Form Builder has to be granted first."
 msgstr "Der Zugang zum Form Builder muss erst eingerichtet werden."
 
-#: wagtail_api_forms/templates/wagtailadmin/login.html:51
 #, python-format
 msgid "Please contact: <a href=\"%(mailto)s\">%(name)s</a>"
 msgstr "Kontakt: <a href=\"%(mailto)s\">%(name)s</a>"
 
-#: wagtail_api_forms/templates/wagtailadmin/login.html:55
 msgid "Please contact the administrators of the Form Builder."
 msgstr "Bitte wenden Sie sich an die Administration des Form Builders."
 
-#: wagtail_api_forms/users/forms.py:20
 #, python-format
 msgid ""
 "Your %(username_field)s and password didn't match, or you have no access to "
@@ -678,11 +533,9 @@ msgstr ""
 "Ihr %(username_field)s und Passwort stimmen nicht überein, oder Sie haben "
 "noch keinen Zugang zum Form Builder. Bitte erneut versuchen."
 
-#: wagtail_api_forms/users/forms.py:29
 msgid "Password"
 msgstr "Passwort"
 
-#: wagtail_api_forms/users/forms.py:38
 msgid ""
 "Your email/username and password didn't match, or you have no access to the "
 "Form Builder yet. Please try again."
@@ -690,10 +543,8 @@ msgstr ""
 "E-Mail/Benutzername und Passwort stimmen nicht überein, oder Sie haben noch "
 "keinen Zugang zum Form Builder. Bitte erneut versuchen."
 
-#: wagtail_api_forms/users/forms.py:45
 msgid "Email or username"
 msgstr "E-Mail oder Benutzername"
 
-#: wagtail_api_forms/users/forms.py:47
 msgid "Enter your email or username"
 msgstr "E-Mail-Adresse oder Benutzername eingeben"
