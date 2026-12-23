@@ -8,7 +8,11 @@ import pytest
 from django.utils import translation
 
 from wagtail_api_forms.formpages.forms import CustomFormBuilder
-from wagtail_api_forms.formpages.models import FormPage, UserFormField
+from wagtail_api_forms.formpages.models import (
+    SUBMISSION_LIMIT_MESSAGE,
+    FormPage,
+    UserFormField,
+)
 from wagtail_api_forms.home.models import BrandingSettings, ContainerPage
 
 
@@ -77,3 +81,8 @@ def test_privacy_notice_help_text_says_where_the_notice_is():
 def test_branding_settings_keep_one_per_locale():
     """The Meta class for the verbose name keeps TranslatableMixin's constraint."""
     assert ("translation_key", "locale") in BrandingSettings._meta.unique_together
+
+
+def test_submission_limit_message_is_translated():
+    with translation.override("de"):
+        assert "zu viele Einsendungen aus Ihrem Netz" in str(SUBMISSION_LIMIT_MESSAGE)

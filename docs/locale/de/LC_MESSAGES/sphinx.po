@@ -987,6 +987,23 @@ msgstr ""
 "weiß, ob ein Feld wie „E-Mail“ die Adresse der Person enthält, die das "
 "Formular abschickt."
 
+msgid "Visitors are told that there are too many submissions"
+msgstr "Besucher sehen die Meldung, dass es zu viele Einsendungen gibt"
+
+msgid ""
+"A form accepts up to 100 submissions from one network within 10 minutes. "
+"After that, visitors of this network see a message, keep their answers "
+"(except uploaded files), and can submit the form a few minutes later. If "
+"many people will submit a form at the same time and place, e.g. in a "
+"lecture hall, ask the administrators beforehand to raise the limit."
+msgstr ""
+"Ein Formular nimmt aus einem Netz bis zu 100 Einsendungen in 10 Minuten "
+"an. Danach sehen Besucher aus diesem Netz eine Meldung, behalten ihre "
+"Angaben (außer hochgeladenen Dateien) und können das Formular einige "
+"Minuten später absenden. Wenn viele Personen ein Formular zur selben Zeit"
+" am selben Ort absenden, z. B. in einem Hörsaal, bitten Sie die "
+"Administration vorher, die Grenze anzuheben."
+
 msgid "An uploaded file cannot be opened"
 msgstr "Eine hochgeladene Datei lässt sich nicht öffnen"
 

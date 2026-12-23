@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 12:54+0100\n"
+"POT-Creation-Date: 2026-12-23 12:59+0100\n"
 "PO-Revision-Date: 2024-01-29 10:01+0100\n"
 "Last-Translator: Thomas Breitner <t.breitner@mpicc.de>\n"
 "Language-Team: \n"
@@ -67,6 +67,13 @@ msgstr "Anhang"
 
 msgid "attachments"
 msgstr "Anhänge"
+
+msgid ""
+"This form has received too many submissions from your network in a short "
+"time. Please try again in a few minutes."
+msgstr ""
+"Dieses Formular hat in kurzer Zeit zu viele Einsendungen aus Ihrem Netz "
+"erhalten. Bitte versuchen Sie es in einigen Minuten erneut."
 
 msgid "CSS class names"
 msgstr "CSS-Klassen"
@@ -235,6 +242,9 @@ msgstr "Vielen Dank. Ihre Angaben wurden übermittelt."
 
 msgid "Fill in the form again"
 msgstr "Formular erneut ausfüllen"
+
+msgid "The form was not submitted"
+msgstr "Das Formular wurde nicht abgesendet"
 
 #, python-format
 msgid "There is a problem with %(counter)s field"
