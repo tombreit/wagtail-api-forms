@@ -9,7 +9,6 @@ from django.core.exceptions import ValidationError
 from django import forms
 from django.template.defaultfilters import filesizeformat
 from django.utils.translation import gettext, gettext_lazy as _
-from ipware import get_client_ip
 
 
 logger = logging.getLogger(__name__)
@@ -231,8 +230,10 @@ def av_scan(file):
 
 
 def validate_ip_whitelisted(request, whitelisted_ips):
-    client_ip, _ = get_client_ip(request)
+    """Whether the request comes from one of the addresses.
 
+    Compares the address of the connection, as the web server reports it.
+    """
     if not whitelisted_ips:
         return False
-    return client_ip in whitelisted_ips
+    return request.META.get("REMOTE_ADDR") in whitelisted_ips

@@ -38,7 +38,7 @@ The Form Builder waits up to 10 seconds for the mail server (`EMAIL_TIMEOUT` in 
 | `FORMBUILDER_ALLOWED_IMAGE_FILE_TYPES` | `.jpg,.jpeg,.png` | File types of **Image file** fields, for all forms. |
 | `FORMBUILDER_ALLOWED_DOCUMENT_FILE_TYPES` | `.pdf,.txt` | File types of **Document file** fields for new forms; administrators can change them per form. |
 | `FORMBUILDER_USE_ANTIVIR_SERVICE` | `true` | Scan uploads with ClamAV. With `false`, files are released without a scan. |
-| `FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST` | – | Network addresses that may open uploaded files without signing in, comma separated, exact addresses (no networks), e.g. a server that processes submissions. |
+| `FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST` | – | Network addresses that may open uploaded files without signing in, comma separated, exact addresses (no networks), e.g. a server that processes submissions. Compared with the address of the connection (`REMOTE_ADDR`); behind a proxy, let the web server set it to the address of the client, e.g. with `mod_remoteip` in Apache. |
 
 ## User directory (LDAP)
 

@@ -157,6 +157,28 @@ def test_whitelisted_ip_can_access_clean_attachment(clean_attachment, settings):
     assert view.can_access_file(_private_file(ip="10.0.0.7")) is True
 
 
+@pytest.mark.parametrize(
+    "connection, status_code", [("10.0.0.7", 200), ("10.0.0.8", 403)]
+)
+@pytest.mark.parametrize("header", ["X-Forwarded-For", "X-Real-IP", "Forwarded-For"])
+@pytest.mark.parametrize("address_in_header", ["10.0.0.7", "10.0.0.8"])
+@pytest.mark.django_db
+def test_allowed_address_is_the_address_of_the_connection(
+    client, clean_attachment, settings, connection, status_code, header, address_in_header
+):
+    """The same answer with any address in a header."""
+    settings.FORMBUILDER_USE_ANTIVIR_SERVICE = True
+    settings.FORMBUILDER_WHITELIST_IPS_ATTACHMENT_REQUEST = ["10.0.0.7"]
+
+    response = client.get(
+        f"/attachments/{clean_attachment.file.name}",
+        headers={header: address_in_header},
+        REMOTE_ADDR=connection,
+    )
+
+    assert response.status_code == status_code
+
+
 # ----- HTTP-level smoke test -------------------------------------------------
 
 
